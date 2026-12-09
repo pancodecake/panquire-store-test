@@ -11,10 +11,9 @@
 .pq-buying-guide__table caption { text-align: start; color: var(--pq-muted); padding-bottom: 8px; }
 .pq-buying-guide__columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 64px; margin-block: 40px; }
 .pq-buying-guide__columns > div {
-  background: var(--color-card-surface);
-  border: var(--card-border);
-  border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
+  background: var(--surface);
+  border: 1px solid var(--pq-line);
+  border-radius: 8px;
   padding: clamp(16px, 3vw, 28px);
 }
 
@@ -37,10 +36,9 @@
 }
 .pq-product-guide__image,
 .pq-product-guide__card {
-  border: var(--card-border);
-  border-radius: var(--card-radius);
-  background: var(--color-card-surface);
-  box-shadow: var(--card-shadow);
+  border: 1px solid var(--pq-line);
+  border-radius: 16px;
+  background: var(--surface);
 }
 .pq-product-guide__image { overflow: hidden; }
 .pq-product-editorial .pq-product-guide__image img {
