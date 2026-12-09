@@ -1,0 +1,1369 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Panquire demo | index</title><script type="importmap">{"imports":{"@theme/overflow-list":"/panquire-store-test/assets/overflow-list.js","@theme/component":"/panquire-store-test/assets/component.js","@theme/dialog":"/panquire-store-test/assets/dialog.js","@theme/events":"/panquire-store-test/assets/events.js","@theme/view-event-elements":"/panquire-store-test/assets/view-event-elements.js","@theme/focus":"/panquire-store-test/assets/focus.js","@theme/morph":"/panquire-store-test/assets/morph.js","@theme/paginated-list":"/panquire-store-test/assets/paginated-list.js","@theme/performance":"/panquire-store-test/assets/performance.js","@theme/product-form":"/panquire-store-test/assets/product-form.js","@theme/recently-viewed-products":"/panquire-store-test/assets/recently-viewed-products.js","@theme/scrolling":"/panquire-store-test/assets/scrolling.js","@theme/section-renderer":"/panquire-store-test/assets/section-renderer.js","@theme/section-hydration":"/panquire-store-test/assets/section-hydration.js","@theme/money-formatting":"/panquire-store-test/assets/money-formatting.js","@theme/utilities":"/panquire-store-test/assets/utilities.js","@theme/variant-picker":"/panquire-store-test/assets/variant-picker.js","@theme/variant-resolution":"/panquire-store-test/assets/variant-resolution.js","@theme/media-gallery":"/panquire-store-test/assets/media-gallery.js","@theme/quick-add":"/panquire-store-test/assets/quick-add.js","@theme/paginated-list-aspect-ratio":"/panquire-store-test/assets/paginated-list-aspect-ratio.js","@theme/component-cart-items":"/panquire-store-test/assets/component-cart-items.js","@theme/component-quantity-selector":"/panquire-store-test/assets/component-quantity-selector.js","@theme/comparison-slider":"/panquire-store-test/assets/comparison-slider.js","@theme/sticky-add-to-cart":"/panquire-store-test/assets/sticky-add-to-cart.js","@theme/fly-to-cart":"/panquire-store-test/assets/fly-to-cart.js","@theme/scroll-container":"/panquire-store-test/assets/scroll-container.js","@theme/theme-drawer":"/panquire-store-test/assets/theme-drawer.js","@shopify/events":"/panquire-store-test/fixture-shopify-events.js"}}</script><script>window.Theme={translations:{cart_count:"Items"},routes:{cart_url:"/cart"}};</script>
+<style>
+  :root {
+    --neutral-950: #08090b;
+    --neutral-900: #151619;
+    --neutral-700: #34363B;
+    --neutral-300: #B8B9BD;
+    --neutral-100: #F3F3F1;
+    --bronze-600: #A97832;
+    --bronze-500: #BA8842;
+    --bronze-700: #956A2D;
+    --bronze-800: #8C6228;
+    --silver-300: #D5D6D8;
+
+    --color-bg-page: var(--neutral-950);
+    --color-bg-surface: var(--neutral-900);
+    --color-text-primary: var(--neutral-100);
+    --color-text-secondary: #fff;
+    --color-border: var(--neutral-700);
+    --color-border-strong: #4B4D53;
+    --color-focus-ring: var(--silver-300);
+    --color-accent-solid: var(--bronze-600);
+    --color-accent-solid-hover: var(--bronze-500);
+    --color-text-on-accent: var(--neutral-950);
+    --color-heading-accent: var(--bronze-600);
+    --color-action-solid: var(--bronze-700);
+    --color-action-solid-hover: var(--bronze-800);
+    --color-text-on-action: #FFFFFF;
+    --color-secondary-solid: var(--silver-300);
+    --color-text-on-secondary: var(--neutral-950);
+
+    --carbon-base: var(--color-bg-page);
+    --carbon-gradient: linear-gradient(135deg, #08090b 0%, #111216 55%, #090a0c 100%);
+    --surface: var(--color-bg-surface);
+    --text: var(--color-text-primary);
+    --text-muted: var(--color-text-secondary);
+  }
+</style>
+
+
+<style>
+  @font-face {
+    font-family: 'Panquire Montserrat';
+    src: url("/panquire-store-test/assets/montserrat-variable.woff2") format('woff2');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Panquire Montserrat';
+    src: url("/panquire-store-test/assets/montserrat-italic-variable.woff2") format('woff2');
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Panquire Work Sans';
+    src: url("/panquire-store-test/assets/work-sans-variable.woff2") format('woff2');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Panquire Work Sans';
+    src: url("/panquire-store-test/assets/work-sans-italic-variable.woff2") format('woff2');
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+  }
+
+  :where(.pq, .pq-compare, .shopify-policy__container) {
+    --font-body--family: 'Panquire Work Sans', 'Work Sans', Arial, sans-serif;
+    --font-body--weight: 400;
+    --font-subheading--family: 'Panquire Montserrat', Montserrat, Arial, sans-serif;
+    --font-subheading--weight: 600;
+    --font-heading--family: 'Panquire Montserrat', Montserrat, Arial, sans-serif;
+    --font-heading--weight: 700;
+    --font-accent--family: 'Panquire Montserrat', Montserrat, Arial, sans-serif;
+    --font-accent--weight: 600;
+    --button-font-family-primary: var(--font-heading--family);
+    --button-font-family-secondary: var(--font-heading--family);
+    --pq-heading-font: var(--font-heading--family);
+    --pq-body-font: var(--font-body--family);
+    --pq-hero-font: 'Panquire Intro Rust', var(--pq-heading-font);
+  }
+</style>
+<link rel="stylesheet" href="/panquire-store-test/assets/base.css"><link rel="stylesheet" href="/panquire-store-test/assets/panquire-rebuild-base.css"><link rel="stylesheet" href="/panquire-store-test/assets/panquire-rebuild-shell.css"><link rel="stylesheet" href="/panquire-store-test/assets/panquire-pages.css"><style>body{margin:0}.demo-note{background:#18191a;color:white;padding:8px;text-align:center;font:14px system-ui}</style><style>
+  .pq-brand-layout { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); gap: 54px; align-items: start; }
+  .pq-brand-column { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+  .pq-about-editorial .pq-prose { max-width: none; color: var(--color-text-secondary); font-size: 16px; line-height: 1.75; }
+  .pq-about-editorial .pq-prose strong { color: var(--color-text-primary); }
+  .pq-about-editorial .pq-prose > * + * { margin-top: 1em; }
+  .pq-brand-layout .pq-section-title { margin: 0 !important; color: var(--color-heading-accent); }
+  .pq-brand-layout .pq-prose p { max-width: 61ch; margin: 0; }
+  .pq-brand-intro p { padding-left: 22px; border-left: 3px solid var(--color-accent-solid); color: var(--color-text-primary); font-family: var(--pq-heading-font); font-size: clamp(19px,2vw,24px); font-weight: 600; line-height: 1.5; letter-spacing: -.018em; }
+  .pq-brand-story { padding-bottom: 28px; border-bottom: 1px solid var(--color-border); }
+  .pq-about-editorial .pq-brand-story > p + p { margin-block-start: 1.125em; }
+  .pq-about-editorial .pq-brand-story > p:first-child {
+    color: var(--color-text-primary);
+    font-size: clamp(18px, 1.65vw, 21px);
+    font-weight: 650;
+    line-height: 1.5;
+  }
+  .pq-about-editorial .pq-brand-story > p:last-child:not(:only-child) {
+    padding-inline-start: 16px;
+    border-inline-start: 2px solid var(--color-accent-solid);
+  }
+  .pq-brand-column.pq-brand-column--right.pq-prose {margin-top: 27%;}
+  .pq-brand-purpose { width: fit-content; color: var(--color-heading-accent); font-family: var(--pq-heading-font); font-size: 17px; font-weight: 650; line-height: 1.55; }
+  .pq-brand-engineering { margin-left: clamp(0px,3vw,38px); padding-left: 20px; border-left: 1px solid var(--color-border-strong); }
+  .pq-brand-quote p { position: relative; padding: 22px 0 22px 44px; border-block: 1px solid var(--color-border-strong); color: var(--color-text-primary); font-family: var(--pq-heading-font); font-size: clamp(18px,1.9vw,23px); font-weight: 700; line-height: 1.45; letter-spacing: -.02em; }
+  .pq-brand-quote p::before { content: '\201C'; position: absolute; top: 12px; left: 0; color: var(--color-accent-solid); font-family: var(--pq-heading-font); font-size: 54px; font-weight: 700; line-height: 1; }
+  .pq-brand-images { position: relative; padding-right: 17%; }
+  .pq-brand-images img, .pq-factory-images img { display: block; width: 100%; object-fit: cover; border-radius: 24px; }
+  .pq-brand-images img:first-child { aspect-ratio: .95; height: auto; }
+  .pq-brand-images img:last-child { position: absolute; right: 0; top: 20%; width: 43%; height: 60%; border: 6px solid var(--color-bg-page); }
+  .pq-manufacturer { margin-top: 70px; }
+  .pq-manufacturer > .pq-section-title { margin-bottom: 20px !important; }
+  .pq-manufacturer > .pq-prose > p:first-child { max-width: 68ch; color: var(--color-text-primary); font-size: clamp(18px,1.8vw,22px); line-height: 1.6; }
+  .pq-manufacturer > .pq-prose > ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 40px; margin: 34px 0 0; padding: 0; list-style: none; }
+  .pq-manufacturer > .pq-prose > ul li { min-width: 0; padding: 15px 0; border-top: 1px solid var(--color-border); }
+  .pq-manufacturer > .pq-prose > ul strong { display: block; margin-bottom: 3px; color: var(--color-heading-accent); font-family: var(--pq-heading-font); font-size: 13px; font-weight: 650; line-height: 1.4; }
+  .pq-manufacturer > .pq-prose a { color: var(--color-text-primary); text-decoration-color: var(--color-accent-solid); }
+  .pq-certificates { display: grid; gap: 12px; margin-block: 32px; }
+  .pq-certificate { border: 1px solid var(--color-border-strong); border-radius: 17px; background: linear-gradient(135deg,color-mix(in srgb,var(--color-bg-surface) 96%,white),var(--color-bg-surface)); box-shadow: inset 0 1px color-mix(in srgb,white 5%,transparent); overflow: clip; transition: border-color 220ms ease, box-shadow 220ms ease; }
+  .pq .pq-certificate summary { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 16px 21px; list-style: none; cursor: pointer; font: 650 clamp(19px,2.35vw,29px)/1.18 var(--pq-heading-font); letter-spacing: -.025em; }
+  .pq-certificate summary::-webkit-details-marker { display: none; }
+  .pq-certificate summary::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--color-accent-solid); transform: scaleX(0); transform-origin: left; transition: transform 480ms var(--pq-ease-out); }
+  .pq-certificate[open] summary::before { transform: scaleX(1); transform-origin: right; }
+  .pq-certificate:hover { border-color: var(--color-accent-solid); box-shadow: 0 0 0 3px color-mix(in srgb,var(--color-accent-solid) 9%,transparent); }
+  .pq-certificate summary:focus-visible { outline-offset: -4px; }
+  .pq-certificate summary svg { flex: 0 0 30px; width: 30px; height: 30px; fill: none; stroke: var(--color-accent-solid); stroke-width: 2; transition: transform 480ms var(--pq-ease-out); }
+  .pq-certificate[open] summary { color: var(--color-text-on-action); }
+  .pq-certificate[open] summary svg { stroke: currentColor; transform: rotate(180deg); }
+  .pq-certificate::details-content { interpolate-size: allow-keywords; block-size: 0; opacity: 0; overflow: clip; transition: block-size 480ms var(--pq-ease-out), opacity 190ms ease, content-visibility 480ms allow-discrete; }
+  .pq-certificate[open]::details-content { block-size: auto; opacity: 1; }
+  .pq-certificate-body { padding: 28px; }
+  .pq-certificate-body > p:first-child { max-width: 72ch; color: var(--color-text-primary); font-size: 17px; }
+  .pq-certificate-body > ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 32px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .pq-certificate-body > ul li { min-width: 0; padding: 13px 0; border-top: 1px solid var(--color-border); }
+  .pq-certificate-body > ul strong { display: block; margin-bottom: 2px; color: var(--color-heading-accent); font-size: 13px; }
+  .pq-factory-images { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 230px 230px; gap: 24px; }
+  .pq-factory-images img { height: 100%; min-height: 0; }
+  .pq-factory-images img:first-child { grid-row: span 2; }
+  @media (max-width: 749px) {
+    .pq-brand-layout { grid-template-columns: 1fr; gap: 32px; }
+    .pq-brand-column { display: contents; }
+    .pq-brand-layout .pq-section-title { grid-row: 1; }
+    .pq-brand-intro { grid-row: 2; }
+    .pq-brand-images { grid-row: 3; }
+    .pq-brand-story { grid-row: 4; }
+    .pq-brand-engineering { grid-row: 5; }
+    .pq-brand-purpose { grid-row: 6; }
+    .pq-brand-quote { grid-row: 7; }
+    .pq-brand-images { max-width: 540px; padding-right: 12%; }
+    .pq-brand-images img:first-child { aspect-ratio: 1.2; }
+    .pq-brand-images img:last-child { width: 38%; }
+    .pq-manufacturer { margin-top: 48px; padding-top: 40px; }
+    .pq-brand-engineering { margin-left: 0; }
+    .pq-brand-quote p { padding-left: 36px; }
+    .pq-manufacturer > .pq-prose > ul, .pq-certificate-body > ul { grid-template-columns: 1fr; }
+    .pq-factory-images { grid-template-rows: 280px 160px; gap: 16px; }
+    .pq-factory-images img:first-child { grid-column: span 2; grid-row: auto; }
+    .pq-certificate-body { padding: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pq-certificate, .pq-certificate::details-content, .pq-certificate summary::before, .pq-certificate summary svg { transition: none; }
+  }
+
+
+  .pq-contact-page { padding-block: clamp(56px,8vw,104px); }
+  .pq-contact-header { margin-bottom: 32px; }
+  .pq-contact-guide { max-width: 72ch; margin-block-start: clamp(32px, 5vw, 64px); }
+  .pq-contact-header h1 { margin: 0; color: var(--color-heading-accent); font-size: clamp(42px,6vw,78px); letter-spacing: -.055em; }
+  .pq-contact-layout { display: grid; grid-template-columns: minmax(280px,.82fr) minmax(0,1.18fr); gap: 18px; align-items: stretch; }
+  .pq-contact-support, .pq-contact-form { border: 1px solid var(--color-border); border-radius: 24px; background: var(--color-bg-surface); box-shadow: inset 0 1px rgb(255 255 255 / .035), 0 24px 60px rgb(0 0 0 / .16); }
+  .pq-contact-support { position: relative; isolation: isolate; display: flex; min-height: 610px; padding: clamp(28px,4vw,48px); overflow: hidden; }
+  .pq-contact-support::before { content: ''; position: absolute; z-index: -2; inset: 0; background: radial-gradient(circle at 74% 24%,color-mix(in srgb,var(--color-accent-solid) 38%,transparent),transparent 38%), linear-gradient(145deg,color-mix(in srgb,var(--color-bg-surface) 86%,white),var(--color-bg-page)); }
+  .pq-contact-signal { position: absolute; z-index: -1; inset-block-start: clamp(42px,7vw,78px); inset-inline-end: clamp(24px,4vw,46px); width: min(68%,250px); aspect-ratio: 1; border: 1px solid color-mix(in srgb,var(--color-accent-solid) 26%,transparent); border-radius: 50%; pointer-events: none; }
+  .pq-contact-signal::before, .pq-contact-signal::after { content: ''; position: absolute; border: 1px solid color-mix(in srgb,var(--color-accent-solid) 20%,transparent); border-radius: inherit; }
+  .pq-contact-signal::before { inset: 14%; }
+  .pq-contact-signal::after { inset: 30%; }
+  .pq-contact-signal span { position: absolute; inset: 24%; background: linear-gradient(135deg,var(--color-heading-accent),var(--color-accent-solid)); filter: drop-shadow(0 18px 30px color-mix(in srgb,var(--color-accent-solid) 28%,transparent)); -webkit-mask: var(--pq-contact-handset) center / contain no-repeat; mask: var(--pq-contact-handset) center / contain no-repeat; transform: rotate(-22deg); }
+  .pq-contact-support__copy { align-self: end; width: 100%; }
+  .pq-contact-support h2, .pq-contact-form h2 { margin: 0; color: var(--color-text-primary); font-size: clamp(24px,2.5vw,34px); letter-spacing: -.035em; }
+  .pq-contact-support .pq-prose { margin-top: 14px; font-size: 15px; line-height: 1.7; }
+  .pq-contact-support dl { display: grid; grid-template-columns: 1fr auto; gap: 16px; margin: 30px 0 0; padding-top: 22px; border-top: 1px solid var(--color-border); }
+  .pq-contact-support dl div { display: contents; }
+  .pq-contact-support dt { color: var(--color-text-secondary); font-size: 13px; }
+  .pq-contact-support dd { margin: 0; color: var(--color-text-primary); font-size: 13px; text-align: right; }
+  .pq-contact-form { max-width: none; padding: clamp(28px,4vw,48px); }
+  .pq-contact-form__intro { margin-bottom: 28px; }
+  .pq-contact-form__title { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .pq-contact-form__title a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 36px; padding: 7px 12px; border: 1px solid var(--color-border-strong); border-radius: 999px; background: color-mix(in srgb,var(--color-bg-page) 48%,transparent); color: var(--color-text-secondary); font-size: 13px; line-height: 1; text-decoration: none; transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease; }
+  .pq-contact-form__intro p { margin: 10px 0 0; color: var(--color-text-secondary); font-size: 14px; line-height: 1.55; }
+  .pq-contact-page .panquire-contact-form { width: 100%; }
+  .pq-contact-page .panquire-contact-form form { display: grid; gap: 20px; }
+  .pq-contact-page .panquire-contact-form__form-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+  .pq-contact-page .panquire-contact-form__field { display: grid; gap: 7px; min-width: 0; }
+  .pq-contact-page .panquire-contact-form__label { color: var(--color-text-secondary); font-size: 13px; line-height: 1.4; }
+  .pq-contact-page .panquire-contact-form__input { min-height: 52px; padding: 14px 16px; border: 1px solid var(--color-border-strong); border-radius: 12px; background: color-mix(in srgb,var(--color-bg-page) 62%,var(--color-bg-surface)); color: var(--color-text-primary); font-size: 16px; transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease; }
+  .pq-contact-page .panquire-contact-form__input::placeholder { color: color-mix(in srgb,var(--color-text-secondary) 72%,transparent); opacity: 1; }
+  .pq-contact-page .panquire-contact-form__input:focus { border-color: var(--color-accent-solid); background: var(--color-bg-page); box-shadow: 0 0 0 3px color-mix(in srgb,var(--color-accent-solid) 16%,transparent); outline: 0; }
+  .pq-contact-page .panquire-contact-form__input--textarea { min-height: 154px; }
+  .pq-contact-page .submit-button { width: 100%; min-height: 52px; margin-top: 2px; border-radius: 14px; transition: transform 100ms ease-out, background-color 140ms ease; }
+  .pq-contact-page .submit-button:active { transform: scale(.985); }
+  .pq-contact-page .panquire-contact-form__error, .pq-contact-page .panquire-contact-form__success { padding: 14px 16px; border: 1px solid var(--color-border-strong); border-radius: 4px; background: var(--color-bg-page); }
+  .pq-contact-form__title a:is(:hover,:focus-visible) { border-color: var(--color-accent-solid); background: color-mix(in srgb,var(--color-accent-solid) 10%,var(--color-bg-page)); color: var(--color-text-primary); }
+  @media (max-width: 800px) {
+    .pq-contact-layout { grid-template-columns: 1fr; }
+    .pq-contact-support { min-height: 480px; }
+    .pq-contact-signal { opacity: .25; }
+  }
+  @media (max-width: 520px) {
+    .pq-contact-page { padding-block: 46px 72px; }
+    .pq-contact-header { margin-bottom: 24px; }
+    .pq-contact-support, .pq-contact-form { border-radius: 18px; }
+    .pq-contact-support { min-height: 430px; }
+    .pq-contact-form__title { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .pq-contact-page .panquire-contact-form__form-row { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pq-contact-page .panquire-contact-form__input, .pq-contact-page .submit-button { transition: none; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .pq-contact-form__title a { background: var(--color-bg-page); }
+  }
+
+
+  .pq-header-location {
+    position: relative;
+    --location-surface: #151619;
+    --location-text: #f3f3f1;
+    --location-muted: #bcbdc2;
+    --location-line: #414349;
+    --location-gold: #df9f44;
+    --location-transition: 220ms var(--pq-ease-out);
+    color: var(--location-text);
+    font-family: var(--pq-body-font);
+    font-size: 14px;
+  }
+
+  .pq-header-location__trigger {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    width: 170px;
+    padding: 4px 10px;
+    list-style: none;
+    cursor: pointer;
+    border: 1px solid var(--location-line);
+    border-radius: 12px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--location-surface) 96%, white), var(--location-surface));
+    box-shadow: inset 0 1px rgb(255 255 255 / .05);
+    transition: border-color 220ms ease, box-shadow 220ms ease, border-radius 220ms ease, color 180ms ease;
+  }
+
+  .pq-header-location__trigger::-webkit-details-marker { display: none; }
+  .pq-header-location[data-location-pending] {
+    --location-transition: 150ms var(--pq-ease-out);
+  }
+  .pq-header-location[data-location-pending] .pq-header-location__trigger {
+    border-color: var(--location-gold);
+    cursor: progress;
+  }
+  .pq-header-location[data-location-pending] .pq-header-location__trigger > svg {
+    visibility: hidden;
+    transition: visibility 0s linear 150ms;
+  }
+  .pq-header-location[data-location-pending] .pq-header-location__trigger::before {
+    content: '';
+    position: absolute;
+    inset-inline-end: 12px;
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid var(--location-line);
+    border-block-start-color: var(--location-gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: pq-location-wait 650ms linear 150ms infinite;
+  }
+  @keyframes pq-location-wait {
+    from { opacity: 1; transform: rotate(0deg); }
+    to { opacity: 1; transform: rotate(360deg); }
+  }
+  .pq-header-location__trigger::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--location-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--location-transition);
+  }
+
+  .pq-header-location__trigger > svg { flex: none; transition: transform var(--location-transition), color 180ms ease; }
+  .pq-header-location[open] .pq-header-location__trigger { border-color: var(--location-line); border-radius: 12px 12px 8px 8px; color: var(--location-surface); }
+  .pq-header-location[open] .pq-header-location__trigger::after { transform: scaleX(1); transform-origin: right; }
+  .pq-header-location[open] .pq-header-location__trigger > svg { transform: rotate(180deg); color: inherit; }
+  .pq-header-location[open] .pq-header-location__label { color: inherit; }
+  .pq-header-location__copy { display: grid; min-width: 0; gap: 2px; }
+  .pq-header-location__label { color: var(--location-muted); font-size: 10px; line-height: 1.1; }
+  .pq-header-location__selected { display: flex; align-items: center; min-width: 0; gap: 7px; font-size: 12px; font-weight: 600; }
+  .pq-header-location__selected [data-location-name] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pq-header-location__selected-currency { flex: none; font-size: 10px; font-variant-numeric: tabular-nums; }
+  .pq-header-location img.pq-header-location__flag {
+    flex: none;
+    inline-size: 24px;
+    block-size: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .pq-header-location__selected img.pq-header-location__flag {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+
+  .pq-header-location__panel {
+    position: absolute;
+    z-index: 5;
+    inset-block-start: calc(100% + 8px);
+    inset-inline-end: 0;
+    width: min(360px, calc(100vw - 32px));
+    padding: 8px;
+    border: 1px solid var(--location-line);
+    border-radius: 17px;
+    background: var(--location-surface);
+    color: var(--location-text);
+    box-shadow: 0 24px 60px rgb(0 0 0 / .38), inset 0 1px rgb(255 255 255 / .05);
+    transform-origin: top;
+  }
+
+  .pq-header-location[open] .pq-header-location__panel {
+    animation: pq-location-open var(--location-transition) both;
+  }
+
+  @keyframes pq-location-open {
+    from { opacity: 0; transform: translateY(-9px) scale(.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @supports selector(details::details-content) {
+    .pq-header-location::details-content {
+      transition: content-visibility var(--location-transition) allow-discrete;
+    }
+    .pq-header-location .pq-header-location__panel {
+      animation: none;
+      opacity: 0;
+      transform: translateY(-9px) scale(.985);
+      pointer-events: none;
+      transition: opacity 190ms ease, transform var(--location-transition);
+    }
+    .pq-header-location[open] .pq-header-location__panel {
+      animation: none;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+  }
+
+  .pq-header-location__search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-inline: 10px;
+    margin-block-end: 6px;
+    border: 1px solid var(--location-line);
+    border-radius: 5px;
+  }
+
+  .pq-header-location__search:focus-within { border-color: var(--location-gold); }
+  .pq-header-location__language:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 2px;
+  }
+  .pq-header-location__language select {
+    min-width: 0;
+    max-width: 65%;
+    border: 1px solid var(--location-line);
+    border-radius: 6px;
+    padding: 6px 8px;
+    background-color: var(--location-surface);
+    color: var(--location-text);
+    font: inherit;
+  }
+  .pq-header-location__search svg { width: 19px; height: 19px; flex: none; }
+  .pq-header-location__search input {
+    width: 100%;
+    min-height: 42px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+    color-scheme: dark;
+  }
+
+  .pq-header-location__search input::placeholder { color: var(--location-muted); }
+  .pq-header-location__countries {
+    display: grid;
+    gap: 2px;
+    max-height: min(50dvh, 390px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--location-muted) transparent;
+    margin: 0;
+    padding: 2px;
+    list-style: none;
+  }
+
+  .pq-header-location__option {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 7px 10px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--location-text);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .pq-header-location__option::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--location-gold) 15%, var(--location-surface));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--location-transition);
+  }
+
+  .pq-header-location__currency { justify-self: end; white-space: nowrap; color: var(--location-muted); font-size: 12px; }
+  .pq-header-location__option[aria-current="true"] { border-color: color-mix(in srgb, var(--location-gold) 60%, var(--location-line)); background: color-mix(in srgb, var(--location-gold) 12%, var(--location-surface)); }
+  .pq-header-location__option:is(:focus-visible, :active)::before { transform: scaleX(1); transform-origin: right; }
+  .pq-header-location__full {
+    width: 100%;
+    min-height: 44px;
+    margin-block-start: 6px;
+    border: 0;
+    border-block-start: 1px solid var(--location-line);
+    background: transparent;
+    color: var(--location-gold);
+    font: inherit;
+    text-underline-offset: 4px;
+  }
+  .pq-header-location__empty { margin: 0; padding: 12px 10px; color: var(--location-muted); }
+
+  @media (hover: hover) {
+    .pq-header-location__trigger:hover { border-color: var(--location-gold); box-shadow: 0 0 0 3px rgb(223 159 68 / .09), inset 0 1px rgb(255 255 255 / .07); }
+    .pq-header-location__option:hover::before { transform: scaleX(1); transform-origin: right; }
+    .pq-header-location__full:hover { text-decoration: underline; }
+  }
+
+  .pq-header-location :is(summary, button):focus-visible {
+    outline: 2px solid var(--location-gold);
+    outline-offset: 1px;
+  }
+
+  .pq-header-location .pq-header-location__search input:focus-visible { outline: none; }
+
+  @media (max-width: 1140px) {
+    .pq-header-location { position: static; }
+    .pq-header-location__panel { inset-block-start: calc(100% + 4px); inset-inline-end: var(--pq-content-gutter); }
+  }
+
+  @media (max-width: 520px) {
+    .pq-header-location__trigger { width: min(150px, calc(100vw - 240px)); min-width: 0; gap: 4px; padding-inline: 6px; }
+    .pq-header-location__copy, .pq-header-location__selected { min-width: 0; }
+    .pq-header-location__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pq-header-location::details-content { transition: none; }
+    .pq-header-location[data-location-pending] .pq-header-location__trigger::before { animation: none; opacity: 1; }
+    .pq-header-location__trigger,
+    .pq-header-location__trigger::after,
+    .pq-header-location__trigger > svg,
+    .pq-header-location__panel,
+    .pq-header-location__option,
+    .pq-header-location__option::before {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+
+  .pq-payment-methods {
+    display: grid;
+    gap: 8px;
+  }
+
+  .pq-payment-methods__label {
+    color: currentColor;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pq-payment-methods__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pq-payment-methods__list li {
+    display: flex;
+  }
+
+  .pq-payment-methods__icon {
+    width: 38px;
+    height: 24px;
+  }
+
+  .pq-payment-methods--footer {
+    color: var(--pq-muted);
+    margin-block-start: 4px;
+  }
+
+
+  .panquire-contact-form__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+  }
+
+  .panquire-contact-form__form-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+
+    @media screen and (min-width: 750px) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .panquire-contact-form__input {
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--color-input-text);
+    background-color: var(--color-input-background);
+    padding: var(--padding-lg) var(--padding-xl);
+    border-radius: var(--style-border-radius-inputs);
+    border: var(--style-border-width-inputs) solid var(--color-input-border);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .panquire-contact-form__input--textarea {
+    resize: vertical;
+    min-height: var(--input-textarea-min-height);
+  }
+
+  .panquire-contact-form__error,
+  .panquire-contact-form__success {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-xs);
+  }
+</style><body class=""><div class="demo-note">Static demo · Forms and checkout are disabled</div><div id="header-group">
+
+
+
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","@id":"http://preview.test/#organization","name":"Panquire","url":"http://preview.test","logo":"/panquire-store-test/assets/panquire-logo-transparent.svg"}
+</script>
+
+<style>
+  #shopify-section-header { position: sticky; top: 0; z-index: 30; }
+  .pq-announcement--snowcap {
+    --pq-announcement-clearance: min(43%, 172px);
+    position: relative;
+    padding: 0;
+    background: linear-gradient(#8f2029, #601018);
+    color: #fff;
+  }
+
+  .pq-announcement__snowcap-overlay {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 12px;
+    pointer-events: none;
+  }
+
+  .pq-announcement__snowcap-art { display: none; }
+
+  @media (min-width: 750px) {
+    .pq-announcement__snowcap-art {
+      display: block;
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 1;
+      width: 100%;
+      height: 75px;
+      pointer-events: none;
+    }
+
+    .pq-announcement__snowcap-overlay {
+      width: calc(2 * var(--pq-announcement-clearance) + 20px);
+      height: auto;
+      margin-inline: auto;
+      mask-image: linear-gradient(to right, transparent, #000 2px calc(100% - 2px), transparent);
+    }
+
+    .pq-announcement__snowcap-sides {
+      mask-image: linear-gradient(
+        to right,
+        #000 0 calc(50% - var(--pq-announcement-clearance) - 8px),
+        transparent calc(50% - var(--pq-announcement-clearance)) calc(50% + var(--pq-announcement-clearance)),
+        #000 calc(50% + var(--pq-announcement-clearance) + 8px) 100%
+      );
+    }
+  }
+
+  .pq-announcement__message {
+    display: block;
+    box-sizing: border-box;
+    max-width: calc(2 * var(--pq-announcement-clearance));
+    margin-inline: auto;
+    padding: 12px;
+  }
+</style>
+
+<header class="pq pq-header">
+  <div class="pq-announcement pq-announcement--snowcap">
+    <svg class="pq-announcement__snowcap-art" aria-hidden="true" focusable="false">
+      <defs>
+        
+        <symbol id="pq-snowcap-image-header" viewBox="7 228 2160 275">
+          <image href="/panquire-store-test/assets/pq-announcement-snowcap.png" width="2172" height="724" />
+        </symbol>
+        <pattern id="pq-snowcap-pattern-header" width="4320" height="300" patternUnits="userSpaceOnUse" patternTransform="scale(.27)">
+          <use href="#pq-snowcap-image-header" width="2160" height="275" />
+          <use href="#pq-snowcap-image-header" width="2160" height="275" transform="translate(4320 0) scale(-1 1)" />
+        </pattern>
+      </defs>
+      <rect class="pq-announcement__snowcap-sides" width="100%" height="100%" fill="url(#pq-snowcap-pattern-header)" />
+    </svg>
+    <svg class="pq-announcement__snowcap-overlay" viewBox="0 230 2172 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <image href="/panquire-store-test/assets/pq-announcement-snowcap-overlay.png" width="2172" height="724" />
+    </svg>
+    <span class="pq-announcement__message">Panquire Electric Dirt Bike Holiday Sale is now LIVE</span>
+  </div>
+  <div class="pq-header-row pq-container">
+    <a class="pq-wordmark" href="/panquire-store-test/"><img class="pq-brand-emblem" src="/panquire-store-test/assets/panquire-logo-transparent.svg" width="36" height="36" alt="Panquire"></a>
+    <nav class="pq-desktop-nav" aria-label="Main navigation">
+
+
+
+<details class="pq-model-menu">
+  <summary>Electric Dirt Bikes</summary>
+  <div class="pq-model-menu-panel">
+    <div class="pq-container pq-model-menu-grid">
+      
+      
+        
+        
+        
+        
+        <a class="pq-model-menu-card" href="https://panquire.com/products/t-01">
+          <span class="pq-model-menu-image">
+            
+            <img src="/panquire-store-test/assets/panquire-t01-product.png" width="3200" height="2560" alt="" loading="lazy">
+            
+          </span>
+          <strong>T-01</strong>
+          <span class="pq-model-menu-price"><span data-pq-usd-cents="299900">$2999.00 USD</span></span>
+          <span class="pq-model-menu-spec">80 km/h | 9,500W peak</span>
+        </a>
+      
+        
+        
+        
+        
+        <a class="pq-model-menu-card" href="https://panquire.com/products/t-02">
+          <span class="pq-model-menu-image">
+            
+            <img src="/panquire-store-test/assets/panquire-t02.png" width="3200" height="2560" alt="" loading="lazy">
+            
+          </span>
+          <strong>T-02</strong>
+          <span class="pq-model-menu-price"><span data-pq-usd-cents="299900">$2999.00 USD</span></span>
+          <span class="pq-model-menu-spec">100 km/h | 13,000W peak</span>
+        </a>
+      
+    </div>
+  </div>
+</details>
+
+
+<details class="pq-model-menu">
+  <summary>Electric Motorcycles</summary>
+  <div class="pq-model-menu-panel">
+    <div class="pq-container pq-model-menu-grid">
+      
+      
+        
+        
+        
+        
+        <a class="pq-model-menu-card" href="https://panquire.com/products/t-03">
+          <span class="pq-model-menu-image">
+            
+              <img src="/panquire-store-test/assets/pq-showdown-t03-side.webp" width="760" height="570" alt="" loading="lazy" decoding="async">
+            
+          </span>
+          <strong>T-03</strong>
+          <span class="pq-model-menu-price"><span data-pq-usd-cents="299900">$2999.00 USD</span></span>
+          <span class="pq-model-menu-spec">80 km/h | 9,500W peak</span>
+        </a>
+      
+    </div>
+  </div>
+</details>
+
+
+<a href="/panquire-store-test/pages/compare/">Panquire vs Competitors</a>
+
+<a href="/panquire-store-test/pages/about/">About Us</a>
+
+<a href="/panquire-store-test/pages/partners/">Partner With Us</a>
+
+<a href="/panquire-store-test/pages/tos/">Terms of Service</a>
+
+</nav>
+    <div class="pq-header-actions">
+      
+
+
+  <details class="pq-header-location" data-header-location>
+    <summary class="pq-header-location__trigger">
+      <span class="pq-header-location__copy">
+        <span class="pq-header-location__label">Country/<strong>Currency</strong></span>
+        <span class="pq-header-location__selected">
+          <img alt="" width="20" height="20" src="/panquire-store-test/assets/panquire-logo-transparent.svg">
+          <span data-location-name>United States</span>
+          <span class="pq-header-location__selected-currency" data-location-selected-currency>USD</span>
+        </span>
+      </span>
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </summary>
+    <form method="post" action="/localization" class="pq-header-location__panel">
+      <input type="hidden" name="language_code" data-published-languages="en" disabled>
+      <input type="hidden" name="country_code" value="US" data-location-manual-country disabled>
+      
+      <div class="pq-header-location__search" data-location-search hidden>
+        
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
+    
+</svg>
+
+        <label class="visually-hidden" for="HeaderLocation-header-search">Find country</label>
+        <input id="HeaderLocation-header-search" type="search" autocomplete="off" placeholder="Search" aria-controls="HeaderLocation-header-countries">
+      </div>
+      <ul class="pq-header-location__countries" id="HeaderLocation-header-countries" role="list"><li>
+              <button type="submit" name="country_code" value="FR" class="pq-header-location__option" data-currency="EUR" data-languages="">
+                <img class="pq-header-location__flag" src="/panquire-store-test/assets/panquire-logo-transparent.svg" width="24" height="24" alt="" loading="lazy">
+                <span>France</span>
+                <span class="pq-header-location__currency">EUR / €</span>
+              </button>
+            </li><li>
+              <button type="submit" name="country_code" value="US" class="pq-header-location__option" data-currency="USD" data-languages="" aria-current="true">
+                <img class="pq-header-location__flag" src="/panquire-store-test/assets/panquire-logo-transparent.svg" width="24" height="24" alt="" loading="lazy">
+                <span>United States</span>
+                <span class="pq-header-location__currency">USD / $</span>
+              </button>
+            </li></ul>
+      <button type="button" class="pq-header-location__full" data-location-full aria-controls="HeaderLocation-header-countries" aria-expanded="false" hidden>Full Location List</button>
+      <p class="pq-header-location__empty" role="status" data-location-empty hidden>No results found</p>
+    </form>
+  </details>
+  <script src="/panquire-store-test/assets/pq-header-location.js" type="module"></script>
+
+
+
+
+      <a class="pq-icon-button" href="https://panquire.com/search" aria-label="Search">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
+    
+</svg>
+</a>
+      <header-actions>
+        
+          <a class="pq-icon-button" href="https://panquire.com/cart" aria-label="Cart">
+            
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M2 3h3l3 13h11l3-9H6M9 21h.01M19 21h.01"/>
+    
+</svg>
+
+          </a>
+        
+        <span ref="liveRegion" class="visually-hidden" role="status"></span>
+      </header-actions>
+    </div>
+    <details class="pq-mobile-menu">
+      <summary aria-label="Menu"><span class="pq-mobile-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></summary>
+      <nav aria-label="Main navigation">
+
+
+
+<details class="pq-model-menu">
+  <summary>Electric Dirt Bikes</summary>
+  <div class="pq-model-menu-panel">
+    <div class="pq-container pq-model-menu-grid">
+      
+      
+        
+        
+        
+        
+        <a class="pq-model-menu-card" href="https://panquire.com/products/t-01">
+          <span class="pq-model-menu-image">
+            
+            <img src="/panquire-store-test/assets/panquire-t01-product.png" width="3200" height="2560" alt="" loading="lazy">
+            
+          </span>
+          <strong>T-01</strong>
+          <span class="pq-model-menu-price"><span data-pq-usd-cents="299900">$2999.00 USD</span></span>
+          <span class="pq-model-menu-spec">80 km/h | 9,500W peak</span>
+        </a>
+      
+        
+        
+        
+        
+        <a class="pq-model-menu-card" href="https://panquire.com/products/t-02">
+          <span class="pq-model-menu-image">
+            
+            <img src="/panquire-store-test/assets/panquire-t02.png" width="3200" height="2560" alt="" loading="lazy">
+            
+          </span>
+          <strong>T-02</strong>
+          <span class="pq-model-menu-price"><span data-pq-usd-cents="299900">$2999.00 USD</span></span>
+          <span class="pq-model-menu-spec">100 km/h | 13,000W peak</span>
+        </a>
+      
+    </div>
+  </div>
+</details>
+
+
+<details class="pq-model-menu">
+  <summary>Electric Motorcycles</summary>
+  <div class="pq-model-menu-panel">
+    <div class="pq-container pq-model-menu-grid">
+      
+      
+        
+        
+        
+        
+        <a class="pq-model-menu-card" href="https://panquire.com/products/t-03">
+          <span class="pq-model-menu-image">
+            
+              <img src="/panquire-store-test/assets/pq-showdown-t03-side.webp" width="760" height="570" alt="" loading="lazy" decoding="async">
+            
+          </span>
+          <strong>T-03</strong>
+          <span class="pq-model-menu-price"><span data-pq-usd-cents="299900">$2999.00 USD</span></span>
+          <span class="pq-model-menu-spec">80 km/h | 9,500W peak</span>
+        </a>
+      
+    </div>
+  </div>
+</details>
+
+
+<a href="/panquire-store-test/pages/compare/">Panquire vs Competitors</a>
+
+<a href="/panquire-store-test/pages/about/">About Us</a>
+
+<a href="/panquire-store-test/pages/partners/">Partner With Us</a>
+
+<a href="/panquire-store-test/pages/tos/">Terms of Service</a>
+
+</nav>
+    </details>
+  </div>
+</header>
+<script src="/panquire-store-test/assets/cart-icon.js" type="module" fetchpriority="low"></script>
+<script src="/panquire-store-test/assets/header-actions.js" type="module" fetchpriority="low"></script>
+<script src="/panquire-store-test/assets/panquire-header.js" defer></script>
+
+</div><main id="MainContent"><div class="pq pq-about-editorial pq-section">
+  <div class="pq-container">
+    <section class="pq-brand-layout" aria-labelledby="Brand-about">
+      <div class="pq-brand-column pq-brand-column--left">
+        <h1 class="pq-section-title" id="Brand-about">About Panquire</h1>
+        
+        
+          
+            
+            
+              <div class="pq-prose pq-brand-intro" ><p>Panquire is an international electric motorcycle brand specializing in proprietary product design and electric two-wheeler manufacturing, specifically electric dirt bikes. The brand primarily serves North American and European markets through direct-to-consumer e-commerce and international distributor partnerships.Our goal is to provide our riders with rides they can afford without compromising on performance.</p></div>
+            
+          
+        
+          
+            
+            
+          
+        
+          
+            
+            
+          
+        
+          
+            
+            
+          
+        
+          
+            
+            
+          
+        
+          
+        
+          
+        
+          
+        
+        <div class="pq-brand-images">
+          
+          
+          
+          
+            
+              <img src="/panquire-store-test/assets/pq-about-hydraulic.jpg" width="1600" height="1073" alt="Hydraulic presses on the factory production floor" fetchpriority="high">
+            
+          
+            
+              <img src="/panquire-store-test/assets/pq-about-chamber.jpg" width="1600" height="1073" alt="Process chamber and bicycle frames in the factory">
+            
+          
+        </div>
+        
+        
+          
+            
+            
+          
+        
+          
+            
+            
+          
+        
+          
+            
+            
+          
+        
+          
+            
+            
+          
+        
+          
+            
+            
+              <div class="pq-prose pq-brand-quote" ><p>Because when you are on the trail, the only thing rushing through your head should be adrenaline.</p></div>
+            
+          
+        
+          
+        
+          
+        
+          
+        
+      </div>
+      <div class="pq-brand-column pq-brand-column--right pq-prose">
+        
+        
+          
+            
+            
+          
+        
+          
+            
+            <div class="pq-brand-story" ><p>We started Panquire in 2018 to fill the gap between budget and premium electric motorcycles.</p><p>Before that, we were just a bunch of businesspeople who liked the novelty, affordability, and style of electric motorcycles. Most of us had one for the street and one for the trail. We bought inexpensive bikes and upgraded most of them ourselves. Even with the extra work, that made more sense to us than spending a fortune on a high-end bike from Sur-Ron or Stark Future.</p><p>But what was out there for riders who wanted a bike they could ride as it came and a price somewhere in the middle? That question led us to design our own electric motorcycle. We wanted to build the kind of bike riders like us had been looking for.</p><p>We spent a lot of time riding trails, so the <strong>T-01 and T-02</strong> electric dirt bikes were the first models we made. We wanted to make it easier for teens and adults to afford their first off-road bike while not compromising on power and battery.</p><p>We made the <strong>T-03</strong> for people who prefer riding on city streets. We wanted them to have a lightweight electric motorcycle with the speed and build quality they liked in higher-end bikes at a price they could afford.</p><p>Especially in this state of the world economy, we’re proud to say that Panquire was started by middle-class riders, for middle-class riders.</p></div>
+              
+          
+        
+          
+            
+            <div class="pq-brand-engineering" ><p>From the frame and suspension to the motor, battery, brakes, and controls, we put thousands of decisions into the design and engineering of every bike so you do not have to think about them once you start riding.</p></div>
+              
+          
+        
+          
+            
+            <div class="pq-brand-purpose" ><p>We have been on both sides of that experience, and that is exactly why Panquire exists.</p></div>
+            
+          
+        
+          
+            
+            
+          
+        
+          
+        
+          
+        
+          
+        
+      </div>
+    </section>
+    <section class="pq-manufacturer" aria-labelledby="Manufacturer-about">
+      <h2 class="pq-section-title" id="Manufacturer-about">Manufacturer Info</h2>
+      <div class="pq-prose"><p>Panquire is operated by Shenzhen Jingao Si Industrial Co., Ltd. in Shenzhen.</p><ul><li><strong>Legal entity:</strong> Shenzhen Jing’aosi Industrial Co., Ltd.</li><li><strong>Business type:</strong> Manufacturer</li><li><strong>Warehouses & Dealerships:</strong>US, Poland, Italy, Germany, Canada</li><li><strong>Registered address:</strong> Building B3, Unit 11H, Yuling Garden, Nanwan Street, Longgang District, Shenzhen</li><li><strong>Established:</strong> 2018</li><li><strong>Contact:</strong> <a href="mailto:support@panquire.com">support@panquire.com</a></li></ul></div>
+      <div class="pq-certificates">
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+            <details class="pq-certificate" >
+              <summary><span>Design Protection</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="pq-certificate-body pq-prose"><p>Our registered electric-bicycle design is protected by design patent No. ZL202630016875.4, held by Shenzhen Jing’aosi Industrial Co., Ltd.</p><ul><li><strong>Protection:</strong> Design patent</li><li><strong>Registered design:</strong> Electric bicycle</li><li><strong>Patent number:</strong> ZL202630016875.4</li><li><strong>Owner:</strong> Shenzhen Jing’aosi Industrial Co., Ltd.</li></ul></div>
+            </details>
+          
+        
+          
+            <details class="pq-certificate" >
+              <summary><span>Registered Design Artwork</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="pq-certificate-body pq-prose"><p>Shenzhen Jing’aosi Industrial Co., Ltd. holds a copyright registration for electric-motorcycle and electric off-road motorcycle artwork, registration No. 国作登字-2026-F-00016792.</p><ul><li><strong>Record:</strong> Artwork copyright registration</li><li><strong>Work:</strong> Electric motorcycle / Electric off-road motorcycle</li><li><strong>Registration number:</strong> National Work Registration Number-2026-F-00016792</li><li><strong>Registered owner:</strong> Shenzhen Jing’aosi Industrial Co., Ltd.</li></ul></div>
+            </details>
+          
+        
+          
+            <details class="pq-certificate" >
+              <summary><span>Product Certification</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="pq-certificate-body pq-prose"><p>Models T1-1, T1-2, T1-3, T1-4 and T1-5 are covered by Compulsory Certification (CCC), certificate No. 2025017813550770, within the certificate’s approved scope. This certification relates to applicable requirements and does not establish approval or road legality in other markets.</p><ul><li><strong>Certification:</strong> Compulsory Certification (CCC)</li><li><strong>Covered models:</strong> T1-1 / T1-2 / T1-3 / T1-4 / T1-5</li><li><strong>Certificate number:</strong> 2025017813550770</li><li><strong>Market scope:</strong> Certified markets</li></ul></div>
+            </details>
+          
+        
+      </div>
+      <div class="pq-factory-images">
+        
+        
+        
+        
+          
+            <img src="/panquire-store-test/assets/pq-about-fabrication.jpg" width="1600" height="1200" alt="Fabrication equipment and racks of bicycle frames" loading="lazy">
+          
+        
+          
+            <img src="/panquire-store-test/assets/pq-about-blueprint.jpg" width="1600" height="1200" alt="Bicycle frame laid over its engineering blueprint" loading="lazy">
+          
+        
+          
+            <img src="/panquire-store-test/assets/pq-about-machining.jpg" width="1600" height="1200" alt="Machined components and blue storage bins on the factory floor" loading="lazy">
+          
+        
+      </div>
+    </section>
+  </div>
+</div>
+
+
+</main><footer class="pq pq-footer">
+  <div class="pq-footer-lead">
+    <div class="pq-container pq-footer-lead__layout">
+      <div class="pq-footer-identity">
+        <a href="/panquire-store-test/" class="pq-wordmark pq-footer-brand">Panquire</a>
+
+        <div class="pq-footer-trust" aria-labelledby="FooterTrustHeading-footer">
+          <ul class="pq-footer-trust__grid" role="list">
+            <li class="pq-trust-badge pq-trust-badge--guarantee">
+              
+<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  
+      <circle cx="16" cy="16" r="13"/><path d="m9.5 16.2 4.2 4.1 8.8-9"/>
+    
+</svg>
+
+              <span><strong>Eligible</strong><small>Returns</small></span>
+            </li>
+            <li class="pq-trust-badge">
+              
+<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  
+      <rect x="7" y="13" width="18" height="14" rx="2"/><path d="M11 13V9a5 5 0 0 1 10 0v4m-5 5v4"/>
+    
+</svg>
+
+              <span><strong>Fully secured</strong><small>SSL checkout</small></span>
+            </li>
+            <li class="pq-trust-badge">
+              
+<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  
+      <path d="M16 3 27 7v8c0 7.1-4.5 11.6-11 14C9.5 26.6 5 22.1 5 15V7l11-4Z"/><path d="m10.5 16 3.6 3.5 7.4-7.5"/>
+  
+</svg>
+
+              <span><strong>Safe checkout</strong><small>Encrypted</small></span>
+            </li>
+            <li class="pq-trust-badge pq-trust-badge--shopify">
+              <img src="/panquire-store-test/assets/shopify-color-svgrepo-com.svg" width="27" height="27" alt="" aria-hidden="true" loading="lazy">
+              <span><strong>Shopify</strong><small>Secure</small></span>
+            </li>
+          </ul>
+          <h2 id="FooterTrustHeading-footer">Protected checkout</h2>
+          
+
+
+  <div class="pq-payment-methods pq-footer-payment-icons pq-payment-methods--footer" aria-label="Payment methods">
+    <span class="pq-payment-methods__label">Payment methods</span>
+
+  <ul class="pq-payment-methods__list" role="list">
+    
+      <li><svg width="38" height="24" aria-hidden="true"></svg></li>
+    
+      <li><svg width="38" height="24" aria-hidden="true"></svg></li>
+    
+      <li><svg width="38" height="24" aria-hidden="true"></svg></li>
+    
+      <li><svg width="38" height="24" aria-hidden="true"></svg></li>
+    
+      <li><svg width="38" height="24" aria-hidden="true"></svg></li>
+    
+      <li><svg width="38" height="24" aria-hidden="true"></svg></li>
+    
+      <li><svg width="38" height="24" aria-hidden="true"></svg></li>
+    
+  </ul>
+
+  </div>
+
+
+
+
+        </div>
+      </div>
+
+      <div class="pq-footer-newsletter">
+        <div class="pq-footer-newsletter__copy">
+          <p class="pq-footer-newsletter__eyebrow">Join us, because we will be riding far                        </p>
+          <h2  id="FooterNewsletterHeading-footer">Get Panquire updates</h2>
+        </div>
+
+        <form method="post" action="/customer" class="pq-footer-newsletter__form">
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label class="visually-hidden" for="FooterNewsletterEmail-footer">Email address</label>
+          <div class="pq-footer-newsletter__fields">
+            <input
+              id="FooterNewsletterEmail-footer"
+              type="email"
+              name="contact[email]"
+              value=""
+              autocomplete="email"
+              autocapitalize="off"
+              autocorrect="off"
+              placeholder="Enter your email"
+              aria-labelledby="FooterNewsletterHeading-footer"
+              
+              required
+            >
+            <button type="submit">Subscribe</button>
+          </div>
+          
+          
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="pq-container">
+    <div class="pq-footer-columns">
+      
+        <div class="pq-footer-column" ><h2>Shop</h2>
+          
+            
+
+
+<nav aria-label="Shop">
+  
+      <a href="/panquire-store-test/pages/compare/">Panquire vs Competitors</a>
+      <a href="https://panquire.com/products/t-01">T-01</a>
+      <a href="https://panquire.com/products/t-02">T-02</a>
+      <a href="https://panquire.com/products/t-03">T-03</a>
+    
+</nav>
+
+          
+          
+          
+        </div>
+      
+        <div class="pq-footer-column" ><h2>Company</h2>
+          
+            
+
+
+<nav aria-label="Company">
+  
+      <a href="/panquire-store-test/pages/about/">About Us <span class="pq-footer-link-detail">Our Story, Team &amp; Mission</span></a>
+      <a href="/panquire-store-test/pages/partners/#partners">Strategic Partnerships</a>
+    
+</nav>
+
+          
+          
+          
+        </div>
+      
+        <div class="pq-footer-column" ><h2>Business &amp; Partners</h2>
+          
+            
+
+
+<nav aria-label="Business &amp; Partners">
+  
+      <a href="/panquire-store-test/pages/partners/#corporate-purchase">Corporate &amp; Bulk Purchase <span class="pq-footer-link-detail">Dealers &amp; Fleet</span></a>
+      <a href="/panquire-store-test/pages/partners/#affiliate-program">Affiliate Program</a>
+      <a href="/panquire-store-test/pages/partners/#affiliate-terms">Affiliate Terms</a>
+    
+</nav>
+
+          
+          
+          
+        </div>
+      
+        <div class="pq-footer-column" ><h2>Customer Care</h2>
+          
+            
+
+
+<nav aria-label="Customer Care">
+  
+      <a href="/panquire-store-test/pages/contact/">Contact Us</a>
+      <a href="/panquire-store-test/policies/shipping-policy/">Shipping Policy</a>
+      <a href="/panquire-store-test/pages/tos/#payment">Payment Methods</a>
+      <a href="/panquire-store-test/pages/tos/#warranty">Warranty Policy</a>
+      <a href="/panquire-store-test/policies/refund-policy/">Returns &amp; Refunds</a>
+  
+</nav>
+
+          
+          
+          
+        </div>
+      
+        <div class="pq-footer-column" ><h2>Company</h2>
+          <nav aria-label="Company"></nav>
+          
+          
+          
+        </div>
+      
+
+      <aside class="pq-footer-community" aria-label="Community and support">
+        <div class="pq-footer-social" aria-labelledby="FooterSocialHeading-footer">
+          <h2 id="FooterSocialHeading-footer">Follow Panquire</h2>
+          <div class="pq-social-links">
+            
+              <a href="https://www.facebook.com/profile.php?id=61596776540040" target="_blank" rel="noopener noreferrer" aria-label="Facebook — opens in a new tab">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M13.7 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.7 1.8-1.7h1.9V2.5c-.3 0-1.5-.2-2.8-.2-2.8 0-4.7 1.7-4.7 4.8v2.4H6.8V13h3.1v9h3.8Z"/>
+    
+</svg>
+</a>
+            
+            
+              <a href="https://www.instagram.com/panquire/" target="_blank" rel="noopener noreferrer" aria-label="Instagram — opens in a new tab">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path fill-rule="evenodd" d="M7.2 2.4h9.6a4.8 4.8 0 0 1 4.8 4.8v9.6a4.8 4.8 0 0 1-4.8 4.8H7.2a4.8 4.8 0 0 1-4.8-4.8V7.2a4.8 4.8 0 0 1 4.8-4.8Zm-.1 2A2.7 2.7 0 0 0 4.4 7v10A2.7 2.7 0 0 0 7 19.6h10a2.7 2.7 0 0 0 2.6-2.7V7A2.7 2.7 0 0 0 17 4.4H7.1ZM12 7.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Zm0 2a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8Zm6.2-2.3a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0Z" clip-rule="evenodd"/>
+    
+</svg>
+</a>
+            
+            
+              <a href="https://www.youtube.com/@Panquire" target="_blank" rel="noopener noreferrer" aria-label="YouTube — opens in a new tab">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M21.6 7.1a3 3 0 0 0-2.1-2.2C17.6 4.4 12 4.4 12 4.4s-5.6 0-7.5.5a3 3 0 0 0-2.1 2.2A31 31 0 0 0 2 12a31 31 0 0 0 .4 4.9 3 3 0 0 0 2.1 2.2c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.2A31 31 0 0 0 22 12a31 31 0 0 0-.4-4.9ZM10 15.3V8.7l5.7 3.3-5.7 3.3Z"/>
+    
+</svg>
+</a>
+            
+            
+              <a href="https://www.tiktok.com/@panquire?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer" aria-label="TikTok — opens in a new tab">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M15.7 2c.3 2.4 1.6 3.9 3.9 4.1v3.1a8 8 0 0 1-3.9-1.1v6.1a6.1 6.1 0 1 1-5.3-6v3.2a3 3 0 1 0 2.2 2.8V2h3.1Z"/>
+  
+</svg>
+</a>
+            
+          </div>
+        </div>
+
+        <div class="pq-footer-contact" aria-labelledby="FooterContactHeading-footer">
+          <h2 id="FooterContactHeading-footer">Contact Us</h2>
+          
+            <a href="tel:+85244390317" aria-label="Phone: +852 44390317"><span class="pq-footer-contact-icon" style="--pq-footer-contact-icon: url('/panquire-store-test/assets/phone-handset-svgrepo-com.svg')" aria-hidden="true"></span><strong>+852 44390317</strong></a>
+          
+          <a href="https://wa.me/393242681317" aria-label="WhatsApp: +393242681317">
+            <span class="pq-footer-contact-icon" style="--pq-footer-contact-icon: url('/panquire-store-test/assets/icon-whatsapp.svg')" aria-hidden="true"></span>
+            <strong>+393242681317</strong>
+          </a>
+          
+            <a href="mailto:support@panquire.com" aria-label="Support: support@panquire.com"><span class="pq-footer-contact-icon" style="--pq-footer-contact-icon: url('/panquire-store-test/assets/mail-shield-svgrepo-com.svg')" aria-hidden="true"></span><strong>support@panquire.com</strong></a>
+          
+        </div>
+      </aside>
+    </div>
+    
+    <div class="pq-footer-bottom">
+      <nav class="pq-footer-legal" aria-label="Legal information">
+        <a href="/panquire-store-test/pages/terms/">Terms &amp; Conditions</a>
+        <a href="/panquire-store-test/policies/privacy-policy/">Privacy Policy</a>
+        
+        
+      </nav>
+      <span>© 2026 Panquire. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>document.addEventListener("submit",event=>event.preventDefault());</script></body></html>

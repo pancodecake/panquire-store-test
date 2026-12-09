@@ -1,0 +1,84 @@
+:root {
+  --pq-content-max: 1360px;
+  --pq-content-gutter: 24px;
+  --pq-content-width: min(var(--pq-content-max), calc(100% - 2 * var(--pq-content-gutter)));
+  --pq-bg: var(--color-bg-page);
+  --pq-accent: var(--color-accent-solid);
+  --pq-secondary: var(--color-secondary-solid);
+  --pq-text: var(--color-text-primary);
+  --pq-muted: var(--color-text-secondary);
+  --pq-surface: var(--color-bg-surface);
+  --pq-line: var(--color-border);
+  --pq-paper: var(--color-bg-surface);
+  --pq-ink: var(--color-text-primary);
+  --pq-placeholder: var(--color-bg-surface);
+  --pq-placeholder-ink: var(--color-text-secondary);
+  --pq-heading-font: var(--font-heading--family, 'Helvetica Neue', Arial, sans-serif);
+  --pq-body-font: var(--font-body--family, 'Helvetica Neue', Arial, sans-serif);
+  --pq-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --pq-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --pq-motion-fast: 150ms;
+  --pq-motion-base: 200ms;
+}
+/* Use the store's gold even when a component supplies its own heading color. */
+.pq-storefront :is(h1, h2),
+.pq-storefront :is(h1, h2) :is(a, span, em, strong, small) {
+  color: var(--bronze-600);
+  -webkit-text-fill-color: currentColor;
+}
+
+.pq-storefront :where(.button, .button-secondary, .button-custom, button.shopify-payment-button__button--unbranded) { font-weight: 600; }
+.pq-storefront :where(.menu-list__link, .menu-list__item, .menu-drawer__menu-item--mainlist) { font-family: var(--pq-heading-font); font-weight: 600; }
+.pq { background: var(--pq-bg); color: var(--pq-text); font: 400 14px/1.5 var(--pq-body-font); overflow-wrap: break-word; }
+.pq *, .pq *::before, .pq *::after { box-sizing: border-box; }
+.pq [hidden] { display: none !important; }
+.pq :is(h1,h2,h3,p,blockquote,dl,dd) { margin: 0; }
+.pq :is(h1,h2,h3) { font-family: var(--pq-heading-font); font-weight: 700; line-height: 1.15; text-wrap: balance; color: inherit; }
+.pq p { text-wrap: pretty; }
+.pq a { color: inherit; text-decoration: none; }
+.pq a:hover { text-decoration-color: var(--color-accent-solid); }
+.pq :is(button,input,summary) { font: inherit; }
+.pq button { cursor: pointer; }
+.pq :focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 4px; }
+.pq-container,
+#MainContent .shopify-policy__container {
+  width: var(--pq-content-width);
+  max-width: none;
+  margin-inline: auto;
+}
+
+#MainContent .shopify-policy__container {
+  padding-inline: 0;
+}
+.pq-section { padding-block: var(--pq-space, 70px); }
+.pq-section-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 20px; margin-block-end: 36px !important; color: var(--color-heading-accent); font-size: clamp(28px, 2.5vw, 40px); letter-spacing: -.035em; }
+.pq-section-title small { color: white!important; font-size: clamp(16px, 1.4vw, 23px); letter-spacing: .01em; }
+.pq-button { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 44px; padding: 10px 24px; border: 1px solid var(--color-action-solid); border-radius: 999px; background: var(--color-action-solid); color: var(--color-text-on-action) !important; font-family: var(--pq-heading-font); font-weight: 600; text-align: center; transition: transform var(--pq-motion-fast) var(--pq-ease-out), background-color var(--pq-motion-base) ease, border-color var(--pq-motion-base) ease, color var(--pq-motion-base) ease, box-shadow var(--pq-motion-base) ease; }
+.pq-button--accent, .pq-button--primary, .pq-button--dark { background: var(--color-action-solid); color: var(--color-text-on-action) !important; border-color: var(--color-action-solid); }
+.pq-button--secondary { background: var(--color-secondary-solid); color: var(--color-text-on-secondary) !important; border-color: var(--color-secondary-solid); }
+.pq-button:not(.pq-button--secondary):hover { background: var(--color-action-solid-hover); border-color: var(--color-action-solid-hover); text-decoration: none; }
+.pq-button--secondary:hover { background: var(--color-secondary-solid); border-color: var(--color-secondary-solid); text-decoration: none; }
+.pq-placeholder { display: grid; place-items: center; width: 100%; height: 100%; min-height: inherit; background: var(--pq-placeholder); color: var(--pq-placeholder-ink); }
+.pq-placeholder span { padding: 12px; font: 400 12px/1.5 var(--pq-body-font); text-align: center; letter-spacing: .04em; }
+.pq-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Shopify provides the title and formatted policy body on native policy routes. */
+.pq-native-policy .content-for-layout {
+  background: var(--pq-bg);
+  color: var(--pq-text);
+}
+.pq-native-policy .shopify-policy__container {
+  font-family: 'Panquire Work Sans', 'Work Sans', Arial, sans-serif;
+  line-height: 1.65;
+  padding-block: clamp(24px, 5vw, 72px);
+}
+.pq-native-policy .shopify-policy__title h1 {
+  color: var(--color-heading-accent);
+  font-family: 'Panquire Montserrat', Montserrat, Arial, sans-serif;
+  text-wrap: balance;
+}
+.pq-native-policy .shopify-policy__body a {
+  color: inherit;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
