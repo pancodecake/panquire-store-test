@@ -13,8 +13,8 @@
 .pq-about-intro h1 { color: var(--color-heading-accent); font-size: clamp(36px,4.5vw,64px); max-width: 18ch; letter-spacing: -.055em; }
 .pq-about-accordion-list { display: grid; gap: 12px; }
 .pq-about-chapter { position: relative; scroll-margin-top: 120px; }
-.pq-about-accordion { position: relative; isolation: isolate; overflow: clip; border: var(--card-border); border-radius: var(--card-radius); background: var(--pq-about-accordion-background,var(--color-card-surface)); box-shadow: var(--card-shadow); transition: background-color 200ms ease, box-shadow 200ms ease; }
-.pq-about-accordion[open] { background-color: var(--pq-about-accordion-background,var(--color-card-surface)); background-image: var(--pq-about-accordion-active,linear-gradient(135deg,var(--color-gold-dark) 0%,var(--color-surface) 42%,var(--color-surface) 100%)); box-shadow: inset 0 0 0 1px rgb(var(--color-selected-variant-text-rgb) / .48), 0 24px 60px rgb(0 0 0 / .18); }
+.pq-about-accordion { position: relative; isolation: isolate; overflow: clip; border-radius: 24px; background: var(--pq-about-accordion-background,var(--color-surface)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .055); transition: background-color 200ms ease, box-shadow 200ms ease; }
+.pq-about-accordion[open] { background-color: var(--pq-about-accordion-background,var(--color-surface)); background-image: var(--pq-about-accordion-active,linear-gradient(135deg,var(--color-gold-dark) 0%,var(--color-surface) 42%,var(--color-surface) 100%)); box-shadow: inset 0 0 0 1px rgb(var(--color-selected-variant-text-rgb) / .48), 0 24px 60px rgb(0 0 0 / .18); }
 .pq-about-accordion summary { position: relative; z-index: 2; display: grid; grid-template-columns: 180px minmax(0,1fr) 24px; gap: 32px; align-items: center; min-height: 100px; padding: 28px 32px; cursor: pointer; list-style: none; }
 .pq-about-accordion summary::-webkit-details-marker { display: none; }
 .pq-about-accordion summary h2 { margin: 0; color: var(--color-heading-accent); font-family: var(--pq-heading-font); font-size: clamp(28px,4vw,54px); line-height: 1.06; letter-spacing: -.05em; }
@@ -70,8 +70,8 @@
 .pq-policy-category { scroll-margin-top: 140px; }
 .pq-policy-category > h2 { color: var(--color-heading-accent); font-size: 26px; margin-block: 40px 20px; }
 .pq-policy-questions { display: grid; gap: 10px; }
-.pq-policy-question { position: relative; overflow: clip; border: var(--card-border); border-radius: var(--card-radius); background: var(--color-card-surface); color: var(--color-text-primary); box-shadow: var(--card-shadow); transition: box-shadow 200ms ease, transform 200ms var(--pq-ease-out); }
-.pq-policy-question[open]:not([data-pq-state='closing']) { border-color: var(--color-border-accent); box-shadow: inset 0 0 0 1px rgb(var(--color-selected-variant-text-rgb) / .7), var(--card-shadow); }
+.pq-policy-question { position: relative; overflow: clip; border: 0; border-radius: var(--pq-policy-panel-radius,24px); background-color: var(--color-surface); background: var(--color-surface); color: var(--color-text-primary); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06); transition: box-shadow 200ms ease, transform 200ms var(--pq-ease-out); }
+.pq-policy-question[open]:not([data-pq-state='closing']) { box-shadow: inset 0 0 0 1px rgb(var(--color-selected-variant-text-rgb) / .7); }
 .pq-policy-flare { position: absolute; z-index: 0; inset: 0; pointer-events: none; opacity: 0; transform: translateX(-45%); background: linear-gradient(105deg,rgba(213,214,216,.26) 0%,rgb(var(--color-selected-variant-text-rgb) / .2) 46%,rgb(var(--color-selected-variant-text-rgb) / .88) 100%); }
 .pq-policy-question summary { position: relative; z-index: 2; list-style: none; padding: 26px 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px; cursor: pointer; color: var(--color-text-primary); font-family: var(--pq-heading-font); font-size: clamp(18px,1.7vw,22px); font-weight: 600; letter-spacing: -.02em; line-height: 1.35; transition: box-shadow 200ms ease; }
 .pq-policy-question[open]:not([data-pq-state='closing']) summary { box-shadow: 0 7px 8px -5px rgb(0 0 0 / .48); }
@@ -128,7 +128,7 @@
   .pq-about { padding-bottom: 72px; }
   .pq-about-intro { padding-block: 56px 36px; }
   .pq-about-accordion-list { width: min(100% - 24px,1050px); gap: 8px; }
-
+  .pq-about-accordion { border-radius: 18px; }
   .pq-about-accordion summary { grid-template-columns: minmax(0,1fr) 22px; gap: 16px; min-height: 94px; padding: 20px; }
   .pq-about-accordion summary h2 { font-size: clamp(28px,9vw,40px); }
   .pq-chapter-marker { grid-column: 1 / -1; gap: 10px; }
@@ -141,7 +141,7 @@
   .pq-policy-search-row { padding-inline: 10px; gap: 8px; }
   .pq-policy-search-row > svg { display: none; }
   .pq-policy-search button { padding-inline: 12px; }
-
+  .pq-policy-question { border-radius: min(var(--pq-policy-panel-radius,24px),18px); }
   .pq-policy-question summary { font-size: 17px; padding: 22px 20px; gap: 16px; }
   .pq-policy-answer { padding: 30px 24px 32px 37px; font-size: 15px; line-height: 1.72; }
   .pq-policy-answer::before { top: 22px; bottom: 22px; inset-inline-start: 20px; }
