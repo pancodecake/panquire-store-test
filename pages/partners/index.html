@@ -230,286 +230,6 @@
   }
 
 
-  .pq-header-location {
-    position: relative;
-    --location-surface: #151619;
-    --location-text: #f3f3f1;
-    --location-muted: #bcbdc2;
-    --location-line: #414349;
-    --location-gold: #df9f44;
-    --location-transition: 220ms var(--pq-ease-out);
-    color: var(--location-text);
-    font-family: var(--pq-body-font);
-    font-size: 14px;
-  }
-
-  .pq-header-location__trigger {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    min-height: 44px;
-    width: 170px;
-    padding: 4px 10px;
-    list-style: none;
-    cursor: pointer;
-    border: 1px solid var(--location-line);
-    border-radius: 12px;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--location-surface) 96%, white), var(--location-surface));
-    box-shadow: inset 0 1px rgb(255 255 255 / .05);
-    transition: border-color 220ms ease, box-shadow 220ms ease, border-radius 220ms ease, color 180ms ease;
-  }
-
-  .pq-header-location__trigger::-webkit-details-marker { display: none; }
-  .pq-header-location[data-location-pending] {
-    --location-transition: 150ms var(--pq-ease-out);
-  }
-  .pq-header-location[data-location-pending] .pq-header-location__trigger {
-    border-color: var(--location-gold);
-    cursor: progress;
-  }
-  .pq-header-location[data-location-pending] .pq-header-location__trigger > svg {
-    visibility: hidden;
-    transition: visibility 0s linear 150ms;
-  }
-  .pq-header-location[data-location-pending] .pq-header-location__trigger::before {
-    content: '';
-    position: absolute;
-    inset-inline-end: 12px;
-    width: 12px;
-    height: 12px;
-    border: 1.5px solid var(--location-line);
-    border-block-start-color: var(--location-gold);
-    border-radius: 50%;
-    opacity: 0;
-    animation: pq-location-wait 650ms linear 150ms infinite;
-  }
-  @keyframes pq-location-wait {
-    from { opacity: 1; transform: rotate(0deg); }
-    to { opacity: 1; transform: rotate(360deg); }
-  }
-  .pq-header-location__trigger::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--location-gold);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--location-transition);
-  }
-
-  .pq-header-location__trigger > svg { flex: none; transition: transform var(--location-transition), color 180ms ease; }
-  .pq-header-location[open] .pq-header-location__trigger { border-color: var(--location-line); border-radius: 12px 12px 8px 8px; color: var(--location-surface); }
-  .pq-header-location[open] .pq-header-location__trigger::after { transform: scaleX(1); transform-origin: right; }
-  .pq-header-location[open] .pq-header-location__trigger > svg { transform: rotate(180deg); color: inherit; }
-  .pq-header-location[open] .pq-header-location__label { color: inherit; }
-  .pq-header-location__copy { display: grid; min-width: 0; gap: 2px; }
-  .pq-header-location__label { color: var(--location-muted); font-size: 10px; line-height: 1.1; }
-  .pq-header-location__selected { display: flex; align-items: center; min-width: 0; gap: 7px; font-size: 12px; font-weight: 600; }
-  .pq-header-location__selected [data-location-name] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .pq-header-location__selected-currency { flex: none; font-size: 10px; font-variant-numeric: tabular-nums; }
-  .pq-header-location img.pq-header-location__flag {
-    flex: none;
-    inline-size: 24px;
-    block-size: 24px;
-    border-radius: 50%;
-    object-fit: cover;
-  }
-
-  .pq-header-location__selected img.pq-header-location__flag {
-    inline-size: 20px;
-    block-size: 20px;
-  }
-
-  .pq-header-location__panel {
-    position: absolute;
-    z-index: 5;
-    inset-block-start: calc(100% + 8px);
-    inset-inline-end: 0;
-    width: min(360px, calc(100vw - 32px));
-    padding: 8px;
-    border: 1px solid var(--location-line);
-    border-radius: 17px;
-    background: var(--location-surface);
-    color: var(--location-text);
-    box-shadow: 0 24px 60px rgb(0 0 0 / .38), inset 0 1px rgb(255 255 255 / .05);
-    transform-origin: top;
-  }
-
-  .pq-header-location[open] .pq-header-location__panel {
-    animation: pq-location-open var(--location-transition) both;
-  }
-
-  @keyframes pq-location-open {
-    from { opacity: 0; transform: translateY(-9px) scale(.985); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
-  @supports selector(details::details-content) {
-    .pq-header-location::details-content {
-      transition: content-visibility var(--location-transition) allow-discrete;
-    }
-    .pq-header-location .pq-header-location__panel {
-      animation: none;
-      opacity: 0;
-      transform: translateY(-9px) scale(.985);
-      pointer-events: none;
-      transition: opacity 190ms ease, transform var(--location-transition);
-    }
-    .pq-header-location[open] .pq-header-location__panel {
-      animation: none;
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-  }
-
-  .pq-header-location__search {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding-inline: 10px;
-    margin-block-end: 6px;
-    border: 1px solid var(--location-line);
-    border-radius: 5px;
-  }
-
-  .pq-header-location__search:focus-within { border-color: var(--location-gold); }
-  .pq-header-location__language:not([hidden]) {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 4px 2px;
-  }
-  .pq-header-location__language select {
-    min-width: 0;
-    max-width: 65%;
-    border: 1px solid var(--location-line);
-    border-radius: 6px;
-    padding: 6px 8px;
-    background-color: var(--location-surface);
-    color: var(--location-text);
-    font: inherit;
-  }
-  .pq-header-location__search svg { width: 19px; height: 19px; flex: none; }
-  .pq-header-location__search input {
-    width: 100%;
-    min-height: 42px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    font-size: 16px;
-    color-scheme: dark;
-  }
-
-  .pq-header-location__search input::placeholder { color: var(--location-muted); }
-  .pq-header-location__countries {
-    display: grid;
-    gap: 2px;
-    max-height: min(50dvh, 390px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--location-muted) transparent;
-    margin: 0;
-    padding: 2px;
-    list-style: none;
-  }
-
-  .pq-header-location__option {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    min-height: 44px;
-    padding: 7px 10px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    background: transparent;
-    color: var(--location-text);
-    font: inherit;
-    text-align: start;
-    cursor: pointer;
-    transition: background-color 180ms ease, border-color 180ms ease;
-  }
-
-  .pq-header-location__option::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: color-mix(in srgb, var(--location-gold) 15%, var(--location-surface));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--location-transition);
-  }
-
-  .pq-header-location__currency { justify-self: end; white-space: nowrap; color: var(--location-muted); font-size: 12px; }
-  .pq-header-location__option[aria-current="true"] { border-color: color-mix(in srgb, var(--location-gold) 60%, var(--location-line)); background: color-mix(in srgb, var(--location-gold) 12%, var(--location-surface)); }
-  .pq-header-location__option:is(:focus-visible, :active)::before { transform: scaleX(1); transform-origin: right; }
-  .pq-header-location__full {
-    width: 100%;
-    min-height: 44px;
-    margin-block-start: 6px;
-    border: 0;
-    border-block-start: 1px solid var(--location-line);
-    background: transparent;
-    color: var(--location-gold);
-    font: inherit;
-    text-underline-offset: 4px;
-  }
-  .pq-header-location__empty { margin: 0; padding: 12px 10px; color: var(--location-muted); }
-
-  @media (hover: hover) {
-    .pq-header-location__trigger:hover { border-color: var(--location-gold); box-shadow: 0 0 0 3px rgb(223 159 68 / .09), inset 0 1px rgb(255 255 255 / .07); }
-    .pq-header-location__option:hover::before { transform: scaleX(1); transform-origin: right; }
-    .pq-header-location__full:hover { text-decoration: underline; }
-  }
-
-  .pq-header-location :is(summary, button):focus-visible {
-    outline: 2px solid var(--location-gold);
-    outline-offset: 1px;
-  }
-
-  .pq-header-location .pq-header-location__search input:focus-visible { outline: none; }
-
-  @media (max-width: 1140px) {
-    .pq-header-location { position: static; }
-    .pq-header-location__panel { inset-block-start: calc(100% + 4px); inset-inline-end: var(--pq-content-gutter); }
-  }
-
-  @media (max-width: 520px) {
-    .pq-header-location__trigger { width: min(150px, calc(100vw - 240px)); min-width: 0; gap: 4px; padding-inline: 6px; }
-    .pq-header-location__copy, .pq-header-location__selected { min-width: 0; }
-    .pq-header-location__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .pq-header-location::details-content { transition: none; }
-    .pq-header-location[data-location-pending] .pq-header-location__trigger::before { animation: none; opacity: 1; }
-    .pq-header-location__trigger,
-    .pq-header-location__trigger::after,
-    .pq-header-location__trigger > svg,
-    .pq-header-location__panel,
-    .pq-header-location__option,
-    .pq-header-location__option::before {
-      animation: none !important;
-      transition: none !important;
-    }
-  }
-
-
   .pq-payment-methods {
     display: grid;
     gap: 8px;
@@ -757,57 +477,6 @@
 
 </nav>
     <div class="pq-header-actions">
-      
-
-
-  <details class="pq-header-location" data-header-location>
-    <summary class="pq-header-location__trigger">
-      <span class="pq-header-location__copy">
-        <span class="pq-header-location__label">Country/<strong>Currency</strong></span>
-        <span class="pq-header-location__selected">
-          <img alt="" width="20" height="20" src="/panquire-store-test/assets/panquire-logo-transparent.svg">
-          <span data-location-name>United States</span>
-          <span class="pq-header-location__selected-currency" data-location-selected-currency>USD</span>
-        </span>
-      </span>
-      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </summary>
-    <form method="post" action="/localization" class="pq-header-location__panel">
-      <input type="hidden" name="language_code" data-published-languages="en" disabled>
-      <input type="hidden" name="country_code" value="US" data-location-manual-country disabled>
-      
-      <div class="pq-header-location__search" data-location-search hidden>
-        
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
-    
-</svg>
-
-        <label class="visually-hidden" for="HeaderLocation-header-search">Find country</label>
-        <input id="HeaderLocation-header-search" type="search" autocomplete="off" placeholder="Search" aria-controls="HeaderLocation-header-countries">
-      </div>
-      <ul class="pq-header-location__countries" id="HeaderLocation-header-countries" role="list"><li>
-              <button type="submit" name="country_code" value="FR" class="pq-header-location__option" data-currency="EUR" data-languages="">
-                <img class="pq-header-location__flag" src="/panquire-store-test/assets/panquire-logo-transparent.svg" width="24" height="24" alt="" loading="lazy">
-                <span>France</span>
-                <span class="pq-header-location__currency">EUR / €</span>
-              </button>
-            </li><li>
-              <button type="submit" name="country_code" value="US" class="pq-header-location__option" data-currency="USD" data-languages="" aria-current="true">
-                <img class="pq-header-location__flag" src="/panquire-store-test/assets/panquire-logo-transparent.svg" width="24" height="24" alt="" loading="lazy">
-                <span>United States</span>
-                <span class="pq-header-location__currency">USD / $</span>
-              </button>
-            </li></ul>
-      <button type="button" class="pq-header-location__full" data-location-full aria-controls="HeaderLocation-header-countries" aria-expanded="false" hidden>Full Location List</button>
-      <p class="pq-header-location__empty" role="status" data-location-empty hidden>No results found</p>
-    </form>
-  </details>
-  <script src="/panquire-store-test/assets/pq-header-location.js" type="module"></script>
-
-
-
-
       <a class="pq-icon-button" href="https://panquire.com/search" aria-label="Search">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
   <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
@@ -816,14 +485,14 @@
 </a>
       <header-actions>
         
-          <a class="pq-icon-button" href="https://panquire.com/cart" aria-label="Cart">
+          <button class="pq-icon-button button-unstyled" type="button" data-demo-cart-open aria-haspopup="dialog" aria-controls="panquire-demo-cart" aria-label="Open demo cart">
             
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
   <path d="M2 3h3l3 13h11l3-9H6M9 21h.01M19 21h.01"/>
     
 </svg>
 
-          </a>
+          </button>
         
         <span ref="liveRegion" class="visually-hidden" role="status"></span>
       </header-actions>
@@ -1210,4 +879,23 @@
   </div>
 </footer>
 
-<script>document.addEventListener("submit",event=>event.preventDefault());</script></body></html>
+<dialog class="pq-cart-panel pq-cart-preview" id="panquire-demo-cart" aria-labelledby="pq-demo-cart-title">
+<header class="pq-cart-heading"><h2 id="pq-demo-cart-title">Cart <span class="pq-cart-count-chip" data-cart-count>1</span></h2><button type="button" class="pq-cart-close" data-cart-close aria-label="Close cart">✕</button></header>
+<div data-cart-filled>
+  <div class="pq-cart-items"><article class="pq-cart-item-card">
+    <div class="pq-cart-media"><img src="/panquire-store-test/assets/panquire-t01-product.png" width="3200" height="2560" alt="Panquire T-01 electric dirt bike"></div>
+    <div class="pq-cart-details"><h3><span class="pq-cart-model">T-01 |</span> Electric Dirt Bike</h3><p class="pq-cart-description">Lightweight, high-performance e-dirt bike with 9,500 W peak power, 270 Nm (199 lb-ft) torque and a 60 V, 31.2 Ah battery, designed for off-road riding by teens and adults.</p><p class="pq-cart-variant">Black Friday 2026 · NA · T-01 / T-03</p></div>
+    <button type="button" class="pq-cart-remove" data-cart-remove aria-label="Remove T-01"><img alt="" src="/panquire-store-test/assets/icon-delete.svg" width="16" height="16"></button>
+    <div class="pq-cart-stepper"><button type="button" data-cart-minus aria-label="Decrease quantity" disabled>−</button><output data-cart-quantity aria-live="polite" aria-label="Quantity">1</output><button type="button" data-cart-plus aria-label="Increase quantity">+</button></div>
+    <div class="pq-cart-price"><s class="pq-cart-original" data-cart-regular>$3,970.00 USD</s><strong class="pq-cart-sale"><img src="/panquire-store-test/assets/32-percent-badge-longer-minus.svg" alt="32% off" width="38" height="38"><span data-cart-price>$2,699.00 USD</span></strong></div>
+  </article></div>
+  <div class="pq-cart-summary"><div class="pq-cart-subtotal"><span>Subtotal</span><strong data-cart-subtotal aria-live="polite">$2,699.00 USD</strong></div>
+    <p class="pq-cart-note">Taxes may apply. <a href="/panquire-store-test/policies/shipping-policy/">Free shipping is included in the product price.</a></p>
+    <button type="button" class="pq-cart-checkout" disabled aria-describedby="pq-demo-checkout-note">Checkout</button>
+    <p id="pq-demo-checkout-note" class="pq-cart-note">Checkout is disabled in this demo.</p>
+    <strong>Payment methods</strong><div class="pq-demo-payments"><img width="38" height="24" src="/panquire-store-test/assets/visa-9eb63077.svg" alt="Visa"><img width="38" height="24" src="/panquire-store-test/assets/mastercard-a75a62b2.svg" alt="Mastercard"><img width="38" height="24" src="/panquire-store-test/assets/maestro-374a004e.svg" alt="Maestro"><img width="38" height="24" src="/panquire-store-test/assets/jcb-7d183b7c.svg" alt="JCB"><img width="38" height="24" src="/panquire-store-test/assets/american-express-9f8063d6.svg" alt="American Express"><img width="38" height="24" src="/panquire-store-test/assets/diners-club-7cdca5fe.svg" alt="Diners Club"><img width="38" height="24" src="/panquire-store-test/assets/discover-ce652c8c.svg" alt="Discover"></div>
+    <nav class="pq-cart-policy-links" aria-label="Store policies"><a href="/panquire-store-test/pages/tos/">Terms and Policies</a><a href="https://panquire.com/policies/privacy-policy">Privacy policy</a></nav>
+  </div>
+</div>
+<div class="pq-cart-empty" data-cart-empty hidden><p>Your cart is empty.</p><button type="button" data-cart-reset>Restore sample item</button></div>
+</dialog><link rel="stylesheet" href="/panquire-store-test/assets/panquire-cart.css"><script defer src="/panquire-store-test/assets/panquire-cart-demo.js"></script><script>document.addEventListener("submit",event=>event.preventDefault());</script></body></html>
