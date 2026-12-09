@@ -58,8 +58,14 @@
 {% endstyle %}
 {% capture navigation_left %}{% render 'pq-navigation', group: 'left' %}{% endcapture %}
 {% capture navigation_right %}{% render 'pq-navigation', group: 'right', menu: section.settings.menu %}{% endcapture %}
+{% liquid
+  assign show_announcement = true
+  if request.page_type == 'index' and section.settings.show_home_announcement == false
+    assign show_announcement = false
+  endif
+%}
 <header class="pq pq-header">
-  {% if section.settings.announcement != blank %}<div class="pq-announcement pq-announcement--snowcap">
+  {% if show_announcement and section.settings.announcement != blank %}<div class="pq-announcement pq-announcement--snowcap">
     <svg class="pq-announcement__snowcap-art" aria-hidden="true" focusable="false">
       <defs>
         {% comment %}Frame the solid top edge and mirror the tile to match its edges at each join.{% endcomment %}
@@ -79,7 +85,7 @@
     <span class="pq-announcement__message">{% if section.settings.announcement == 'Panquire Electric Dirt Bike Holiday Sale is now LIVE' %}{{ 'panquire.holiday.announcement' | t | escape }}{% else %}{{ section.settings.announcement | escape }}{% endif %}</span>
   </div>{% endif %}
   <div class="pq-header-row pq-container">
-    <a class="pq-wordmark" href="{{ routes.root_url }}"><img class="pq-brand-emblem" src="{{ 'panquire-logo-transparent.svg' | asset_url }}" width="36" height="36" alt="{{ settings.pq_store_name | default: 'Panquire' | escape }}"></a>
+    <a class="pq-wordmark" href="{{ routes.root_url }}"><img class="pq-brand-emblem" src="{{ 'panquire-logo-transparent.svg' | asset_url }}" width="44" height="36" alt="{{ settings.pq_store_name | default: 'Panquire' | escape }}"></a>
     <nav class="pq-desktop-nav" aria-label="{{ 'panquire.main_navigation' | t }}">{{ navigation_left }}</nav>
     <div class="pq-header-actions">
       <nav class="pq-desktop-nav pq-desktop-nav--right" aria-label="Company and support">{{ navigation_right }}</nav>
@@ -109,11 +115,11 @@
         {% endif %}
         <span ref="liveRegion" class="visually-hidden" role="status"></span>
       </header-actions>
+      <details class="pq-mobile-menu">
+        <summary aria-label="{{ 'panquire.menu' | t }}"><span class="pq-mobile-menu-icon" aria-hidden="true"><span></span><span></span></span></summary>
+        <nav aria-label="{{ 'panquire.main_navigation' | t }}">{{ navigation_left }}{{ navigation_right }}</nav>
+      </details>
     </div>
-    <details class="pq-mobile-menu">
-      <summary aria-label="{{ 'panquire.menu' | t }}"><span class="pq-mobile-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></summary>
-      <nav aria-label="{{ 'panquire.main_navigation' | t }}">{{ navigation_left }}{{ navigation_right }}</nav>
-    </details>
   </div>
 </header>
 <script src="{{ 'cart-icon.js' | asset_url }}" type="module" fetchpriority="low"></script>
@@ -123,7 +129,11 @@
 {
   "name": "Panquire header",
   "enabled_on": { "groups": ["header"] },
-  "settings": [{ "type": "text", "id": "announcement", "label": "Announcement", "default": "Welcome to Panquire" }, {"type":"link_list","id":"menu","label":"Main navigation menu"}],
+  "settings": [
+    { "type": "text", "id": "announcement", "label": "Announcement", "default": "Welcome to Panquire" },
+    { "type": "checkbox", "id": "show_home_announcement", "label": "Show announcement on homepage", "default": false },
+    { "type": "link_list", "id": "menu", "label": "Main navigation menu" }
+  ],
   "presets": [{ "name": "Panquire header" }]
 }
 {% endschema %}
