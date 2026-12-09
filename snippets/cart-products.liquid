@@ -149,7 +149,7 @@
               <tr
                 id="CartItem-{{ item.key }}"
                 role="row"
-                class="cart-items__table-row{% if item.parent_relationship.parent != null %} cart-items__nested-line{% endif %}{% if context == 'drawer' %}{% unless item.unit_price_measurement %} cart-items__table-row--full-width-variants{% endunless %}{% endif %}"
+                class="cart-items__table-row{% if context == 'drawer' %} pq-cart-item-card{% endif %}{% if item.parent_relationship.parent != null %} cart-items__nested-line{% endif %}{% if context == 'drawer' %}{% unless item.unit_price_measurement %} cart-items__table-row--full-width-variants{% endunless %}{% endif %}"
                 ref="cartItemRows[]"
                 data-parent-key="{{ item.parent_relationship.parent.key }}"
                 data-key="{{ item.key }}"
@@ -205,7 +205,11 @@
                           aria-label="{{ 'accessibility.nested_product' | t: product_title: item.product.title, parent_title: item.parent_relationship.parent.title | escape }}"
                         {% endif %}
                       >
-                        {{- item.product.title -}}
+                        {%- if context == 'drawer' and item.product.handle == 't-01' or context == 'drawer' and item.product.handle == 't-02' or context == 'drawer' and item.product.handle == 't-03' -%}
+                          <strong class="pq-cart-model">{{ item.product.handle | upcase }}</strong><span class="pq-cart-model" aria-hidden="true"> | </span>{% assign model_prefix = item.product.handle | upcase %}{{ item.product.title | remove_first: model_prefix | strip | remove_first: '|' | strip | escape }}
+                        {%- else -%}
+                          {{- item.product.title | escape -}}
+                        {%- endif -%}
                       </a>
                       {%- render 'cart-disclosure-tooltip',
                         product: item.product,
@@ -213,6 +217,7 @@
                         mode: 'trigger'
                       -%}
                     </div>
+                    {% if context == 'drawer' and item.product.description != blank %}<p class="pq-cart-description">{{ item.product.description | strip_html | truncatewords: 32 | escape }}</p>{% endif %}
                     {% if item.product.vendor and block_settings.vendor %}
                       <p>
                         <bdi>{{ item.product.vendor }}</bdi>
@@ -410,6 +415,10 @@
                   role="cell"
                   headers="productTotal"
                 >
+                  {% assign retail_unit_price = item.variant.compare_at_price | default: 0 | at_least: item.original_price %}
+                  {% if context == 'drawer' and retail_unit_price > item.final_price %}
+                    <s class="pq-cart-original">{{ retail_unit_price | times: item.quantity | money_with_currency }}</s>
+                  {% endif %}
                   <text-component value="{{ price | strip_html }}"
                     ><bdi>{{ price }}</bdi></text-component
                   >

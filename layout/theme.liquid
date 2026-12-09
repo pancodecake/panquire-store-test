@@ -32,6 +32,7 @@
     {% render 'pq-brand-fonts' %}
     {{ 'panquire-rebuild-base.css' | asset_url | stylesheet_tag }}
     {{ 'panquire-rebuild-shell.css' | asset_url | stylesheet_tag }}
+    {% if settings.cart_type == 'drawer' %}{{ 'panquire-cart.css' | asset_url | stylesheet_tag }}{% endif %}
     {% if template.name == 'page' %}
       {% case template.suffix %}
         {% when 'about', 'partners', 'terms', 'contact', 'compare' %}

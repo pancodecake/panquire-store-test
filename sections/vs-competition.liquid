@@ -50,17 +50,18 @@
     "regionalTables": {% render 'pq-comparison-reference' %},
     "regionalCurrency": {{ comparison_currency | json }},
     "regionalCountry": {{ localization.country.iso_code | json }},
-    "regionalImages": {
+  {% endif %}
+  "competitorImageFallbacks": {
       "mantis-x": {{ 'pq-showdown-mantis-x.webp' | asset_url | json }},
       "mini-r": {{ 'pq-showdown-mini-r.webp' | asset_url | json }},
       "talaria-sting-r-mx4": {{ 'pq-showdown-talaria-sting-r-mx4.webp' | asset_url | json }},
+      "light-bee-x": {{ 'pq-showdown-light-bee-x.webp' | asset_url | json }},
       "light-bee-x-2026": {{ 'pq-showdown-light-bee-x.webp' | asset_url | json }},
       "arctic-leopard-spirit-xf-pro": {{ 'pq-showdown-arctic-leopard-spirit-xf-pro.webp' | asset_url | json }},
       "ktm-sx-e-5": {{ 'pq-showdown-ktm-sx-e-5.webp' | asset_url | json }},
       "x7-spark": {{ 'pq-showdown-x7-spark.webp' | asset_url | json }},
       "ktm-freeride-e": {{ 'pq-showdown-ktm-freeride-e.webp' | asset_url | json }}
     },
-  {% endif %}
   "products": [
     {% render 'comparison-record', record: first_product, kind: 'product', fallback_name: 'T-01', fallback_handle: 't-01', competitors: section.settings.t01_competitors %},
     {% render 'comparison-record', record: second_product, kind: 'product', fallback_name: 'T-02', fallback_handle: 't-02', competitors: section.settings.t02_competitors %},
@@ -109,7 +110,7 @@
             <img data-image width="1000" height="700" sizes="(max-width: 700px) 90vw, 440px" alt="" hidden>
             <div class="pq-compare__placeholder" data-placeholder>
               <svg viewBox="0 0 320 180" fill="none" aria-hidden="true"><circle cx="72" cy="120" r="35"/><circle cx="250" cy="120" r="35"/><path d="M72 120 115 58 168 120H72l61-43 51 4 29-41 37 80M168 120l29-63-45-7-19 27m64-20 16-17-14-13h-25M103 55h54M61 159h200"/></svg>
-              <span>{{ 'panquire.storefront.product_image' | t | escape_once }}</span>
+              <span>Image unavailable</span>
             </div>
           </div>
           <div class="pq-compare__pill" {% unless section.settings.show_price or section.settings.show_source %}hidden{% endunless %}>

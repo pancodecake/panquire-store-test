@@ -650,7 +650,7 @@
       const asset = side === 'panquire' ? this.config.productImages?.[handle] : this.config.regionalImages?.[handle];
       if (asset) return { src: asset };
       if (record?.image?.src) return record.image;
-      const fallback = side === 'panquire' ? this.config.productImageFallbacks?.[handle] : null;
+      const fallback = side === 'panquire' ? this.config.productImageFallbacks?.[handle] : this.config.competitorImageFallbacks?.[handle];
       return fallback ? { src: fallback } : null;
     }
 
