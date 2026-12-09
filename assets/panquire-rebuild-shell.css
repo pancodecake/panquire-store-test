@@ -284,7 +284,8 @@
 .pq-header .pq-header-row { position: static; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 12px; }
 .pq-header .pq-wordmark { grid-column: 2; grid-row: 1; justify-self: center; }
 .pq-header .pq-desktop-nav { grid-column: 1; grid-row: 1; justify-content: flex-start; gap: clamp(8px, .8vw, 16px); }
-.pq-header .pq-desktop-nav :is(a, summary) { font-size: .75rem; }
+.pq-header .pq-desktop-nav > a, .pq-header .pq-desktop-nav .pq-model-menu > summary { font-size: .9375rem; font-weight: 600; line-height: 1.2; }
+.pq-header .pq-desktop-nav .pq-model-menu > summary { font-weight: 700; }
 .pq-header .pq-header-actions { grid-column: 3; grid-row: 1; justify-self: end; margin: 0; }
 .pq-header .pq-mobile-menu { grid-column: 1; grid-row: 1; justify-self: start; }
 .pq-footer-bottom { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
