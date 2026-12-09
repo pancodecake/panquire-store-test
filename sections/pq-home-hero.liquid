@@ -31,19 +31,7 @@
         <source src="{{ media_url }}.HD-720p-4.5Mbps-96301585.mp4" type="video/mp4">
       </video>
     {% endif %}
-    {% if has_video %}
-      <button
-        type="button"
-        class="pq-home-hero__playback"
-        data-play="{{ 'accessibility.play_video' | t | escape }}"
-        data-pause="{{ 'accessibility.pause_video' | t | escape }}"
-        aria-label="{{ 'accessibility.play_video' | t | escape }}"
-        hidden
-      >
-        <span class="pq-home-hero__play-icon" aria-hidden="true">▶</span>
-        <span class="pq-home-hero__pause-icon" aria-hidden="true">Ⅱ</span>
-      </button>
-    {% endif %}
+
   </pq-hero-video>
 
   <div class="pq-home-hero__copy">
