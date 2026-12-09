@@ -2,19 +2,21 @@
   Shared Panquire navigation. Page destinations are configured in theme settings.
 
   @param {object} [menu] - Optional Shopify menu selected in the header section.
+  @param {string} [group] - Left or right navigation group.
 {% enddoc %}
+{% if group != 'right' %}
 {% assign dirt_bikes_label = 'panquire.shopping.electric_dirt_bikes' | t %}
 {% assign motorcycles_label = 'panquire.shopping.electric_motorcycles' | t %}
 {% render 'pq-model-menu', label: dirt_bikes_label, handles: 't-01,t-02' %}
 {% render 'pq-model-menu', label: motorcycles_label, handles: 't-03' %}
+<a href="{% render 'pq-local-path', url: '/pages/compare' %}"{% if page.handle == 'compare' %} aria-current="page"{% endif %}>{{ 'panquire.storefront.panquire_vs_competitors' | t | escape_once }}</a>
+{% endif %}
+{% if group != 'left' %}
 {% if menu != blank %}
-  {% assign has_comparison_link = false %}
   {% for link in menu.links %}
-    {% if link.url contains '/pages/compare' %}{% assign has_comparison_link = true %}{% endif %}
     {% assign link_label = link.title | downcase %}
-    {% unless link.url == routes.root_url or link_label == 'products' or link.url == '/pages/products' or link.url == '/products' or link.url contains '/collections' %}<a href="{% render 'pq-local-path', url: link.url %}"{% if link.current %} aria-current="page"{% endif %}>{% if link.url contains '/pages/compare' %}{{ 'panquire.storefront.panquire_vs_competitors' | t | escape_once }}{% else %}{{ link.title | escape }}{% endif %}</a>{% endunless %}
+    {% unless link.url == routes.root_url or link_label == 'products' or link.url == '/pages/products' or link.url == '/products' or link.url contains '/collections' or link.url contains '/pages/compare' %}<a href="{% render 'pq-local-path', url: link.url %}"{% if link.current %} aria-current="page"{% endif %}>{% if link.url contains '/pages/compare' %}{{ 'panquire.storefront.panquire_vs_competitors' | t | escape_once }}{% else %}{{ link.title | escape }}{% endif %}</a>{% endunless %}
   {% endfor %}
-  {% unless has_comparison_link %}<a href="{% render 'pq-local-path', url: '/pages/compare' %}"{% if page.handle == 'compare' %} aria-current="page"{% endif %}>{{ 'panquire.storefront.panquire_vs_competitors' | t | escape_once }}</a>{% endunless %}
 {% else %}
 <a href="{% render 'pq-local-path', url: '/pages/compare' %}"{% if page.handle == 'compare' %} aria-current="page"{% endif %}>{{ 'panquire.storefront.panquire_vs_competitors' | t | escape_once }}</a>
 {% assign about_url = settings.pq_about_url | default: '/pages/about' %}
@@ -23,4 +25,5 @@
 <a href="{% render 'pq-local-path', url: partners_url %}"{% if page.handle == 'partners' %} aria-current="page"{% endif %}>{{ 'panquire.partners' | t }}</a>
 {% assign terms_url = pages.tos.url | default: '/pages/tos' %}
 <a href="{% render 'pq-local-path', url: terms_url %}"{% if page.handle == 'tos' %} aria-current="page"{% endif %}>{{ 'panquire.terms' | t }}</a>
+{% endif %}
 {% endif %}

@@ -56,7 +56,8 @@
     padding: 12px;
   }
 {% endstyle %}
-{% capture panquire_navigation %}{% render 'pq-navigation', menu: section.settings.menu %}{% endcapture %}
+{% capture navigation_left %}{% render 'pq-navigation', group: 'left' %}{% endcapture %}
+{% capture navigation_right %}{% render 'pq-navigation', group: 'right', menu: section.settings.menu %}{% endcapture %}
 <header class="pq pq-header">
   {% if section.settings.announcement != blank %}<div class="pq-announcement pq-announcement--snowcap">
     <svg class="pq-announcement__snowcap-art" aria-hidden="true" focusable="false">
@@ -79,8 +80,9 @@
   </div>{% endif %}
   <div class="pq-header-row pq-container">
     <a class="pq-wordmark" href="{{ routes.root_url }}"><img class="pq-brand-emblem" src="{{ 'panquire-logo-transparent.svg' | asset_url }}" width="36" height="36" alt="{{ settings.pq_store_name | default: 'Panquire' | escape }}"></a>
-    <nav class="pq-desktop-nav" aria-label="{{ 'panquire.main_navigation' | t }}">{{ panquire_navigation }}</nav>
+    <nav class="pq-desktop-nav" aria-label="{{ 'panquire.main_navigation' | t }}">{{ navigation_left }}</nav>
     <div class="pq-header-actions">
+      <nav class="pq-desktop-nav pq-desktop-nav--right" aria-label="Company and support">{{ navigation_right }}</nav>
       <a class="pq-icon-button" href="{{ routes.search_url }}" aria-label="{{ 'panquire.search' | t }}">{% render 'pq-icon', name: 'search' %}</a>
       <header-actions>
         {% if settings.cart_type == 'drawer' and template.name != 'cart' %}
@@ -110,7 +112,7 @@
     </div>
     <details class="pq-mobile-menu">
       <summary aria-label="{{ 'panquire.menu' | t }}"><span class="pq-mobile-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></summary>
-      <nav aria-label="{{ 'panquire.main_navigation' | t }}">{{ panquire_navigation }}</nav>
+      <nav aria-label="{{ 'panquire.main_navigation' | t }}">{{ navigation_left }}{{ navigation_right }}</nav>
     </details>
   </div>
 </header>

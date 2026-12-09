@@ -277,7 +277,7 @@
   inset: auto 0;
   align-self: start;
   height: 170px;
-  background: linear-gradient(to bottom, rgb(0 0 0 / 96%), rgb(0 0 0 / 72%) 28%, rgb(0 0 0 / 28%) 65%, transparent);
+  background: linear-gradient(to bottom, var(--color-page-base) 0 72px, transparent 100%);
   z-index: -1;
   pointer-events: none;
 }
@@ -302,3 +302,6 @@
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .pq-header-row::before { height: 100%; background: var(--color-page-base); }
 }
+
+.pq-header .pq-header-actions { align-items: center; gap: 8px; }
+.pq-header .pq-desktop-nav--right { margin-inline-end: 8px; }
