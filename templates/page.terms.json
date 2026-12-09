@@ -421,8 +421,6 @@
         "topic_label": "in this topic",
         "searching_label": "Search covers every topic. Choose a tab to view its matching answers.",
         "empty_label": "No results in this topic. Try another topic or clear the search.",
-        "panel_background": "#232323",
-        "panel_text": "#ffffff",
         "panel_radius": 24
       }
     }

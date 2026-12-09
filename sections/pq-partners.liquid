@@ -1,5 +1,5 @@
 <article class="pq pq-partners">
-  <header class="pq-container pq-page-intro" data-pq-reveal><p>{{ section.settings.eyebrow | escape }}</p><h1>{{ section.settings.heading | escape }}</h1><div class="pq-prose">{{ section.settings.intro }}</div></header>
+  <header class="pq-container pq-page-intro" data-pq-reveal><p>{{ section.settings.eyebrow | escape }}</p><h1 class="heading-gold">{{ section.settings.heading | escape }}</h1><div class="pq-prose">{{ section.settings.intro }}</div></header>
   <div class="pq-container pq-partner-layout">
     <nav class="pq-partner-nav" aria-label="{{ section.settings.navigation_label | escape }}">
       {% for block in section.blocks %}<a href="#{{ block.settings.anchor | default: block.id | handleize }}">{{ block.settings.heading | escape }}</a>{% endfor %}

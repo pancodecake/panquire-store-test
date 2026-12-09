@@ -76,7 +76,7 @@
   ]
 }
 {% endcapture %}
-<pq-comparison class="pq pq-compare" style="--compare-red: {{ section.settings.competitor_color }};" data-section-id="{{ section.id }}">
+<pq-comparison class="pq pq-compare" data-section-id="{{ section.id }}">
   <script type="application/json" data-comparison-data>{{ comparison_data | replace: '<', '\u003c' }}</script>
   <div class="pq-container">
     <header class="pq-compare__intro">
@@ -174,8 +174,7 @@
     {"type":"checkbox","id":"show_radar","label":"Show radar chart","default":true},
     {"type":"checkbox","id":"show_price","label":"Show price","default":true},
     {"type":"checkbox","id":"show_source","label":"Show Source","default":true},
-    {"type":"checkbox","id":"specs_expanded","label":"Start full specifications expanded","default":false},
-    {"type":"color","id":"competitor_color","label":"Competition crimson","default":"#D85B59"}
+    {"type":"checkbox","id":"specs_expanded","label":"Start full specifications expanded","default":false}
   ],
   "presets": [{"name":"VS Competition"}]
 }

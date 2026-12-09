@@ -2,7 +2,7 @@
   <div class="pq-container">
     <section class="pq-brand-layout" aria-labelledby="Brand-{{ section.id }}">
       <div class="pq-brand-column pq-brand-column--left">
-        <h1 class="pq-section-title" id="Brand-{{ section.id }}">{{ section.settings.brand_heading | escape }}</h1>
+        <h1 class="pq-section-title heading-gold" id="Brand-{{ section.id }}">{{ section.settings.brand_heading | escape }}</h1>
         {% assign brand_text_index = 0 %}
         {% for block in section.blocks %}
           {% if block.type == 'brand_text' %}

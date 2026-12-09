@@ -23,8 +23,7 @@
         "show_radar": true,
         "show_price": true,
         "show_source": true,
-        "specs_expanded": false,
-        "competitor_color": "#d85b59"
+        "specs_expanded": false
       }
     }
   },

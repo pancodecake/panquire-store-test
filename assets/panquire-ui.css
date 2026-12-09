@@ -1,0 +1,130 @@
+/* Panquire UI palette. Define brand colors here and use tokens in components. */
+:root {
+  --color-gold: #F4B443;
+  --color-gold-dark: #C58D32;
+  --color-gold-light: #F8CF80;
+  --gradient-gold: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold), var(--color-gold-light));
+
+  --color-background: #08090B;
+  --color-page-base: var(--color-background);
+  --color-surface: #151619;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #9CA2AD;
+  --color-text-accent: var(--color-gold);
+  --color-text-on-gold: var(--color-background);
+  --color-border: rgba(255, 255, 255, 0.10);
+  --color-border-accent: rgba(244, 180, 67, 0.35);
+
+  --color-bg-page: var(--color-page-base);
+  --color-bg-surface: var(--color-surface);
+  --color-border-strong: color-mix(in srgb, var(--color-text-primary) 24%, transparent);
+  --color-focus-ring: var(--color-gold-light);
+  --color-accent-solid: var(--color-gold);
+  --color-accent-solid-hover: var(--color-gold-light);
+  --color-text-on-accent: var(--color-text-on-gold);
+  --color-heading-accent: var(--color-text-accent);
+  --color-action-solid: var(--color-gold);
+  --color-action-solid-hover: var(--color-gold-light);
+  --color-text-on-action: var(--color-text-on-gold);
+  --color-secondary-solid: var(--color-surface);
+  --color-text-on-secondary: var(--color-text-primary);
+  --color-comparison-secondary: var(--color-text-secondary);
+  --color-shadow: var(--color-background);
+  --surface: var(--color-surface);
+  --text: var(--color-text-primary);
+  --text-muted: var(--color-text-secondary);
+  --carbon-base: var(--color-background);
+  --carbon-gradient: linear-gradient(135deg, var(--color-background), var(--color-surface));
+
+  /* Horizon expects channels for its opacity utilities. */
+  --color-background-rgb: 8 9 11;
+  --color-foreground-rgb: 255 255 255;
+  --color-border-rgb: var(--color-foreground-rgb);
+  --color-foreground: var(--color-text-primary);
+  --color-foreground-muted: var(--color-text-secondary);
+  --color-foreground-subdued: var(--color-text-secondary);
+  --palette-lightest: var(--color-text-primary);
+  --palette-lightest-rgb: var(--color-foreground-rgb);
+  --palette-darkest: var(--color-background);
+  --palette-darkest-rgb: var(--color-background-rgb);
+  --opacity-5-15: .15;
+  --opacity-10-25: .25;
+  --opacity-35-55: .55;
+  --opacity-40-60: .60;
+  --opacity-30-60: .60;
+  --opacity-60: .60;
+  --color-primary-button-text: var(--color-text-on-gold);
+  --color-primary-button-background: var(--color-gold);
+  --color-primary-button-border: var(--color-gold);
+  --color-primary-button-focus-outline: var(--color-focus-ring);
+  --color-primary-button-hover-text: var(--color-text-on-gold);
+  --color-primary-button-hover-background: var(--color-gold-light);
+  --color-primary-button-hover-border: var(--color-gold-light);
+  --color-secondary-button-text: var(--color-text-primary);
+  --color-secondary-button-background: var(--color-surface);
+  --color-secondary-button-border: var(--color-border);
+  --color-secondary-button-hover-text: var(--color-text-primary);
+  --color-secondary-button-hover-background: color-mix(in srgb, var(--color-surface), var(--color-text-primary) 7%);
+  --color-secondary-button-hover-border: var(--color-border-accent);
+  --color-input-background: var(--color-surface);
+  --color-input-text: var(--color-text-primary);
+  --color-input-text-rgb: var(--color-foreground-rgb);
+  --color-input-border: var(--color-border-strong);
+  --input-disabled-background-color: rgb(var(--color-foreground-rgb) / .10);
+  --input-disabled-border-color: var(--color-border);
+  --input-disabled-text-color: var(--color-text-secondary);
+  --checkbox-border: 1px solid var(--color-border-strong);
+  --color-variant-background: var(--color-surface);
+  --color-variant-border: var(--color-border);
+  --color-variant-text: var(--color-text-primary);
+  --color-variant-text-rgb: var(--color-foreground-rgb);
+  --color-variant-hover-background: var(--color-secondary-button-hover-background);
+  --color-variant-hover-text: var(--color-text-primary);
+  --color-variant-hover-border: var(--color-border-accent);
+  --color-selected-variant-background: var(--color-surface);
+  --color-selected-variant-border: var(--color-gold);
+  --color-selected-variant-text: var(--color-gold);
+  --color-selected-variant-text-rgb: 244 180 67;
+  --color-selected-variant-hover-background: var(--color-secondary-button-hover-background);
+  --color-selected-variant-hover-text: var(--color-gold-light);
+  --color-selected-variant-hover-border: var(--color-gold-light);
+  --color-drawer-shadow-rgb: var(--color-background-rgb);
+  --color-popover-shadow-rgb: var(--color-background-rgb);
+  --shadow-drawer: 0 4px 20px rgb(var(--color-background-rgb) / .6);
+  --shadow-popover: var(--shadow-drawer);
+}
+
+body { color-scheme: dark; background: var(--color-background); color: var(--color-text-primary); }
+.color-custom-drawer, .color-custom-popover { --color-background: var(--color-surface); }
+.color-custom-badge-sale { --color-background: var(--color-gold); --color-foreground: var(--color-text-on-gold); }
+.color-custom-badge-sold-out { --color-background: var(--color-surface); --color-foreground: var(--color-text-secondary); }
+
+.heading-gold { color: var(--color-text-accent); }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .heading-gold { background: var(--gradient-gold); background-clip: text; -webkit-background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+}
+.button-primary, .button:not(.button-secondary, .button-unstyled, .button-custom) {
+  background: var(--gradient-gold);
+  color: var(--color-text-on-gold);
+  border: none;
+  border-radius: 999px;
+}
+.button-primary:hover, .button:not(.button-secondary, .button-unstyled, .button-custom):hover {
+  background: var(--color-gold-light);
+  color: var(--color-text-on-gold);
+}
+.button-secondary {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+.button-outline {
+  background: transparent;
+  color: var(--color-text-accent);
+  border: 2px solid var(--color-gold);
+  border-radius: 999px;
+}
+@media (forced-colors: active) {
+  .heading-gold { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
+}
