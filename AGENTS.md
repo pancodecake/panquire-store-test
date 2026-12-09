@@ -4,4 +4,6 @@ Use [assets/panquire-ui.css](assets/panquire-ui.css) for storefront UI colors. M
 
 Reuse the existing button classes and Horizon token aliases. Keep the palette in one file. Ask for a design decision before expanding it. Product photos, logos, payment marks, and platform-managed content retain their own source colors.
 
+Use the comparison secondary token for competitor highlights on the comparison page.
+
 Keep core storefront content in Liquid, assets scoped to where they are used, and links crawlable. Preserve merchant content, locale handling, accessibility, and canonical URLs. Run Shopify Theme Check and verify affected surfaces at mobile and desktop widths before handoff.

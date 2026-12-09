@@ -28,7 +28,7 @@
   --color-text-on-action: var(--color-text-on-gold);
   --color-secondary-solid: var(--color-surface);
   --color-text-on-secondary: var(--color-text-primary);
-  --color-comparison-secondary: var(--color-text-secondary);
+  --color-comparison-secondary: #CC4545;
   --color-shadow: var(--color-background);
   --surface: var(--color-surface);
   --text: var(--color-text-primary);
