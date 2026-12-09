@@ -1,15 +1,33 @@
-/* Put the header fade behind the hero copy. */
-body:has(.pq-home-hero) .pq-header-row::before {
-  height: 100%;
-  background: var(--color-page-base);
+/* Bring the video under the navigation when it opens the page. */
+body:has(#MainContent > .pq-home-hero, #MainContent > .shopify-section:first-child > .pq-home-hero) {
+  --pq-hero-overlap: var(--pq-header-row-height);
+  --pq-hero-header-background: linear-gradient(rgb(var(--color-background-rgb) / .94), transparent);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body:has(#MainContent > .pq-home-hero, #MainContent > .shopify-section:first-child > .pq-home-hero) {
+    --pq-hero-overlap: 0px;
+    --pq-hero-header-background: var(--color-page-base);
+  }
+}
+
+.pq-header {
+  background: var(--pq-hero-header-background, var(--color-page-base));
+}
+
+#MainContent > .pq-home-hero,
+#MainContent > .shopify-section:first-child > .pq-home-hero {
+  margin-block-start: calc(-1 * var(--pq-hero-overlap));
+  padding-block-start: calc(var(--pq-hero-top-space) + var(--pq-hero-overlap));
 }
 
 .pq-home-hero {
   --hero-overlay: .7;
+  --pq-hero-top-space: 12px;
   position: relative;
   isolation: isolate;
   min-height: 680px;
-  padding: 12px 20px 64px;
+  padding: var(--pq-hero-top-space) 20px 64px;
   background: var(--color-background);
   text-align: center;
 }
@@ -29,7 +47,7 @@ body:has(.pq-home-hero) .pq-header-row::before {
   content: '';
   pointer-events: none;
   background:
-    linear-gradient(var(--color-page-base), transparent 100px),
+    linear-gradient(rgb(var(--color-background-rgb) / .78), rgb(var(--color-background-rgb) / .36) 100px, transparent 240px),
     linear-gradient(90deg, rgb(var(--color-background-rgb) / var(--hero-overlay)), rgb(var(--color-background-rgb) / calc(var(--hero-overlay) * .68)) 48%, rgb(var(--color-background-rgb) / calc(var(--hero-overlay) * .22))),
     linear-gradient(0deg, rgb(var(--color-background-rgb) / .42), transparent 48%);
 }
@@ -110,10 +128,10 @@ body:has(.pq-home-hero) .pq-header-row::before {
 .pq-home-hero__playback[data-playing] .pq-home-hero__pause-icon { display: inline; }
 
 @media (max-width: 749px) {
-  .pq-home-hero { min-height: 620px; padding-block-start: 20px; }
+  .pq-home-hero { --pq-hero-top-space: 20px; min-height: 620px; }
   .pq-home-hero__media::after {
     background:
-      linear-gradient(var(--color-page-base), transparent 100px),
+      linear-gradient(rgb(var(--color-background-rgb) / .78), rgb(var(--color-background-rgb) / .36) 100px, transparent 240px),
       linear-gradient(0deg, rgb(var(--color-background-rgb) / .92), rgb(var(--color-background-rgb) / .58) 58%, rgb(var(--color-background-rgb) / .16));
   }
 }

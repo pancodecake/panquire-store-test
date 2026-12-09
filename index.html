@@ -266,7 +266,7 @@
     align-items: center;
     gap: var(--gap-xs);
   }
-</style><body class=""><div class="demo-note">Static demo · Forms and checkout are disabled</div><div id="header-group">
+</style><body class=""><div id="header-group">
 
 
 
@@ -334,28 +334,11 @@
 </style>
 
 
-<header class="pq pq-header">
-  <div class="pq-announcement pq-announcement--snowcap">
-    <svg class="pq-announcement__snowcap-art" aria-hidden="true" focusable="false">
-      <defs>
 
-        <symbol id="pq-snowcap-image-header" viewBox="7 228 2160 275">
-          <image href="/panquire-store-test/assets/pq-announcement-snowcap.png" width="2172" height="724" />
-        </symbol>
-        <pattern id="pq-snowcap-pattern-header" width="4320" height="300" patternUnits="userSpaceOnUse" patternTransform="scale(.27)">
-          <use href="#pq-snowcap-image-header" width="2160" height="275" />
-          <use href="#pq-snowcap-image-header" width="2160" height="275" transform="translate(4320 0) scale(-1 1)" />
-        </pattern>
-      </defs>
-      <rect class="pq-announcement__snowcap-sides" width="100%" height="100%" fill="url(#pq-snowcap-pattern-header)" />
-    </svg>
-    <svg class="pq-announcement__snowcap-overlay" viewBox="0 230 2172 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <image href="/panquire-store-test/assets/pq-announcement-snowcap-overlay.png" width="2172" height="724" />
-    </svg>
-    <span class="pq-announcement__message">Panquire Electric Dirt Bike Holiday Sale is now LIVE</span>
-  </div>
+<header class="pq pq-header">
+
   <div class="pq-header-row pq-container">
-    <a class="pq-wordmark" href="/panquire-store-test/"><img class="pq-brand-emblem" src="/panquire-store-test/assets/panquire-logo-transparent.svg" width="36" height="36" alt="Panquire"></a>
+    <a class="pq-wordmark" href="/panquire-store-test/"><img class="pq-brand-emblem" src="/panquire-store-test/assets/panquire-logo-transparent.svg" width="44" height="36" alt="Panquire"></a>
     <nav class="pq-desktop-nav" aria-label="Main navigation">
 
 
@@ -464,10 +447,9 @@
 
         <span ref="liveRegion" class="visually-hidden" role="status"></span>
       </header-actions>
-    </div>
-    <details class="pq-mobile-menu">
-      <summary aria-label="Menu"><span class="pq-mobile-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></summary>
-      <nav aria-label="Main navigation">
+      <details class="pq-mobile-menu">
+        <summary aria-label="Menu"><span class="pq-mobile-menu-icon" aria-hidden="true"><span></span><span></span></span></summary>
+        <nav aria-label="Main navigation">
 
 
 
@@ -554,7 +536,8 @@
 
 
 </nav>
-    </details>
+      </details>
+    </div>
   </div>
 </header>
 <script src="/panquire-store-test/assets/cart-icon.js" type="module" fetchpriority="low"></script>
@@ -880,7 +863,7 @@
   </div>
 </footer>
 
-<dialog class="pq-cart-panel pq-cart-preview" id="panquire-demo-cart" aria-labelledby="pq-demo-cart-title">
+<div class="demo-note">Static demo · Forms and checkout are disabled</div><dialog class="pq-cart-panel pq-cart-preview" id="panquire-demo-cart" aria-labelledby="pq-demo-cart-title">
 <header class="pq-cart-heading"><h2 id="pq-demo-cart-title">Cart <span class="pq-cart-count-chip" data-cart-count>1</span></h2><button type="button" class="pq-cart-close" data-cart-close aria-label="Close cart">✕</button></header>
 <div data-cart-filled>
   <div class="pq-cart-items"><article class="pq-cart-item-card">
