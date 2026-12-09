@@ -1,41 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Panquire demo | index</title><script type="importmap">{"imports":{"@theme/overflow-list":"/panquire-store-test/assets/overflow-list.js","@theme/component":"/panquire-store-test/assets/component.js","@theme/dialog":"/panquire-store-test/assets/dialog.js","@theme/events":"/panquire-store-test/assets/events.js","@theme/view-event-elements":"/panquire-store-test/assets/view-event-elements.js","@theme/focus":"/panquire-store-test/assets/focus.js","@theme/morph":"/panquire-store-test/assets/morph.js","@theme/paginated-list":"/panquire-store-test/assets/paginated-list.js","@theme/performance":"/panquire-store-test/assets/performance.js","@theme/product-form":"/panquire-store-test/assets/product-form.js","@theme/recently-viewed-products":"/panquire-store-test/assets/recently-viewed-products.js","@theme/scrolling":"/panquire-store-test/assets/scrolling.js","@theme/section-renderer":"/panquire-store-test/assets/section-renderer.js","@theme/section-hydration":"/panquire-store-test/assets/section-hydration.js","@theme/money-formatting":"/panquire-store-test/assets/money-formatting.js","@theme/utilities":"/panquire-store-test/assets/utilities.js","@theme/variant-picker":"/panquire-store-test/assets/variant-picker.js","@theme/variant-resolution":"/panquire-store-test/assets/variant-resolution.js","@theme/media-gallery":"/panquire-store-test/assets/media-gallery.js","@theme/quick-add":"/panquire-store-test/assets/quick-add.js","@theme/paginated-list-aspect-ratio":"/panquire-store-test/assets/paginated-list-aspect-ratio.js","@theme/component-cart-items":"/panquire-store-test/assets/component-cart-items.js","@theme/component-quantity-selector":"/panquire-store-test/assets/component-quantity-selector.js","@theme/comparison-slider":"/panquire-store-test/assets/comparison-slider.js","@theme/sticky-add-to-cart":"/panquire-store-test/assets/sticky-add-to-cart.js","@theme/fly-to-cart":"/panquire-store-test/assets/fly-to-cart.js","@theme/scroll-container":"/panquire-store-test/assets/scroll-container.js","@theme/theme-drawer":"/panquire-store-test/assets/theme-drawer.js","@shopify/events":"/panquire-store-test/fixture-shopify-events.js"}}</script><script>window.Theme={translations:{cart_count:"Items"},routes:{cart_url:"/cart"}};</script>
-<style>
-  :root {
-    --neutral-950: #08090b;
-    --neutral-900: #151619;
-    --neutral-700: #34363B;
-    --neutral-300: #B8B9BD;
-    --neutral-100: #F3F3F1;
-    --bronze-600: #A97832;
-    --bronze-500: #BA8842;
-    --bronze-700: #956A2D;
-    --bronze-800: #8C6228;
-    --silver-300: #D5D6D8;
-
-    --color-bg-page: var(--neutral-950);
-    --color-bg-surface: var(--neutral-900);
-    --color-text-primary: var(--neutral-100);
-    --color-text-secondary: #fff;
-    --color-border: var(--neutral-700);
-    --color-border-strong: #4B4D53;
-    --color-focus-ring: var(--silver-300);
-    --color-accent-solid: var(--bronze-600);
-    --color-accent-solid-hover: var(--bronze-500);
-    --color-text-on-accent: var(--neutral-950);
-    --color-heading-accent: var(--bronze-600);
-    --color-action-solid: var(--bronze-700);
-    --color-action-solid-hover: var(--bronze-800);
-    --color-text-on-action: #FFFFFF;
-    --color-secondary-solid: var(--silver-300);
-    --color-text-on-secondary: var(--neutral-950);
-
-    --carbon-base: var(--color-bg-page);
-    --carbon-gradient: linear-gradient(135deg, #08090b 0%, #111216 55%, #090a0c 100%);
-    --surface: var(--color-bg-surface);
-    --text: var(--color-text-primary);
-    --text-muted: var(--color-text-secondary);
-  }
-</style>
+<link rel="stylesheet" href="/panquire-store-test/assets/panquire-ui.css">
 
 
 <style>
@@ -322,8 +286,8 @@
     --pq-announcement-clearance: min(43%, 172px);
     position: relative;
     padding: 0;
-    background: linear-gradient(#8f2029, #601018);
-    color: #fff;
+    background: var(--gradient-gold);
+    color: var(--color-text-on-gold);
   }
 
   .pq-announcement__snowcap-overlay {
@@ -590,7 +554,7 @@
   <div class="pq-container">
     <section class="pq-brand-layout" aria-labelledby="Brand-about">
       <div class="pq-brand-column pq-brand-column--left">
-        <h1 class="pq-section-title" id="Brand-about">About Panquire</h1>
+        <h1 class="pq-section-title heading-gold" id="Brand-about">About Panquire</h1>
         
         
           

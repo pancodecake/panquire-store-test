@@ -32,7 +32,7 @@
   margin-inline: auto;
   padding: 0;
   border: 0;
-  --pq-guide-gold: #df9f44;
+  --pq-guide-gold: var(--color-gold);
 }
 .pq-product-guide__image,
 .pq-product-guide__card {
