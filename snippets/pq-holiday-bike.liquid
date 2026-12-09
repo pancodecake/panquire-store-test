@@ -1,0 +1,44 @@
+{%- doc -%}
+  Renders one bike in the Holiday Sale.
+  @param {object} section - Campaign settings.
+  @param {string} slot - Position: golden, dark, or mini.
+  @param {string} asset - Default transparent WebP.
+  @param {number} width - Default image width.
+  @param {number} height - Default image height.
+{%- enddoc -%}
+{% liquid
+  assign settings = section.settings
+  assign model_key = slot | append: '_model'
+  assign trim_key = slot | append: '_trim'
+  assign image_key = slot | append: '_image'
+  assign original_key = slot | append: '_original'
+  assign sale_key = slot | append: '_sale'
+  assign model = settings[model_key]
+  assign trim = settings[trim_key]
+  assign image = settings[image_key]
+  assign image_alt = model | append: ' ' | append: trim | strip
+%}
+<article class="pq-holiday__bike pq-holiday__bike--{{ slot }}" aria-labelledby="HolidayBike-{{ section.id }}-{{ slot }}">
+  <div class="pq-holiday__stage">
+    {% if image != blank %}
+      {{ image | image_url: width: 1260 | image_tag: class: 'pq-holiday__image', widths: '320, 480, 640, 900, 1260', sizes: '(min-width: 901px) 30vw, 390px', loading: 'lazy', alt: image_alt }}
+    {% else %}
+      <img class="pq-holiday__image" src="{{ asset | asset_url }}" alt="{{ image_alt | escape }}" width="{{ width }}" height="{{ height }}" loading="lazy" decoding="async">
+    {% endif %}
+  </div>
+
+  <h3 class="pq-holiday__name" id="HolidayBike-{{ section.id }}-{{ slot }}">
+    {{ model | escape }}{% if trim != blank %} <span>{{ trim | escape }}</span>{% endif %}
+  </h3>
+  {% if slot == 'mini' %}
+    <p class="pq-holiday__subtitle">{{ settings.mini_subtitle | escape }}</p>
+    {% render 'pq-holiday-specs', settings: settings, prefix: 'mini' %}
+  {% endif %}
+  <div class="pq-holiday__prices">
+    <div class="pq-holiday__original"><s>{{ settings[original_key] | escape }}</s></div>
+    <div class="pq-holiday__current">
+      <strong>{{ settings[sale_key] | escape }}</strong>
+      <span class="pq-holiday__badge">{{ settings.discount | escape }}</span>
+    </div>
+  </div>
+</article>

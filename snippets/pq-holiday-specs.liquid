@@ -1,0 +1,15 @@
+{%- doc -%}
+  Renders three editable spec pairs in the Holiday Sale.
+  @param {object} settings - Campaign settings.
+  @param {string} prefix - Spec group: dirt or mini.
+{%- enddoc -%}
+<dl class="pq-holiday__specs">
+  {% for index in (1..3) %}
+    {% assign value_key = prefix | append: '_value_' | append: index %}
+    {% assign label_key = prefix | append: '_label_' | append: index %}
+    <div>
+      <dt>{{ settings[label_key] | escape }}</dt>
+      <dd>{{ settings[value_key] | escape }}</dd>
+    </div>
+  {% endfor %}
+</dl>
