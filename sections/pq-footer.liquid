@@ -129,7 +129,6 @@
           <a href="{{ ip_rights_page.url }}">{{ ip_rights_page.title | escape }}</a>
         {% endif %}
       </nav>
-      <a class="pq-footer-brand" href="{{ routes.root_url }}"><img src="{{ 'panquire-logo-transparent.svg' | asset_url }}" width="48" height="48" alt="{{ shop.name | escape }}"></a>
       <span>© {{ 'now' | date: '%Y' }} {{ settings.pq_store_name | default: 'Panquire' | escape }}. {{ section.settings.rights_text | escape }}</span>
     </div>
   </div>
