@@ -11,6 +11,7 @@
 .pq-header {
   position: relative;
   isolation: isolate;
+  background: transparent;
 }
 .pq-header::before {
   --pq-header-fade-height: 84px;
