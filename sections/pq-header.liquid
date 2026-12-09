@@ -1,0 +1,127 @@
+{% render 'pq-organization' %}
+{% style %}
+  #shopify-section-{{ section.id }} { position: sticky; top: 0; z-index: 30; }
+  .pq-announcement--snowcap {
+    --pq-announcement-clearance: min(43%, 172px);
+    position: relative;
+    padding: 0;
+    background: linear-gradient(#8f2029, #601018);
+    color: #fff;
+  }
+
+  .pq-announcement__snowcap-overlay {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 12px;
+    pointer-events: none;
+  }
+
+  .pq-announcement__snowcap-art { display: none; }
+
+  @media (min-width: 750px) {
+    .pq-announcement__snowcap-art {
+      display: block;
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 1;
+      width: 100%;
+      height: 75px;
+      pointer-events: none;
+    }
+
+    .pq-announcement__snowcap-overlay {
+      width: calc(2 * var(--pq-announcement-clearance) + 20px);
+      height: auto;
+      margin-inline: auto;
+      mask-image: linear-gradient(to right, transparent, #000 2px calc(100% - 2px), transparent);
+    }
+
+    .pq-announcement__snowcap-sides {
+      mask-image: linear-gradient(
+        to right,
+        #000 0 calc(50% - var(--pq-announcement-clearance) - 8px),
+        transparent calc(50% - var(--pq-announcement-clearance)) calc(50% + var(--pq-announcement-clearance)),
+        #000 calc(50% + var(--pq-announcement-clearance) + 8px) 100%
+      );
+    }
+  }
+
+  .pq-announcement__message {
+    display: block;
+    box-sizing: border-box;
+    max-width: calc(2 * var(--pq-announcement-clearance));
+    margin-inline: auto;
+    padding: 12px;
+  }
+{% endstyle %}
+<header class="pq pq-header">
+  {% if section.settings.announcement != blank %}<div class="pq-announcement pq-announcement--snowcap">
+    <svg class="pq-announcement__snowcap-art" aria-hidden="true" focusable="false">
+      <defs>
+        {% comment %}Frame the solid top edge and mirror the tile to match its edges at each join.{% endcomment %}
+        <symbol id="pq-snowcap-image-{{ section.id }}" viewBox="7 228 2160 275">
+          <image href="{{ 'pq-announcement-snowcap.png' | asset_url }}" width="2172" height="724" />
+        </symbol>
+        <pattern id="pq-snowcap-pattern-{{ section.id }}" width="4320" height="300" patternUnits="userSpaceOnUse" patternTransform="scale(.27)">
+          <use href="#pq-snowcap-image-{{ section.id }}" width="2160" height="275" />
+          <use href="#pq-snowcap-image-{{ section.id }}" width="2160" height="275" transform="translate(4320 0) scale(-1 1)" />
+        </pattern>
+      </defs>
+      <rect class="pq-announcement__snowcap-sides" width="100%" height="100%" fill="url(#pq-snowcap-pattern-{{ section.id }})" />
+    </svg>
+    <svg class="pq-announcement__snowcap-overlay" viewBox="0 230 2172 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <image href="{{ 'pq-announcement-snowcap-overlay.png' | asset_url }}" width="2172" height="724" />
+    </svg>
+    <span class="pq-announcement__message">{{ 'panquire.holiday.announcement' | t }}</span>
+  </div>{% endif %}
+  <div class="pq-header-row pq-container">
+    <a class="pq-wordmark" href="{{ routes.root_url }}"><img class="pq-brand-emblem" src="{{ 'panquire-logo-transparent.svg' | asset_url }}" width="36" height="36" alt="{{ settings.pq_store_name | default: 'Panquire' | escape }}"></a>
+    <nav class="pq-desktop-nav" aria-label="{{ 'panquire.main_navigation' | t }}">{% render 'pq-navigation', menu: section.settings.menu %}</nav>
+    <div class="pq-header-actions">
+      {% render 'pq-header-location', section_id: section.id %}
+      <a class="pq-icon-button" href="{{ routes.search_url }}" aria-label="{{ 'panquire.search' | t }}">{% render 'pq-icon', name: 'search' %}</a>
+      <header-actions>
+        {% if settings.cart_type == 'drawer' and template.name != 'cart' %}
+        <button
+          type="button"
+          class="pq-icon-button button-unstyled"
+          on:click="#cart-drawer/toggle"
+          aria-label="{{ 'panquire.cart' | t }}"
+          aria-haspopup="dialog"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <cart-icon>
+            {% render 'pq-icon', name: 'cart' %}
+            <span ref="cartBubble" class="pq-cart-count{% if cart.item_count == 0 %} visually-hidden{% endif %}" aria-hidden="true">
+              <span ref="cartBubbleText"><span ref="cartBubbleCount">{{ cart.item_count }}</span></span>
+            </span>
+          </cart-icon>
+        </button>
+        {% else %}
+          <a class="pq-icon-button" href="{{ routes.cart_url }}" aria-label="{{ 'panquire.cart' | t }}">
+            {% render 'pq-icon', name: 'cart' %}
+          </a>
+        {% endif %}
+        <span ref="liveRegion" class="visually-hidden" role="status"></span>
+      </header-actions>
+    </div>
+    <details class="pq-mobile-menu">
+      <summary aria-label="{{ 'panquire.menu' | t }}"><span class="pq-mobile-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></summary>
+      <nav aria-label="{{ 'panquire.main_navigation' | t }}">{% render 'pq-navigation', menu: section.settings.menu %}</nav>
+    </details>
+  </div>
+</header>
+<script src="{{ 'cart-icon.js' | asset_url }}" type="module" fetchpriority="low"></script>
+<script src="{{ 'header-actions.js' | asset_url }}" type="module" fetchpriority="low"></script>
+<script src="{{ 'panquire-header.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Panquire header",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [{ "type": "text", "id": "announcement", "label": "Announcement", "default": "Welcome to Panquire" }, {"type":"link_list","id":"menu","label":"Main navigation menu"}],
+  "presets": [{ "name": "Panquire header" }]
+}
+{% endschema %}

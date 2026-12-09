@@ -1,0 +1,53 @@
+{%- if amount != blank -%}
+  {%- capture campaign_price -%}{% render 'pq-black-friday-sale-cents', amount: amount, product_handle: product_handle %}{%- endcapture -%}
+  {%- liquid
+    assign euro_countries = 'AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK' | split: ' '
+    assign models = 't-01 t-02 t-03' | split: ' '
+    assign units = quantity | default: 1
+    assign regular_price = amount
+    assign sale_price = campaign_price
+    assign discount_percent = 32
+    assign has_compare_at = false
+    if compare_at_price != blank and compare_at_price > amount
+      assign has_compare_at = true
+      assign regular_price = compare_at_price
+      assign sale_price = amount
+      assign discount_percent = regular_price | minus: sale_price | times: 100.0 | divided_by: regular_price | round
+    endif
+    if cart.currency.iso_code == 'USD' and euro_countries contains localization.country.iso_code and models contains product_handle
+      assign regular_eur = regular_price | divided_by: 109.92 | round | times: units
+      assign sale_eur = sale_price | plus: 0 | divided_by: 109.92 | round | times: units
+    endif
+    assign regular_total = regular_price | times: units
+  -%}
+  {%- if sale_price != blank -%}
+    {%- assign sale_total = sale_price | times: units -%}
+    <span class="pq-black-friday-sale-price">
+      <s class="pq-sale-future">
+        <span class="visually-hidden">{% if has_compare_at %}{{ 'content.price_regular' | t }}{% else %}Price from Jan 1{% endif %} </span>
+        {% render 'pq-money-value', amount: regular_total, euro_amount: regular_eur, with_currency: true %}
+      </s>
+      <span class="pq-sale-current">
+        <span class="visually-hidden">{{ 'content.price_sale' | t }} </span>
+        {% render 'pq-money-value', amount: sale_total, euro_amount: sale_eur, with_currency: with_currency %}
+        {% if discount_percent == 32 %}
+          <img
+            class="pq-sale-badge"
+            src="{{ '32-percent-badge-longer-minus.svg' | asset_url }}"
+            width="220"
+            height="220"
+            alt="32% off"
+          >
+        {% else %}
+          <span class="pq-sale-badge pq-sale-badge--percent">−{{ discount_percent }}%</span>
+        {% endif %}
+      </span>
+    </span>
+  {%- elsif show_sale_treatment -%}
+    <span class="pq-sale-current pq-sale-current--without-badge">
+      {% render 'pq-money-value', amount: regular_total, euro_amount: regular_eur, formatted: formatted, with_currency: with_currency %}
+    </span>
+  {%- else -%}
+    {%- render 'pq-money-value', amount: regular_total, euro_amount: regular_eur, formatted: formatted, with_currency: with_currency -%}
+  {%- endif -%}
+{%- endif -%}

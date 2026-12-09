@@ -1,0 +1,92 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "pq-about-story",
+      "settings": {
+        "brand_heading": "About Panquire",
+        "manufacturer_heading": "Manufacturer Info",
+        "manufacturer": "<p>Panquire is operated by Shenzhen Jingao Si Industrial Co., Ltd. in Shenzhen.</p><ul><li><strong>Legal entity:</strong> Shenzhen Jing’aosi Industrial Co., Ltd.</li><li><strong>Business type:</strong> Manufacturer</li><li><strong>Warehouses & Dealerships:</strong>US, Poland, Italy, Germany, Canada</li><li><strong>Registered address:</strong> Building B3, Unit 11H, Yuling Garden, Nanwan Street, Longgang District, Shenzhen</li><li><strong>Established:</strong> 2018</li><li><strong>Contact:</strong> <a href=\"mailto:support@panquire.com\">support@panquire.com</a></li></ul>"
+      },
+      "blocks": {
+        "intro": {
+          "type": "brand_text",
+          "settings": {
+            "label": "Intro",
+            "content": "<p>Panquire is an international electric motorcycle brand specializing in proprietary product design and electric two-wheeler manufacturing, specifically electric dirt bikes. The brand primarily serves North American and European markets through direct-to-consumer e-commerce and international distributor partnerships.Our goal is to provide our riders with rides they can afford without compromising on performance.</p>"
+          }
+        },
+        "story": {
+          "type": "brand_text",
+          "settings": {
+            "label": "Story",
+            "content": "<p>We started Panquire in 2018 to fill the gap between budget and premium electric motorcycles.</p><p>Before that, we were just a bunch of businesspeople who liked the novelty, affordability, and style of electric motorcycles. Most of us had one for the street and one for the trail. We bought inexpensive bikes and upgraded most of them ourselves. Even with the extra work, that made more sense to us than spending a fortune on a high-end bike from Sur-Ron or Stark Future.</p><p>But what was out there for riders who wanted a bike they could ride as it came and a price somewhere in the middle? That question led us to design our own electric motorcycle. We wanted to build the kind of bike riders like us had been looking for.</p><p>We spent a lot of time riding trails, so the <strong>T-01 and T-02</strong> electric dirt bikes were the first models we made. We wanted to make it easier for teens and adults to afford their first off-road bike while not compromising on power and battery.</p><p>We made the <strong>T-03</strong> for people who prefer riding on city streets. We wanted them to have a lightweight electric motorcycle with the speed and build quality they liked in higher-end bikes at a price they could afford.</p><p>Especially in this state of the world economy, we’re proud to say that Panquire was started by middle-class riders, for middle-class riders.</p>"
+          }
+        },
+        "engineering": {
+          "type": "brand_text",
+          "settings": {
+            "label": "Engineering",
+            "content": "<p>From the frame and suspension to the motor, battery, brakes, and controls, we put thousands of decisions into the design and engineering of every bike so you do not have to think about them once you start riding.</p>"
+          }
+        },
+        "purpose": {
+          "type": "brand_text",
+          "settings": {
+            "label": "Purpose",
+            "content": "<p>We have been on both sides of that experience, and that is exactly why Panquire exists.</p>"
+          }
+        },
+        "quote": {
+          "type": "brand_text",
+          "settings": {
+            "label": "Quote",
+            "content": "<p>Because when you are on the trail, the only thing rushing through your head should be adrenaline.</p>"
+          }
+        },
+        "design": {
+          "type": "certificate",
+          "settings": {
+            "heading": "Design Protection",
+            "body": "<p>Our registered electric-bicycle design is protected by design patent No. ZL202630016875.4, held by Shenzhen Jing’aosi Industrial Co., Ltd.</p><ul><li><strong>Protection:</strong> Design patent</li><li><strong>Registered design:</strong> Electric bicycle</li><li><strong>Patent number:</strong> ZL202630016875.4</li><li><strong>Owner:</strong> Shenzhen Jing’aosi Industrial Co., Ltd.</li></ul>"
+          }
+        },
+        "artwork": {
+          "type": "certificate",
+          "settings": {
+            "heading": "Registered Design Artwork",
+            "body": "<p>Shenzhen Jing’aosi Industrial Co., Ltd. holds a copyright registration for electric-motorcycle and electric off-road motorcycle artwork, registration No. 国作登字-2026-F-00016792.</p><ul><li><strong>Record:</strong> Artwork copyright registration</li><li><strong>Work:</strong> Electric motorcycle / Electric off-road motorcycle</li><li><strong>Registration number:</strong> National Work Registration Number-2026-F-00016792</li><li><strong>Registered owner:</strong> Shenzhen Jing’aosi Industrial Co., Ltd.</li></ul>"
+          }
+        },
+        "product": {
+          "type": "certificate",
+          "settings": {
+            "heading": "Product Certification",
+            "body": "<p>Models T1-1, T1-2, T1-3, T1-4 and T1-5 are covered by Compulsory Certification (CCC), certificate No. 2025017813550770, within the certificate’s approved scope. This certification relates to applicable requirements and does not establish approval or road legality in other markets.</p><ul><li><strong>Certification:</strong> Compulsory Certification (CCC)</li><li><strong>Covered models:</strong> T1-1 / T1-2 / T1-3 / T1-4 / T1-5</li><li><strong>Certificate number:</strong> 2025017813550770</li><li><strong>Market scope:</strong> Certified markets</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "intro",
+        "story",
+        "engineering",
+        "purpose",
+        "quote",
+        "design",
+        "artwork",
+        "product"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,43 @@
+{% doc %}
+  Normalizes products and competitor metaobjects for the comparison component.
+  @param {object} record - Shopify product or competitor metaobject.
+  @param {string} kind - product or competitor.
+  @param {string} [fallback_name] - Name when a product is unavailable.
+  @param {string} [fallback_handle] - Handle when a product is unavailable.
+  @param {string} [competitors] - Comma-separated competitor handles configured in the theme editor.
+{% enddoc %}
+{%- liquid
+  if kind == 'product'
+    assign fields = record.metafields.comparison
+    assign record_name = record.title | default: fallback_name
+    assign record_handle = record.handle | default: fallback_handle
+    assign record_image = record.featured_image
+    assign source_url = fields.source_url.value | default: record.url
+  else
+    assign fields = record
+    assign record_name = record.name.value
+    assign record_handle = record.system.handle
+    assign record_image = record.image.value
+    assign source_url = fields.source_url.value
+  endif
+  assign keys = 'continuous_motor_power,continuous_motor_power_display,peak_motor_power,peak_motor_power_display,maximum_speed,maximum_speed_display,battery_voltage,battery_voltage_display,battery_energy,battery_energy_display,battery_capacity,battery_capacity_display,claimed_range,claimed_range_display,maximum_load,maximum_load_display,ready_to_ride_weight,ready_to_ride_weight_display,front_wheel_size,rear_wheel_size,wheel_size_display,maximum_climbing_ability,maximum_climbing_ability_display,charger_voltage,charger_amperage,charger_display' | split: ','
+  assign additional_keys = 'motor_type,drivetrain,gears,battery_type,suspension,rear_shock,brakes,brake_pads,vehicle_dimensions,frame_material,color,charging_time,acceleration,seat_height,net_weight,net_weight_display,bike_weight,bike_weight_display,curb_weight,curb_weight_display,unit_weight,unit_weight_display' | split: ','
+  assign keys = keys | concat: additional_keys
+-%}
+{
+  "id": {% if kind == 'product' %}{{ record.id | json }}{% else %}{{ record.system.id | json }}{% endif %},
+  "handle": {{ record_handle | json }},
+  "name": {{ record_name | json }},
+  "brand": {% if kind == 'product' %}{{ record.vendor | default: 'Panquire' | json }}{% else %}{{ record.brand.value | json }}{% endif %},
+  "ready": {% if kind == 'product' %}true{% else %}{{ record.ready.value | default: false | json }}{% endif %},
+  "competitorHandles": [{% if kind == 'product' %}{% if competitors != blank %}{% assign handles = competitors | split: ',' %}{% for handle in handles %}{{ handle | strip | json }}{% unless forloop.last %},{% endunless %}{% endfor %}{% else %}{% for competitor in fields.competitors.value %}{{ competitor.system.handle | json }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endif %}{% endif %}],
+  {% if kind == 'product' %}
+  "specificationRows": {{ record.metafields.custom.panquire_specifications.value | json }},
+  "specificationAdditions": {{ record.metafields.panquire.specification_additions.value | json }},
+  {% endif %}
+  "image": {% if record_image != blank %}{"src": {{ record_image | image_url: width: 1000 | json }}, "small": {{ record_image | image_url: width: 400 | json }}, "medium": {{ record_image | image_url: width: 700 | json }}, "alt": {{ record_image.alt | default: record_name | json }}}{% else %}null{% endif %},
+  "price": {"amount": {% if kind == 'product' %}{% if record != blank and record.price > 0 %}{{ record.price | divided_by: 100.0 | json }}{% else %}null{% endif %}{% else %}{{ record.price.value | json }}{% endif %}, "currency": {% if kind == 'product' %}{{ cart.currency.iso_code | default: shop.currency | json }}{% else %}{{ record.currency.value | json }}{% endif %}},
+  "sourceUrl": {{ source_url | json }},
+  "details": {% if fields.details.value != blank %}{{ fields.details.value | json }}{% else %}{}{% endif %},
+  "fields": { {% for key in keys %}{{ key | json }}: {{ fields[key].value | json }}{% unless forloop.last %},{% endunless %}{% endfor %} }
+}

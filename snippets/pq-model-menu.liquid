@@ -1,0 +1,31 @@
+{% doc %}
+  Model navigation shared by desktop and mobile.
+  @param {string} label - Group name.
+  @param {string} handles - Comma-separated product handles.
+{% enddoc %}
+<details class="pq-model-menu">
+  <summary>{{ label | escape_once }}</summary>
+  <div class="pq-model-menu-panel">
+    <div class="pq-container pq-model-menu-grid">
+      {% assign models = handles | split: ',' %}
+      {% for model in models %}
+        {% capture image %}{% render 'pq-model-data', model: model, field: 'image' %}{% endcapture %}
+        {% assign model_product = all_products[model] %}
+        {% if model_product.url == blank %}{% continue %}{% endif %}
+        {% assign model_price = model_product.selected_or_first_available_variant.price | default: model_product.price %}
+        <a class="pq-model-menu-card" href="{{ model_product.url }}"{% if product.handle == model %} aria-current="page"{% endif %}>
+          <span class="pq-model-menu-image">
+            {% if model == 't-03' %}
+              <img src="{{ 'pq-showdown-t03-side.webp' | asset_url }}" width="760" height="570" alt="" loading="lazy" decoding="async">
+            {% else %}
+            <img src="{{ image | strip | escape }}" width="3200" height="2560" alt="" loading="lazy">
+            {% endif %}
+          </span>
+          <strong>{{ model | upcase }}</strong>
+          <span class="pq-model-menu-price">{% render 'pq-local-money', amount: model_price, product_handle: model, with_currency: true %}</span>
+          <span class="pq-model-menu-spec">{% render 'pq-model-data', model: model, field: 'Maximum speed' %} | {% render 'pq-model-data', model: model, field: 'Peak motor power' %} {{ 'panquire.model.peak' | t }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</details>

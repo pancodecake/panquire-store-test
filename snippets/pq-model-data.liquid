@@ -1,0 +1,90 @@
+{% doc %}
+  Supplied model specifications shared by navigation and product sections.
+  @param {string} [model] - Product handle.
+  @param {string} field - Specification label, rows, image, or handles.
+{% enddoc %}
+{%- if field == 'handles' -%}t-01,t-02,t-03
+{%- elsif model == 't-01' or model == 't-02' or model == 't-03' -%}
+  {%- if field == 'image' -%}
+    {%- if model == 't-01' -%}{{ 'panquire-t01-product.png' | asset_url }}{%- elsif model == 't-02' -%}{{ 'panquire-t02.png' | asset_url }}{%- else -%}{{ 'panquire-t03.png' | asset_url }}{%- endif -%}
+  {%- else -%}
+    {%- assign model_product = all_products[model] -%}
+    {%- assign rows = model_product.metafields.custom.panquire_specifications.value -%}
+    {%- if rows == blank -%}
+    {%- if model == 't-03' -%}
+    {%- capture rows -%}
+Overview|Model|T-03
+Overview|Type|Electric street bike
+Overview|Color|Black
+Overview|Frame material|Aluminum alloy
+Overview|Warranty|1 year
+Performance|Motor|60V 5,000W central motor
+Performance|Peak motor power|9,500W
+Performance|Maximum speed|80 km/h
+Performance|Range — Eco mode|Up to 80 km
+Performance|Climbing ability|Less than 30°
+Performance|Max load|150 kg
+Performance|Drivetrain|Chain drive
+Performance|Power levels|3 selectable electronic power levels
+Battery & charging|Battery|Removable lithium-ion battery
+Battery & charging|Battery voltage|60V
+Battery & charging|Battery capacity|31.2Ah
+Battery & charging|Nominal battery energy|1.872 kWh (voltage × capacity)
+Battery & charging|Charger|18A
+Suspension & brakes|Front/rear suspension|Hydraulic suspension
+Suspension & brakes|Rear shock|Adjustable oil-hydraulic nitrogen shock absorber
+Suspension & brakes|Brakes|Hydraulic disc brakes
+Suspension & brakes|Front tire|12 inches
+Suspension & brakes|Rear tire|12 inches
+Dimensions & weight|Vehicle dimensions|1,770 × 800 × 1,100 mm
+Dimensions & weight|Net weight|55 kg
+    {%- endcapture -%}
+    {%- else -%}
+    {%- capture rows -%}
+Overview|Model|{% if model == 't-01' %}T-01{% else %}T-02{% endif %}
+Overview|Type|Electric Dirt Bike
+Overview|Color|Black
+Overview|Frame material|High-Strength Aluminum Alloy
+Overview|Warranty|1 year
+Performance|Motor|{% if model == 't-01' %}60V 5,000W Central Motor{% else %}72V 6,000W Central Motor{% endif %}
+Performance|Peak motor power|{% if model == 't-01' %}9,500W{% else %}13,000W{% endif %}
+Performance|Maximum speed|{% if model == 't-01' %}80 km/h{% else %}100 km/h{% endif %}
+Performance|Range — Eco mode|{% if model == 't-01' %}80 km{% else %}90 km{% endif %}
+Performance|Climbing ability|Less than 30°
+Performance|Max load|150 kg
+Performance|Drivetrain|Chain Drive
+Performance|Chain|428H
+Performance|Power levels|3-level electronic adjustment — Low / Medium / High
+Performance|Operation|Handlebar buttons; no clutch
+Battery & charging|Battery|Removable Lithium Battery, 21700 Cells
+Battery & charging|Battery cell supplier|Tianpeng
+Battery & charging|Battery voltage|{% if model == 't-01' %}60V{% else %}72V{% endif %}
+Battery & charging|Battery capacity|{% if model == 't-01' %}31.2Ah{% else %}41Ah{% endif %}
+Battery & charging|Nominal battery energy|{% if model == 't-01' %}1.872 kWh (voltage × capacity){% else %}2.952 kWh (voltage × capacity){% endif %}
+Battery & charging|Charger|{% if model == 't-01' %}6A{% else %}18A{% endif %}
+{% if model == 't-01' %}Battery & charging|Charging time|5.2 hours{% endif %}
+Suspension & brakes|Front/rear suspension|Hydraulic Suspension
+Suspension & brakes|Rear shock|Adjustable compression, rebound and preload
+Suspension & brakes|Suspension rider-weight range|Approx. 40–95 kg
+Suspension & brakes|Brakes|Dual-piston hydraulic disc brakes
+Suspension & brakes|Brake disc thickness|3.0 mm
+Suspension & brakes|Brake lever|Reach adjustable
+Suspension & brakes|Front tire|19 inches
+Suspension & brakes|Rear tire|17 inches
+Suspension & brakes|Tire type|Tubed
+Dimensions & weight|Vehicle dimensions|{% if model == 't-01' %}1770 × 800 × 1100 mm{% else %}1820 × 800 × 1200 mm{% endif %}
+{% if model == 't-01' %}Dimensions & weight|Net weight|55 kg{% else %}Battery & charging|Battery pack weight|15 kg
+Dimensions & weight|Bike weight|60 kg{% endif %}
+    {%- endcapture -%}
+    {%- endif -%}
+    {%- endif -%}
+    {%- if field == 'rows' -%}{{ rows }}
+    {%- else -%}
+      {%- assign entries = rows | newline_to_br | split: '<br />' -%}
+      {%- for entry in entries -%}
+        {%- assign cells = entry | strip | split: '|' -%}
+        {%- if cells[1] == field -%}{{ cells[2] | escape }}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

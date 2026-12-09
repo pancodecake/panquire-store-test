@@ -19,10 +19,26 @@
 >
 
 {%- liquid
+  assign pq_description = page_description
+  assign pq_language = request.locale.iso_code | split: '-' | first
+  if pq_description == blank and pq_language == 'en' and template.name == 'page'
+    case template.suffix
+      when 'about'
+        assign pq_description = 'Meet Panquire and learn how we design and manufacture our electric dirt bikes and motorcycles.'
+      when 'partners'
+        assign pq_description = 'Explore dealer, fleet, corporate purchasing, and affiliate opportunities with Panquire.'
+      when 'compare'
+        assign pq_description = 'Compare Panquire electric dirt bikes with models from Sur-Ron, RAWRR, and other manufacturers using published specifications.'
+      when 'contact'
+        assign pq_description = 'Contact Panquire about orders, fit, parts, warranty, and product support, or reach our sales and partnership teams.'
+      when 'terms'
+        assign pq_description = 'Find Panquire information on payment methods, shipping, returns, refunds, and warranty coverage.'
+    endcase
+  endif
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
-  assign og_description = page_description | default: shop.description | default: shop.name
+  assign og_description = pq_description | default: shop.description | default: shop.name
 
   if request.page_type == 'product'
     assign og_type = 'product'
@@ -115,9 +131,9 @@
   href="{{ canonical_url }}"
 >
 
-{% if page_description %}
+{% if pq_description != blank %}
   <meta
     name="description"
-    content="{{ page_description | escape }}"
+    content="{{ pq_description | escape }}"
   >
 {% endif %}

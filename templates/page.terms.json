@@ -1,0 +1,433 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "pq-terms",
+      "blocks": {
+        "payment": {
+          "type": "pq-policy-category",
+          "settings": {
+            "heading": "Payment",
+            "anchor": "payment"
+          },
+          "blocks": {
+            "payment_1": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "What currencies do you accept?",
+                "answer": "<p>Your checkout summary shows the currency for your order. The store currently lists prices in USD.</p>"
+              },
+              "blocks": {}
+            },
+            "payment_2": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "What payment methods do you accept?",
+                "answer": "<p>The available payment options are shown at checkout.</p>"
+              },
+              "blocks": {}
+            },
+            "payment_3": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "When will I be charged?",
+                "answer": "<p>Payment is collected at checkout. An automated acknowledgment confirms receipt of the order. Panquire aims to confirm accepted orders within three days.</p>"
+              },
+              "blocks": {}
+            },
+            "payment_4": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "Where can I see taxes and shipping charges?",
+                "answer": "<p>Free outbound shipping is included in the product price for supported destinations. Review checkout for currency, taxes collected and other disclosed charges. Duties and taxes may apply separately.</p>"
+              },
+              "blocks": {}
+            },
+            "payment_5": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "Who pays tariffs, customs duties, and import charges?",
+                "answer": "<p>If checkout says duties and taxes are included, Panquire arranges the specified payments. When excluded, customs or carrier charges may be payable by the customer. See the <a href=\"/policies/shipping-policy\">Shipping Policy</a>.</p>"
+              },
+              "blocks": {}
+            },
+            "payment_6": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "Can I cancel a preorder?",
+                "answer": "<p>Preorder dates and any special conditions are disclosed before purchase. Preorder payments and deposits are refundable on cancellation before dispatch. See the <a href=\"/policies/refund-policy\">Return and Refund Policy</a>.</p>"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "payment_1",
+            "payment_2",
+            "payment_3",
+            "payment_4",
+            "payment_5",
+            "payment_6"
+          ]
+        },
+        "shipping": {
+          "type": "pq-policy-category",
+          "settings": {
+            "heading": "Shipping",
+            "anchor": "shipping"
+          },
+          "blocks": {
+            "shipping_1": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "Where do you currently ship?",
+                "answer": "<p>We ship to supported destinations in the United States, Europe and Asia. Enter your address at checkout to confirm availability. Orders are fulfilled from China and confirmed operational facilities.</p>"
+              },
+              "blocks": {}
+            },
+            "shipping_2": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "When will my order be dispatched?",
+                "answer": "<p>In-stock orders are normally prepared for dispatch within three business days after payment confirmation and required checks. For China-origin shipments, orders received after 5 p.m. China Standard Time generally begin processing the next business day.</p>"
+              },
+              "blocks": {}
+            },
+            "shipping_3": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "Which shipping carriers do you use?",
+                "answer": "<p>Depending on the order and destination, Panquire may use UPS, FedEx or another suitable carrier. Motorcycles and oversized orders may require a specialized freight service.</p>"
+              },
+              "blocks": {}
+            },
+            "shipping_4": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "What delivery timing applies?",
+                "answer": "<p>Delivery takes up to 30 calendar days from order confirmation in the United States, Canada, Mexico and Europe, and up to 35 calendar days elsewhere. The <a href=\"/policies/shipping-policy\">Shipping Policy</a> explains the eligible destinations, timing and remedies for delayed orders. Preorders and backorders may have separately agreed dates.</p>"
+              },
+              "blocks": {}
+            },
+            "shipping_5": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "What if my delivery is late or missing?",
+                "answer": "<p>Contact <a href=\"mailto:support@panquire.com\">support@panquire.com</a> with your order number and tracking information. For an eligible order that misses its guarantee, you may cancel the undelivered order for a full refund or agree to a revised date. See the <a href=\"/policies/shipping-policy\">Shipping Policy</a> for the full terms.</p>"
+              },
+              "blocks": {}
+            },
+            "shipping_6": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "Will I receive tracking information?",
+                "answer": "<p>Panquire sends shipping confirmation and tracking details when available. Freight shipments may use different tracking or delivery appointment procedures.</p>"
+              },
+              "blocks": {}
+            },
+            "shipping_7": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "What should I do if my order arrives damaged?",
+                "answer": "<p>Contact Panquire promptly. Include your order number, tracking details and photos of the product, packaging and labels where available. Keep the packaging if safe. A suggested reporting period does not limit your legal rights.</p>"
+              },
+              "blocks": {}
+            },
+            "shipping_8": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "How are shipping fees and free shipping determined?",
+                "answer": "<p>Free outbound shipping to supported destinations is included in the product price. Shipping is free at checkout. Duties and taxes may apply separately. Return shipping is governed by the Return &amp; Refund Policy.</p>"
+              },
+              "blocks": {}
+            },
+            "shipping_9": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "How are lithium-ion batteries shipped?",
+                "answer": "<p>Battery shipments may require special packaging, documentation or transport. If a battery is damaged, leaking, swollen or otherwise unsafe, contact Panquire for handling and collection instructions before shipping it.</p>"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "shipping_1",
+            "shipping_2",
+            "shipping_3",
+            "shipping_4",
+            "shipping_5",
+            "shipping_6",
+            "shipping_7",
+            "shipping_8",
+            "shipping_9"
+          ]
+        },
+        "warranty": {
+          "type": "pq-policy-category",
+          "settings": {
+            "heading": "Warranty",
+            "anchor": "warranty"
+          },
+          "blocks": {
+            "warranty_1": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "How long is the limited commercial warranty?",
+                "answer": "<p>Panquire provides a one-year limited commercial warranty from delivery, subject to the applicable written warranty terms.</p>"
+              },
+              "blocks": {}
+            },
+            "warranty_2": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "What is covered?",
+                "answer": "<p>The limited commercial warranty covers the battery, motor and controller of the T-01, T-02 and T-03. Applicable statutory rights and any additional written coverage also apply.</p>"
+              },
+              "blocks": {}
+            },
+            "warranty_3": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "How do I submit a warranty claim?",
+                "answer": "<p>Email <a href=\"mailto:support@panquire.com\">support@panquire.com</a> with proof of purchase, the model, order number and a description of the issue. Include relevant photos or diagnostic details where available.</p>"
+              },
+              "blocks": {}
+            },
+            "warranty_4": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "What is excluded from the commercial warranty?",
+                "answer": "<p>The commercial warranty generally excludes normal wear and damage due to accident, misuse, improper maintenance or incompatible or unauthorized modifications, subject to applicable law. Tires, brake pads and chains are examples of wear items.</p>"
+              },
+              "blocks": {}
+            },
+            "warranty_5": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "What remedies are available for a defective product?",
+                "answer": "<p>Depending on the circumstances and applicable law, Panquire may offer a repair, replacement, price reduction or refund. See the warranty and statutory remedies section of the <a href=\"/pages/terms\">Terms and Conditions</a>.</p>"
+              },
+              "blocks": {}
+            },
+            "warranty_6": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "Do statutory consumer rights still apply?",
+                "answer": "<p>Yes. The commercial warranty adds to the mandatory rights available under applicable law. Eligible EU consumers generally have a legal guarantee of at least two years for new goods.</p>"
+              },
+              "blocks": {}
+            },
+            "warranty_7": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "Can I ride on public roads?",
+                "answer": "<p>Road use depends on the model configuration and local approval, registration, licensing, insurance and equipment requirements. Read the product manual and check the requirements where you intend to ride.</p>"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "warranty_1",
+            "warranty_2",
+            "warranty_3",
+            "warranty_4",
+            "warranty_5",
+            "warranty_6",
+            "warranty_7"
+          ]
+        },
+        "returns_refunds": {
+          "type": "pq-policy-category",
+          "settings": {
+            "heading": "Returns and Refunds",
+            "anchor": "returns-refunds"
+          },
+          "blocks": {
+            "returns_refunds_1": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "What is the voluntary return period?",
+                "answer": "<p>For eligible change-of-mind returns, contact Panquire within seven days after delivery. The product should be unused, undamaged and in its original condition with its packaging and included items. Opening the packaging for reasonable inspection does not automatically disqualify the return.</p>"
+              },
+              "blocks": {}
+            },
+            "returns_refunds_2": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "How do I request a return?",
+                "answer": "<p>Email <a href=\"mailto:support@panquire.com\">support@panquire.com</a> or use the <a href=\"/pages/contact\">contact form</a>. Include your order number and the reason for the return. For a voluntary return, obtain authorization and safe shipping instructions before sending the item.</p>"
+              },
+              "blocks": {}
+            },
+            "returns_refunds_3": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "Who pays return shipping?",
+                "answer": "<p>For eligible change-of-mind returns, the customer pays the direct return shipping cost charged by the carrier and service they choose, subject to applicable law and shipping requirements. Panquire covers authorized return shipping for approved quality-related returns and items damaged or sent incorrectly due to its error.</p>"
+              },
+              "blocks": {}
+            },
+            "returns_refunds_4": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "Do you charge restocking fees?",
+                "answer": "<p>Panquire does not charge restocking, inspection, repackaging or administrative fees for approved returns under its standard policy.</p>"
+              },
+              "blocks": {}
+            },
+            "returns_refunds_5": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "What if my product is defective, damaged or incorrect?",
+                "answer": "<p>Contact Panquire promptly with your order number and a description of the issue. The policy asks customers to report initial quality issues within three days of receipt. Warranty and statutory rights still apply to problems discovered later.</p>"
+              },
+              "blocks": {}
+            },
+            "returns_refunds_6": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "Can I cancel before dispatch?",
+                "answer": "<p>Contact Panquire to request cancellation. If cancellation is completed before dispatch, Panquire issues a full refund without administrative or restocking fees. After dispatch, applicable return procedures and statutory rights apply.</p>"
+              },
+              "blocks": {}
+            },
+            "returns_refunds_7": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "When will my refund be issued?",
+                "answer": "<p>Approved refunds are normally initiated to the original payment method within one to three business days after verification or final approval. Your payment provider may take additional time to post the refund. Statutory deadlines take precedence.</p>"
+              },
+              "blocks": {}
+            },
+            "returns_refunds_8": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "What withdrawal rights apply in the EU and UK?",
+                "answer": "<p>Eligible customers generally have 14 days after receipt to give notice of withdrawal and a further 14 days to return the goods, subject to legal exceptions. Email <a href=\"mailto:support@panquire.com\">support@panquire.com</a> or use the available withdrawal function. See the <a href=\"/policies/refund-policy\">Return and Refund Policy</a> for the full process.</p>"
+              },
+              "blocks": {}
+            },
+            "returns_refunds_9": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "What should I do with an unsafe battery?",
+                "answer": "<p>Contact Panquire for safe handling and collection instructions. Do not send damaged or otherwise unsafe batteries by ordinary parcel service.</p>"
+              },
+              "blocks": {}
+            },
+            "returns_refunds_10": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "How do exchanges work?",
+                "answer": "<p>For a voluntary exchange, request authorization for the original return and place a new order for the desired product. For defective or incorrect items, Panquire reviews the applicable remedy. See the <a href=\"/policies/refund-policy\">Return and Refund Policy</a>.</p>"
+              },
+              "blocks": {}
+            },
+            "pq_policy_question_xXY8a4": {
+              "type": "pq-policy-question",
+              "name": "Policy question",
+              "settings": {
+                "question": "Your question",
+                "answer": "<p>If the return is caused by the consumer, consumer<br/>should be responsible for the shipping fee. The specific fee should be based on<br/>the express company you choose.</p><p>If due to our reasons, the goods received are<br/>damaged or not correct, and the consumer is not required to bear the shipping<br/>fee for this reason.</p>"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "returns_refunds_1",
+            "returns_refunds_2",
+            "returns_refunds_3",
+            "returns_refunds_4",
+            "returns_refunds_5",
+            "returns_refunds_6",
+            "returns_refunds_7",
+            "returns_refunds_8",
+            "returns_refunds_9",
+            "returns_refunds_10",
+            "pq_policy_question_xXY8a4"
+          ]
+        },
+        "privacy_legal": {
+          "type": "pq-policy-category",
+          "settings": {
+            "heading": "Privacy and Legal",
+            "anchor": "privacy-legal"
+          },
+          "blocks": {
+            "privacy_legal_1": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "How does Panquire handle personal information?",
+                "answer": "<p>See the <a href=\"/policies/privacy-policy\">Privacy Policy</a> for what information Panquire collects, how it uses and shares it, and how to exercise applicable privacy rights.</p>"
+              },
+              "blocks": {}
+            },
+            "privacy_legal_2": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "Where can I read the Terms and Conditions?",
+                "answer": "<p>Read the <a href=\"/pages/terms\">Terms and Conditions</a> for orders, payment, delivery, returns, warranty, product safety and consumer rights.</p>"
+              },
+              "blocks": {}
+            },
+            "privacy_legal_3": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "Where can I find Panquire's legal notice and intellectual property information?",
+                "answer": "<p>See the <a href=\"/pages/intellectual-property-rights\">Intellectual Property Rights</a> page for ownership, permitted use, registration information and how to report a concern.</p>"
+              },
+              "blocks": {}
+            },
+            "privacy_legal_4": {
+              "type": "pq-policy-question",
+              "settings": {
+                "question": "Who is the seller and how can I contact support?",
+                "answer": "<p>Panquire is operated by Shenzhen Jingao Si Industrial Co., Ltd. Contact <a href=\"mailto:support@panquire.com\">support@panquire.com</a>, call <a href=\"tel:+85244390317\">+852 44390317</a> or use the <a href=\"/pages/contact\">contact form</a>.</p>"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "privacy_legal_1",
+            "privacy_legal_2",
+            "privacy_legal_3",
+            "privacy_legal_4"
+          ]
+        }
+      },
+      "block_order": [
+        "payment",
+        "shipping",
+        "warranty",
+        "returns_refunds",
+        "privacy_legal"
+      ],
+      "settings": {
+        "eyebrow": "Customer care",
+        "heading": "Panquire Help Center",
+        "intro": "<p>Find answers about payment, shipping, warranty, returns, privacy and legal information. Read the <a href=\"/pages/terms\">Terms and Conditions</a> for the full terms of purchase.</p>",
+        "search_label": "Search all policies",
+        "placeholder": "Try battery, shipping, or refund",
+        "clear_label": "Clear",
+        "tabs_label": "Policy topics",
+        "results_label": "results across all topics",
+        "topic_label": "in this topic",
+        "searching_label": "Search covers every topic. Choose a tab to view its matching answers.",
+        "empty_label": "No results in this topic. Try another topic or clear the search.",
+        "panel_background": "#232323",
+        "panel_text": "#ffffff",
+        "panel_radius": 24
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
