@@ -9,10 +9,6 @@ body:has(#MainContent > .pq-home-hero, #MainContent > .shopify-section:first-chi
   }
 }
 
-.pq-header {
-  background: var(--pq-hero-header-background, var(--color-page-base));
-}
-
 #MainContent > .pq-home-hero,
 #MainContent > .shopify-section:first-child > .pq-home-hero {
   margin-block-start: calc(-1 * var(--pq-hero-overlap));
