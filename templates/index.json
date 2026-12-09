@@ -21,6 +21,50 @@
         "secondary_link": "/products/t-01"
       }
     },
+    "benefits": {
+      "type": "pq-benefits",
+      "blocks": {
+        "shipping": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shipping",
+            "heading": "Free Shipping",
+            "text": "Free shipping to North America, Europe and other supported destinations."
+          }
+        },
+        "warranty": {
+          "type": "benefit",
+          "settings": {
+            "icon": "warranty",
+            "heading": "1 Year Warranty",
+            "text": "One-year limited commercial warranty."
+          }
+        },
+        "returns": {
+          "type": "benefit",
+          "settings": {
+            "icon": "returns",
+            "heading": "7-Day Returns",
+            "text": "Eligible change-of-mind returns within 7 days after delivery."
+          }
+        },
+        "factory": {
+          "type": "benefit",
+          "settings": {
+            "icon": "factory",
+            "heading": "Factory Direct",
+            "text": "Contact us about custom designs for business orders."
+          }
+        }
+      },
+      "block_order": [
+        "shipping",
+        "warranty",
+        "returns",
+        "factory"
+      ],
+      "settings": {}
+    },
     "product_list_fa6P9H": {
       "type": "product-list",
       "blocks": {
@@ -210,6 +254,7 @@
   },
   "order": [
     "home_hero",
+    "benefits",
     "product_list_fa6P9H"
   ]
 }

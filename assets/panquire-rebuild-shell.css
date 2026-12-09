@@ -11,10 +11,20 @@
 .pq-header {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(rgb(var(--color-background-rgb) / .78), rgb(var(--color-background-rgb) / .70) 65%, transparent);
+}
+.pq-header::before {
+  --pq-header-fade-height: 84px;
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(var(--pq-header-row-height) - var(--pq-header-fade-height));
+  height: var(--pq-header-fade-height);
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(rgb(var(--color-background-rgb) / .78), rgb(var(--color-background-rgb) / .70) 32px, transparent);
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .pq-header { background: var(--color-page-base); }
+  .pq-header::before { content: none; }
 }
 .pq-header-row:has(.pq-model-menu) { position: static; }
 .pq-model-menu { position: relative; }
