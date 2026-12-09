@@ -38,7 +38,11 @@
     <div class="pq-holiday__original"><s>{{ settings[original_key] | escape }}</s></div>
     <div class="pq-holiday__current">
       <strong>{{ settings[sale_key] | escape }}</strong>
-      <span class="pq-holiday__badge">{{ settings.discount | escape }}</span>
+      {% if settings.discount == '-32%' %}
+        <img class="pq-holiday__badge" src="{{ 'pq-holiday-32-percent-badge.svg' | asset_url }}" alt="{{ settings.discount | escape }}" width="24" height="24" loading="lazy" decoding="async">
+      {% elsif settings.discount != blank %}
+        <span class="pq-holiday__badge pq-holiday__badge--custom">{{ settings.discount | escape }}</span>
+      {% endif %}
     </div>
   </div>
 </article>
