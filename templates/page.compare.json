@@ -13,6 +13,7 @@
       "type": "vs-competition",
       "settings": {
         "heading": "Panquire vs Competitors",
+        "page_heading": "Compare Electric Dirt Bikes",
         "supporting_text": "Select an area to explore the differences",
         "default_product": "",
         "default_competitor": "",

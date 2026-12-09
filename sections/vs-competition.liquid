@@ -90,7 +90,7 @@
   <script type="application/json" data-comparison-data>{{ comparison_data | replace: '<', '\u003c' }}</script>
   <div class="pq-container">
     <header class="pq-compare__intro">
-      <h1>{{ 'panquire.storefront.panquire_vs' | t | escape_once }} <span class="pq-compare__title-accent">{{ 'panquire.storefront.competitors' | t | escape_once }}</span></h1>
+      <h1>{{ section.settings.page_heading | escape }}</h1>
       <p class="pq-long-paragraph">{{ 'panquire.storefront.considering_panquire_as_an_alternative_to_sur' | t | escape_once }}</p>
     </header>
     <section class="pq-compare__methodology" aria-labelledby="Methodology-{{ section.id }}">
@@ -173,6 +173,7 @@
 {
   "name": "VS Competition",
   "settings": [
+    {"type":"text","id":"page_heading","label":"Page title","default":"Compare Electric Dirt Bikes"},
     {"type":"text","id":"heading","label":"Section heading","default":"SPEC SHOWDOWN"},
     {"type":"text","id":"supporting_text","label":"Supporting text","default":"Select an area to explore the differences"},
     {"type":"product","id":"default_product","label":"Default Panquire product","info":"Choose T-01, T-02, or T-03."},

@@ -9,16 +9,15 @@
 {% assign motorcycles_label = 'panquire.shopping.electric_motorcycles' | t %}
 {% render 'pq-model-menu', label: dirt_bikes_label, handles: 't-01,t-02' %}
 {% render 'pq-model-menu', label: motorcycles_label, handles: 't-03' %}
-<a href="{% render 'pq-local-path', url: '/pages/compare' %}"{% if page.handle == 'compare' %} aria-current="page"{% endif %}>{{ 'panquire.storefront.panquire_vs_competitors' | t | escape_once }}</a>
+<a href="{% render 'pq-local-path', url: '/pages/compare' %}"{% if page.handle == 'compare' %} aria-current="page"{% endif %}>{{ 'panquire.storefront.compare_bikes' | t | escape_once }}</a>
 {% endif %}
 {% if group != 'left' %}
 {% if menu != blank %}
   {% for link in menu.links %}
     {% assign link_label = link.title | downcase %}
-    {% unless link.url == routes.root_url or link_label == 'products' or link.url == '/pages/products' or link.url == '/products' or link.url contains '/collections' or link.url contains '/pages/compare' %}<a href="{% render 'pq-local-path', url: link.url %}"{% if link.current %} aria-current="page"{% endif %}>{% if link.url contains '/pages/compare' %}{{ 'panquire.storefront.panquire_vs_competitors' | t | escape_once }}{% else %}{{ link.title | escape }}{% endif %}</a>{% endunless %}
+    {% unless link.url == routes.root_url or link_label == 'products' or link.url == '/pages/products' or link.url == '/products' or link.url contains '/collections' or link.url contains '/pages/compare' %}<a href="{% render 'pq-local-path', url: link.url %}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endunless %}
   {% endfor %}
 {% else %}
-<a href="{% render 'pq-local-path', url: '/pages/compare' %}"{% if page.handle == 'compare' %} aria-current="page"{% endif %}>{{ 'panquire.storefront.panquire_vs_competitors' | t | escape_once }}</a>
 {% assign about_url = settings.pq_about_url | default: '/pages/about' %}
 <a href="{% render 'pq-local-path', url: about_url %}"{% if page.handle == 'about' %} aria-current="page"{% endif %}>{{ 'panquire.about' | t }}</a>
 {% assign partners_url = settings.pq_partners_url | default: '/pages/partners' %}
