@@ -100,18 +100,6 @@
     return { bindQuestions, resetQuestionMotion };
   };
 
-  const setupFaqAccordion = root => {
-    if (cleanups.has(root) || typeof Element.prototype.animate !== 'function') return;
-    const controller = new AbortController();
-    const listen = (el, type, fn) => el.addEventListener(type, fn, { signal: controller.signal });
-    const items = [...root.querySelectorAll('[data-pq-policy-question]')];
-    const { bindQuestions, resetQuestionMotion } = createQuestionAccordion(listen);
-    // Native grouping covers the no-script case. Animated closure needs both panels mounted briefly.
-    items.forEach(item => item.removeAttribute('name'));
-    bindQuestions(items);
-    cleanups.set(root, () => { controller.abort(); items.forEach(resetQuestionMotion); });
-  };
-
   const setupTerms = root => {
     if (cleanups.has(root)) return;
     const controller = new AbortController();
@@ -215,81 +203,20 @@
     cleanups.set(root, () => { controller.abort(); clearTimeout(timer); questions.flat().forEach(resetQuestionMotion); });
   };
 
-  const setupStory = root => {
-    if (cleanups.has(root)) return;
-    const preference = matchMedia('(prefers-reduced-motion: reduce)');
-    const backgrounds = [...root.querySelectorAll('[data-pq-parallax]')];
-    const accordions = [...root.querySelectorAll('[data-pq-about-accordion]')];
-    const controller = new AbortController();
-    const { signal } = controller;
-    const visibleBackgrounds = new Set();
-    let frame = 0;
-    let backgroundObserver;
-    const clear = () => {
-      backgroundObserver?.disconnect();
-      window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule);
-      cancelAnimationFrame(frame); frame = 0; visibleBackgrounds.clear();
-      backgrounds.forEach(el => el.style.removeProperty('--pq-parallax'));
-    };
-    const move = () => {
-      frame = 0;
-      visibleBackgrounds.forEach(el => {
-        const rect = el.parentElement.getBoundingClientRect();
-        const offset = Math.max(-24,Math.min(24,(innerHeight / 2 - rect.top - rect.height / 2) * .045));
-        el.style.setProperty('--pq-parallax', `${offset.toFixed(1)}px`);
-      });
-    };
-    function schedule() { if (!frame) frame = requestAnimationFrame(move); }
-    const configure = () => {
-      clear();
-      if (preference.matches || !('IntersectionObserver' in window) || document.documentElement.classList.contains('shopify-design-mode')) return;
-      backgroundObserver = new IntersectionObserver(entries => {
-        entries.forEach(({target,isIntersecting}) => isIntersecting ? visibleBackgrounds.add(target) : visibleBackgrounds.delete(target)); schedule();
-      });
-      backgrounds.forEach(el => backgroundObserver.observe(el));
-      window.addEventListener('scroll', schedule, { passive: true });
-      window.addEventListener('resize', schedule, { passive: true });
-    };
-    preference.addEventListener('change', configure);
-    accordions.forEach(accordion => accordion.addEventListener('toggle', () => {
-      if (!accordion.open) return;
-      accordions.forEach(other => { if (other !== accordion) other.open = false; });
-      schedule();
-    }, { signal }));
-    root.addEventListener('shopify:block:select', event => {
-      const accordion = event.target.closest('[data-pq-about-accordion]');
-      if (!accordion) return;
-      accordion.open = true;
-      accordion.scrollIntoView({ block: 'center', behavior: preference.matches ? 'auto' : 'smooth' });
-    }, { signal });
-    configure();
-    cleanups.set(root, () => { clear(); controller.abort(); preference.removeEventListener('change', configure); });
-  };
   const initialize = (scope = document) => {
-    scope.querySelectorAll('[data-pq-terms]').forEach(setupTerms);
-    scope.querySelectorAll('[data-pq-faq-accordion]').forEach(setupFaqAccordion);
-    scope.querySelectorAll('[data-pq-story]').forEach(setupStory);
+    for (const root of scope.querySelectorAll('[data-pq-terms]')) {
+      for (const paragraph of root.querySelectorAll('p')) {
+        if (paragraph.textContent.trim().split(/\s+/).length > 10) paragraph.classList.add('pq-long-paragraph');
+      }
+      setupTerms(root);
+    }
   };
-  document.addEventListener('DOMContentLoaded', () => {
-    const isHome = document.getElementById('MainContent')?.dataset.pageType === 'index';
-    const updateParagraph = (paragraph) => {
-      const words = paragraph.textContent.trim().split(/\s+/).filter(Boolean);
-      const inScope = !isHome || paragraph.closest('.pq-product-features');
-      paragraph.classList.toggle('pq-long-paragraph', words.length > 10 && Boolean(inScope));
-    };
-    const updateWithin = (node) => {
-      const element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
-      if (!element) return;
-      const paragraph = element.closest('p');
-      if (paragraph) updateParagraph(paragraph);
-      element.querySelectorAll('p').forEach(updateParagraph);
-    };
-    document.querySelectorAll('p').forEach(updateParagraph);
-    new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => updateWithin(mutation.target));
-    }).observe(document.body, { childList: true, characterData: true, subtree: true });
-  });
   initialize();
   document.addEventListener('shopify:section:load', event => initialize(event.target));
-  document.addEventListener('shopify:section:unload', event => event.target.querySelectorAll('[data-pq-terms],[data-pq-story],[data-pq-faq-accordion]').forEach(root => { cleanups.get(root)?.(); cleanups.delete(root); }));
+  document.addEventListener('shopify:section:unload', event => {
+    for (const root of event.target.querySelectorAll('[data-pq-terms]')) {
+      cleanups.get(root)?.();
+      cleanups.delete(root);
+    }
+  });
 })();

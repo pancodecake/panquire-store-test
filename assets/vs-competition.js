@@ -648,7 +648,10 @@
 
     comparisonImage(side, handle, record) {
       const asset = side === 'panquire' ? this.config.productImages?.[handle] : this.config.regionalImages?.[handle];
-      return asset ? { src: asset } : record?.image;
+      if (asset) return { src: asset };
+      if (record?.image?.src) return record.image;
+      const fallback = side === 'panquire' ? this.config.productImageFallbacks?.[handle] : null;
+      return fallback ? { src: fallback } : null;
     }
 
     warmImage(side, handle) {
@@ -675,8 +678,9 @@
           const bike = pair.bikes[Number(competitor)];
           record = {
             ...record,
+            handle: this.selects[side].value,
             name: bike.name,
-            sourceUrl: safeUrl(bike.links[currency]),
+            sourceUrl: safeUrl(competitor ? bike.links[currency] : (this.config.productLinks?.[record.handle] || bike.links[currency])),
             specs: regionalRadarSpecs(bike.specs),
             regionalSpecs: { ...bike.specs, name: bike.name, price: regularPrice(bike, currency, competitor) }
           };

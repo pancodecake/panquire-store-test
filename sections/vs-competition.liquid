@@ -20,7 +20,16 @@
 {
   "defaults": {"panquire": {{ default_product | json }}, "competitor": {{ default_competitor | json }}},
   "count": {{ section.settings.difference_count | json }},
+  "productLinks": {
+    "t-01": {{ first_product.url | default: '/products/t-01' | json }},
+    "t-02": {{ second_product.url | default: '/products/t-02' | json }},
+    "t-03": {{ third_product.url | default: '/products/t-03' | json }}
+  },
   "productImages": {"t-03": {{ 'pq-showdown-t03-side.webp' | asset_url | json }}},
+  "productImageFallbacks": {
+    "t-01": {{ 'panquire-t01-product.png' | asset_url | json }},
+    "t-02": {{ 'panquire-t02.png' | asset_url | json }}
+  },
   {% if regional_tables != blank %}
     "regionalTables": {{ regional_tables | json }},
     "regionalCurrency": {{ comparison_currency | json }},

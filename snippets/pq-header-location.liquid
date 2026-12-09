@@ -330,8 +330,10 @@
     .pq-header-location__panel { inset-block-start: calc(100% + 4px); inset-inline-end: var(--pq-content-gutter); }
   }
 
-  @media (max-width: 380px) {
-    .pq-header-location__trigger { width: min(150px, calc(100vw - 208px)); gap: 4px; padding-inline: 6px; }
+  @media (max-width: 520px) {
+    .pq-header-location__trigger { width: min(150px, calc(100vw - 240px)); min-width: 0; gap: 4px; padding-inline: 6px; }
+    .pq-header-location__copy, .pq-header-location__selected { min-width: 0; }
+    .pq-header-location__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   }
 
   @media (prefers-reduced-motion: reduce) {

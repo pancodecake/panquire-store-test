@@ -56,6 +56,7 @@
     padding: 12px;
   }
 {% endstyle %}
+{% capture panquire_navigation %}{% render 'pq-navigation', menu: section.settings.menu %}{% endcapture %}
 <header class="pq pq-header">
   {% if section.settings.announcement != blank %}<div class="pq-announcement pq-announcement--snowcap">
     <svg class="pq-announcement__snowcap-art" aria-hidden="true" focusable="false">
@@ -74,11 +75,11 @@
     <svg class="pq-announcement__snowcap-overlay" viewBox="0 230 2172 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <image href="{{ 'pq-announcement-snowcap-overlay.png' | asset_url }}" width="2172" height="724" />
     </svg>
-    <span class="pq-announcement__message">{{ 'panquire.holiday.announcement' | t }}</span>
+    <span class="pq-announcement__message">{% if section.settings.announcement == 'Panquire Electric Dirt Bike Holiday Sale is now LIVE' %}{{ 'panquire.holiday.announcement' | t | escape }}{% else %}{{ section.settings.announcement | escape }}{% endif %}</span>
   </div>{% endif %}
   <div class="pq-header-row pq-container">
     <a class="pq-wordmark" href="{{ routes.root_url }}"><img class="pq-brand-emblem" src="{{ 'panquire-logo-transparent.svg' | asset_url }}" width="36" height="36" alt="{{ settings.pq_store_name | default: 'Panquire' | escape }}"></a>
-    <nav class="pq-desktop-nav" aria-label="{{ 'panquire.main_navigation' | t }}">{% render 'pq-navigation', menu: section.settings.menu %}</nav>
+    <nav class="pq-desktop-nav" aria-label="{{ 'panquire.main_navigation' | t }}">{{ panquire_navigation }}</nav>
     <div class="pq-header-actions">
       {% render 'pq-header-location', section_id: section.id %}
       <a class="pq-icon-button" href="{{ routes.search_url }}" aria-label="{{ 'panquire.search' | t }}">{% render 'pq-icon', name: 'search' %}</a>
@@ -110,7 +111,7 @@
     </div>
     <details class="pq-mobile-menu">
       <summary aria-label="{{ 'panquire.menu' | t }}"><span class="pq-mobile-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></summary>
-      <nav aria-label="{{ 'panquire.main_navigation' | t }}">{% render 'pq-navigation', menu: section.settings.menu %}</nav>
+      <nav aria-label="{{ 'panquire.main_navigation' | t }}">{{ panquire_navigation }}</nav>
     </details>
   </div>
 </header>

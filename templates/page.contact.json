@@ -8,7 +8,7 @@
       },
       "blocks": {
         "contact": {
-          "type": "contact-form",
+          "type": "pq-contact-form",
           "settings": {
             "width": "fill",
             "custom_width": 100,
