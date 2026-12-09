@@ -685,6 +685,8 @@
 </style>
 
 
+
+
 <!-- holiday sale start -->
 <section class="pq pq-holiday" aria-labelledby="HolidayHeading-holiday-sale">
   <div class="pq-holiday__layout">
@@ -743,7 +745,9 @@
     <div class="pq-holiday__original"><s>$4000.00 USD</s></div>
     <div class="pq-holiday__current">
       <strong>$2,699.00 USD</strong>
-      <span class="pq-holiday__badge">-32%</span>
+
+        <img class="pq-holiday__badge" src="/panquire-store-test/assets/pq-holiday-32-percent-badge.svg" alt="-32%" width="24" height="24" loading="lazy" decoding="async">
+
     </div>
   </div>
 </article>
@@ -765,7 +769,9 @@
     <div class="pq-holiday__original"><s>$4000.00 USD</s></div>
     <div class="pq-holiday__current">
       <strong>$2,699.00 USD</strong>
-      <span class="pq-holiday__badge">-32%</span>
+
+        <img class="pq-holiday__badge" src="/panquire-store-test/assets/pq-holiday-32-percent-badge.svg" alt="-32%" width="24" height="24" loading="lazy" decoding="async">
+
     </div>
   </div>
 </article>
@@ -815,7 +821,9 @@
     <div class="pq-holiday__original"><s>$4000.00 USD</s></div>
     <div class="pq-holiday__current">
       <strong>$2,699.00 USD</strong>
-      <span class="pq-holiday__badge">-32%</span>
+
+        <img class="pq-holiday__badge" src="/panquire-store-test/assets/pq-holiday-32-percent-badge.svg" alt="-32%" width="24" height="24" loading="lazy" decoding="async">
+
     </div>
   </div>
 </article>
@@ -826,10 +834,7 @@
 
 <style>
 .pq-holiday {
-  background:
-    radial-gradient(ellipse 18% 41% at 50% 67%, color-mix(in srgb, var(--color-holiday-glow) 74%, transparent), transparent),
-    radial-gradient(ellipse 31% 55% at 50% 95%, var(--color-holiday-glow), transparent),
-    radial-gradient(ellipse 65% 74% at 50% 30%, var(--color-surface), var(--color-background));
+  background: var(--color-holiday-background);
   padding: clamp(12px, 1vw, 20px) clamp(18px, 4.55vw, 72px) clamp(48px, 4.7vw, 76px);
   text-align: center;
 }
@@ -837,6 +842,11 @@
 .pq-holiday__layout { max-width: 1440px; margin-inline: auto; }
 
 .pq-holiday__masthead { position: relative; z-index: 1; }
+.pq-holiday .heading-gold { filter: drop-shadow(0 1px 2px var(--color-background)); }
+.pq-holiday :is(.pq-holiday__shared h3, .pq-holiday__subtitle, .pq-holiday__bike--golden .pq-holiday__name span) {
+  color: var(--color-gold-light);
+  text-shadow: 0 1px 2px var(--color-background);
+}
 .pq-holiday__masthead :is(h2, p) {
   font-family: var(--pq-heading-font);
   font-style: italic;
@@ -948,7 +958,7 @@
   letter-spacing: -.035em;
 }
 .pq-holiday__bike--golden .pq-holiday__name span { color: var(--color-heading-accent); }
-.pq-holiday__bike--dark .pq-holiday__name span { color: var(--color-text-secondary); }
+.pq-holiday__bike--dark .pq-holiday__name span { color: var(--color-text-primary); }
 .pq-holiday__subtitle {
   color: var(--color-heading-accent);
   font: 700 clamp(16px, 1.8vw, 27px)/1.25 var(--pq-heading-font);
@@ -973,11 +983,10 @@
   font-weight: 750;
   background: linear-gradient(var(--color-text-secondary), color-mix(in srgb, var(--color-text-secondary), var(--color-background) 38%));
   color: var(--color-text-primary);
-  clip-path: polygon(0 0, 88% 0, 100% 100%, 12% 100%);
 }
 @supports (mask-image: linear-gradient(black, transparent)) {
   .pq-holiday__original {
-    mask-image: linear-gradient(186deg, black calc(50% - 2px), transparent calc(50% - 2px) calc(50% + 2px), black calc(50% + 2px));
+    mask-image: linear-gradient(180deg, black calc(50% - 2px), transparent calc(50% - 2px) calc(50% + 2px), black calc(50% + 2px));
   }
   .pq-holiday__original s { text-decoration: none; }
 }
@@ -1012,8 +1021,10 @@
   font-size: .69em;
   letter-spacing: -.06em;
 }
-.pq-holiday__badge::before,
-.pq-holiday__badge::after {
+.pq-holiday img.pq-holiday__badge { width: 3.55em; height: auto; }
+
+.pq-holiday__badge--custom::before,
+.pq-holiday__badge--custom::after {
   content: '';
   position: absolute;
   z-index: -1;
@@ -1021,19 +1032,14 @@
   clip-path: var(--pq-badge-shape);
   background: var(--color-gold);
 }
-.pq-holiday__badge::after { inset: 1.5px; background: var(--color-text-primary); }
+.pq-holiday__badge--custom::after { inset: 1.5px; background: var(--color-text-primary); }
 
 @media (forced-colors: active) {
-  .pq-holiday__original { mask-image: none; clip-path: none; }
+  .pq-holiday__original { mask-image: none; }
   .pq-holiday__original s { text-decoration: line-through; }
 }
 
 @media (max-width: 900px) {
-  .pq-holiday {
-    background:
-      radial-gradient(ellipse 75% 28% at 50% 95%, var(--color-holiday-glow), transparent),
-      var(--color-background);
-  }
   .pq-holiday__grid {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "shared" "golden" "dark" "mini";
