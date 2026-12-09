@@ -25,7 +25,7 @@
 .pq-model-menu-card:is(:hover, :focus-visible) .pq-model-menu-image > img { transform: scale(1.05); }
 .pq-model-menu-card:active { transform: scale(.98); }
 .pq-model-menu-card:hover strong { color: var(--color-accent-solid); }
-@media (width > 1140px) {
+@media (width > 1280px) {
   .pq-desktop-nav, .pq-desktop-nav .pq-model-menu { align-self: stretch; }
   .pq-desktop-nav .pq-model-menu > summary { height: 100%; }
   .pq-desktop-nav .pq-model-menu-panel { top: calc(100% + 1px); width: min(860px, calc(100vw - 32px)); padding: 24px; border-start-start-radius: 0; border-start-end-radius: 0; }
@@ -48,7 +48,7 @@
     to { opacity: 0; transform: translateY(-40px); clip-path: inset(40px -32px -40px); }
   }
 }
-@media (max-width: 1140px) {
+@media (max-width: 1280px) {
   .pq-mobile-menu .pq-model-menu-panel { position: static; width: 100%; padding: 8px 0 16px; border: 0; border-radius: 0; box-shadow: none; }
   .pq-model-menu-grid.pq-container { padding: 0; width: 100%; grid-template-columns: minmax(0,1fr); gap: 12px; }
   .pq-mobile-menu .pq-model-menu-image > img { max-height: 210px; }
@@ -60,7 +60,7 @@
 .pq-desktop-nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 32px); flex: 1; justify-content: center; }
 .pq-desktop-nav > a, .pq-desktop-nav .pq-model-menu > summary { display: flex; align-items: center; min-height: 44px; color: var(--pq-muted); font: 600 clamp(13px, 1.12vw, 16px)/1.2 var(--pq-heading-font); white-space: nowrap; }
 .pq-desktop-nav > a:is(:hover, :focus-visible, [aria-current='page']), .pq-desktop-nav .pq-model-menu > summary:is(:hover, :focus-visible), .pq-desktop-nav .pq-model-menu[open] > summary { color: var(--pq-text); }
-@media (1140px < width <= 1400px) {
+@media (1280px < width <= 1400px) {
   .pq-header-row { gap: 14px; }
   .pq-desktop-nav { gap: 12px; }
 }
@@ -127,7 +127,7 @@
 .pq-icon-button { transition: color var(--pq-motion-fast) ease; }
 .pq-icon-button:is(:hover, :focus-visible) { color: var(--color-accent-solid); }
 
-@media (max-width: 1140px) {
+@media (max-width: 1280px) {
   .pq-desktop-nav { display: none; }
   .pq-mobile-menu { display: block; }
   .pq-mobile-menu > summary { cursor: pointer; width: 44px; min-height: 44px; display: grid; place-items: center; list-style: none; }
@@ -269,3 +269,36 @@
 .pq-footer-legal { display: flex; flex-wrap: wrap; gap: 12px 26px; }
 .pq-footer-legal a { display: inline-flex; min-height: 44px; align-items: center; }
 @media (max-width: 900px) { .pq-footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; } }
+
+.pq-header { background: transparent; isolation: isolate; border: 0; }
+.pq-header-row::before {
+  content: '';
+  position: absolute;
+  inset: auto 0;
+  align-self: start;
+  height: 170px;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 96%), rgb(0 0 0 / 72%) 28%, rgb(0 0 0 / 28%) 65%, transparent);
+  z-index: -1;
+  pointer-events: none;
+}
+.pq-header .pq-header-row { position: static; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 12px; }
+.pq-header .pq-wordmark { grid-column: 2; grid-row: 1; justify-self: center; }
+.pq-header .pq-desktop-nav { grid-column: 1; grid-row: 1; justify-content: flex-start; gap: clamp(8px, .8vw, 16px); }
+.pq-header .pq-desktop-nav :is(a, summary) { font-size: .75rem; }
+.pq-header .pq-header-actions { grid-column: 3; grid-row: 1; justify-self: end; margin: 0; }
+.pq-header .pq-mobile-menu { grid-column: 1; grid-row: 1; justify-self: start; }
+.pq-footer-bottom { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
+.pq-footer-bottom .pq-footer-brand { justify-self: center; }
+.pq-footer-bottom > :last-child { text-align: end; }
+@media (max-width: 1280px) {
+  .pq-header .pq-desktop-nav { display: none; }
+  .pq-header .pq-mobile-menu { display: block; }
+}
+@media (max-width: 600px) {
+  .pq-footer-bottom { grid-template-columns: 1fr; }
+  .pq-footer-bottom .pq-footer-brand { grid-row: 1; }
+  .pq-footer-bottom > :last-child { text-align: start; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .pq-header-row::before { height: 100%; background: var(--color-page-base); }
+}
