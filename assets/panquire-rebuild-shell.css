@@ -8,7 +8,14 @@
   font-weight: 600;
 }
 :root { --pq-header-row-height: 48px; }
-.pq-header { position: relative; isolation: isolate; background: var(--color-page-base); }
+.pq-header {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(rgb(var(--color-background-rgb) / .78), rgb(var(--color-background-rgb) / .70) 65%, transparent);
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .pq-header { background: var(--color-page-base); }
+}
 .pq-header-row:has(.pq-model-menu) { position: static; }
 .pq-model-menu { position: relative; }
 .pq-model-menu > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font: 600 13px var(--pq-heading-font); list-style: none; }

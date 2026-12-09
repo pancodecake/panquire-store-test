@@ -60,7 +60,7 @@
 {% capture navigation_right %}{% render 'pq-navigation', group: 'right', menu: section.settings.menu %}{% endcapture %}
 {% liquid
   assign show_announcement = true
-  if request.page_type == 'index' and section.settings.show_home_announcement != true
+  if section.settings.show_home_announcement != true
     assign show_announcement = false
   endif
 %}
@@ -131,7 +131,7 @@
   "enabled_on": { "groups": ["header"] },
   "settings": [
     { "type": "text", "id": "announcement", "label": "Announcement", "default": "Welcome to Panquire" },
-    { "type": "checkbox", "id": "show_home_announcement", "label": "Show announcement on homepage", "default": false },
+    { "type": "checkbox", "id": "show_home_announcement", "label": "Show announcement across storefront", "default": false },
     { "type": "link_list", "id": "menu", "label": "Main navigation menu" }
   ],
   "presets": [{ "name": "Panquire header" }]

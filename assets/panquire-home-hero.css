@@ -1,13 +1,11 @@
 /* Bring the video under the navigation when it opens the page. */
 body:has(#MainContent > .pq-home-hero, #MainContent > .shopify-section:first-child > .pq-home-hero) {
   --pq-hero-overlap: var(--pq-header-row-height);
-  --pq-hero-header-background: linear-gradient(rgb(var(--color-background-rgb) / .94), transparent);
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   body:has(#MainContent > .pq-home-hero, #MainContent > .shopify-section:first-child > .pq-home-hero) {
     --pq-hero-overlap: 0px;
-    --pq-hero-header-background: var(--color-page-base);
   }
 }
 
