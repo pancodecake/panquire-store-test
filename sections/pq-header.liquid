@@ -60,7 +60,7 @@
 {% capture navigation_right %}{% render 'pq-navigation', group: 'right', menu: section.settings.menu %}{% endcapture %}
 {% liquid
   assign show_announcement = true
-  if request.page_type == 'index' and section.settings.show_home_announcement == false
+  if request.page_type == 'index' and section.settings.show_home_announcement != true
     assign show_announcement = false
   endif
 %}
