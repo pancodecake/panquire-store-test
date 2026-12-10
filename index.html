@@ -1038,6 +1038,215 @@
 }
 </style>
 <!-- holiday sale end -->
+
+<script src="/panquire-store-test/assets/pq-home-reviews.js" type="module"></script>
+<section class="pq pq-home-reviews" aria-labelledby="ReviewsHeading-customer_reviews">
+  <div class="pq-container">
+    <h2 class="pq-home-reviews__heading heading-gold" id="ReviewsHeading-customer_reviews">Customer Reviews</h2>
+
+    <pq-home-reviews class="pq-home-reviews__carousel">
+      <div class="pq-home-reviews__controls" hidden>
+        <button type="button" data-step="-1" aria-label="Previous review" aria-controls="ReviewsTrack-customer_reviews">&#8249;</button>
+        <button type="button" data-step="1" aria-label="Next review" aria-controls="ReviewsTrack-customer_reviews">&#8250;</button>
+      </div>
+      <ul class="pq-home-reviews__track" id="ReviewsTrack-customer_reviews" role="list" tabindex="0" aria-labelledby="ReviewsHeading-customer_reviews">
+
+          <li class="pq-home-reviews__card" >
+
+              <img class="pq-home-reviews__photo" src="/panquire-store-test/assets/panquire-review-1.webp" width="720" height="576" alt="" loading="lazy" decoding="async">
+
+            <figure class="pq-home-reviews__copy">
+              <blockquote>Very good bike overall, at least the T-01 version. Usually I don&#39;t like leaving reviews because i am too lazy but I don&#39;t mind helping a startup.Keep it up Panquire!</blockquote>
+              <figcaption>Sophia R.</figcaption>
+            </figure>
+          </li>
+
+          <li class="pq-home-reviews__card" >
+
+              <img class="pq-home-reviews__photo" src="/panquire-store-test/assets/panquire-review-2.webp" width="720" height="576" alt="" loading="lazy" decoding="async">
+
+            <figure class="pq-home-reviews__copy">
+              <blockquote>The T-01 was the first electric dirt bike I ever bought, and tbh I think for the price it was worth it. There are definatly better ones out there but not in my studen price range haha.</blockquote>
+              <figcaption>Mateo A.</figcaption>
+            </figure>
+          </li>
+
+          <li class="pq-home-reviews__card" >
+
+              <img class="pq-home-reviews__photo" src="/panquire-store-test/assets/panquire-review-3.webp" width="720" height="576" alt="" loading="lazy" decoding="async">
+
+            <figure class="pq-home-reviews__copy">
+              <blockquote>Been expirimenting on this bad boy for couple of weeks now, seems solid, T-02 definatly suits me more then the T-01 because it&#39;s just more powerfull innit. So yeah I can recommend this upcoming brand, hope they make even better bikes in the future while still not being overpriced!</blockquote>
+              <figcaption>Tyler B.</figcaption>
+            </figure>
+          </li>
+
+          <li class="pq-home-reviews__card" >
+
+              <img class="pq-home-reviews__photo" src="/panquire-store-test/assets/panquire-review-4.webp" width="720" height="576" alt="" loading="lazy" decoding="async">
+
+            <figure class="pq-home-reviews__copy">
+              <blockquote>Been using T-02 for my weekend forest rides, absolutely love it! I used to ride gas bikes before but after tired of spending the maintanence price on it I decided to try the electric ones, and Panquire price to quality ratio was what convinced me and if it also wont break then I will be their probably first loyal customer.</blockquote>
+              <figcaption>Sam W.</figcaption>
+            </figure>
+          </li>
+
+          <li class="pq-home-reviews__card" >
+
+              <img class="pq-home-reviews__photo" src="/panquire-store-test/assets/panquire-review-5.webp" width="720" height="576" alt="" loading="lazy" decoding="async">
+
+            <figure class="pq-home-reviews__copy">
+              <blockquote>I was very careful before buying because of my unfamiliarity with Panquire brand, but because of their 1 year warranty I decided to risk it and well, it was worth it. I got their T-02 and it arrived without any issues so I been safely enjoying it ever since.</blockquote>
+              <figcaption>Alfred Jr</figcaption>
+            </figure>
+          </li>
+
+          <li class="pq-home-reviews__card" >
+
+              <img class="pq-home-reviews__photo" src="/panquire-store-test/assets/panquire-review-6.webp" width="720" height="576" alt="" loading="lazy" decoding="async">
+
+            <figure class="pq-home-reviews__copy">
+              <blockquote>I bought the T-02 for it looks, but kept it for the power, absolute beast!!!</blockquote>
+              <figcaption>Luca R.</figcaption>
+            </figure>
+          </li>
+
+      </ul>
+    </pq-home-reviews>
+  </div>
+</section>
+
+<style>
+  .pq-home-reviews { padding-block: clamp(48px, 6vw, 84px) 24px; }
+  .pq-home-reviews__heading, .pq-home-reviews__intro { text-align: center; }
+  .pq-home-reviews .pq-home-reviews__heading { font-size: clamp(28px, 4vw, 42px); margin-block-end: 20px; }
+  .pq-home-reviews__intro { color: var(--color-text-secondary); }
+  .pq-home-reviews__carousel { position: relative; display: block; container-type: inline-size; }
+  .pq-home-reviews__track {
+    --pq-review-width: min(82cqw, 380px);
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 8px calc((100% - var(--pq-review-width)) / 2) 12px;
+    margin: 0;
+    list-style: none;
+  }
+  .pq-home-reviews__card {
+    flex: 0 0 var(--pq-review-width);
+    scroll-snap-align: center;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: var(--color-surface);
+  }
+  .pq-home-reviews__photo { display: block; width: 100%; aspect-ratio: 5 / 4; height: auto; object-fit: cover; }
+  .pq-home-reviews__copy { margin: 0; padding: 16px; }
+  .pq-home-reviews__copy figcaption { margin-block-start: 12px; font-weight: 700; color: var(--color-text-accent); }
+  .pq-home-reviews__controls { display: flex; justify-content: center; gap: 12px; margin-block-end: 8px; }
+  .pq-home-reviews__controls button {
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font-size: 24px;
+    line-height: 1;
+  }
+  .pq-home-reviews__controls button:hover { border-color: var(--color-gold); }
+
+  @media (min-width: 750px) {
+    .pq-home-reviews__track {
+      margin-inline: 58px;
+      padding-inline: calc((100cqw - 116px - var(--pq-review-width)) / 2);
+    }
+    .pq-home-reviews__controls { position: absolute; inset: 42% 0 auto; justify-content: space-between; }
+  }
+</style>
+
+
+<section class="pq pq-home-guide" aria-labelledby="GuideHeading-electricDirtBikeGuide">
+  <div class="pq-container">
+    <h2 class="pq-home-guide__heading heading-gold" id="GuideHeading-electricDirtBikeGuide">Electric Dirt Bikes &amp; Panquire</h2>
+    <div class="pq-home-guide__grid">
+
+
+        <div class="pq-home-guide__column">
+
+
+
+            <article class="pq-home-guide__card pq-home-guide__card--gold">
+              <h3>What is an electric dirt bike?</h3>
+              <p>An electric dirt bike is an off-road motorcycle powered by a battery and an electric motor. It’s built for riding on dirt trails, climbing hills, and handling uneven terrain.</p>
+            </article>
+
+
+            <article class="pq-home-guide__card">
+              <h3>How to choose an electric dirt bike</h3>
+              <p>Start with where you ride and how long you plan to be out. For steep climbs and rough trails, look for enough motor power to climb at a pace you can control, suspension that can absorb bumps, and a durable frame. For longer rides, compare battery range under conditions similar to your own. Steep terrain and faster riding can reduce how far you get on a charge.</p>
+            </article>
+
+
+            <article class="pq-home-guide__card pq-home-guide__card--gold">
+              <h3>Panquire Electric Dirt Bikes over Alternatives</h3>
+              <p>Every brand’s electric motorcycles have their own strengths and weaknesses. There is no such thing as the perfect model. So what model should you choose if there is no such thing as the best? You go for the most balanced option. From price to performance, from battery to reliability, that electric vehicle should be the perfect middle ground that leaves you with no regrets. And that’s exactly what Panquire is aiming to achieve. Panquire is more than an alternative to Surron, Stark Future, and Qronge. We are the upgrade.</p>
+            </article>
+
+        </div>
+
+        <div class="pq-home-guide__column">
+
+
+
+            <article class="pq-home-guide__card">
+              <h3>What’s the difference between an electric dirt bike, an E-Bike, and an electric motorcycle?</h3>
+              <ul><li><strong>Electric dirt bikes</strong> are a type of electric motorcycle built for off-road riding. They typically have knobby tires, sturdy frames, and long-travel suspension to handle rough terrain.</li><li><strong>E-Bikes</strong> are bicycles with pedals and an electric motor. Common types include commuter eBikes and electric mountain bikes.</li><li><strong>Electric motorcycles</strong> are the broader category. It includes off-road dirt bikes and street models designed for paved roads.</li></ul>
+            </article>
+
+
+            <article class="pq-home-guide__card pq-home-guide__card--gold">
+              <h3>Are electric dirt bikes suitable for teenagers?</h3>
+              <p>Yes, some electric dirt bikes are suitable for teenagers. The right model depends on the rider’s size and experience. Look for a bike they can comfortably balance and maneuver, with manageable power, predictable throttle response, and brakes they can operate easily.</p>
+            </article>
+
+        </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .pq-home-guide { padding-block: clamp(46px, 6vw, 80px); }
+  .pq-home-guide .pq-home-guide__heading { font-size: clamp(28px, 4vw, 42px); margin-block-end: 20px; }
+  .pq-home-guide__grid, .pq-home-guide__column { display: grid; gap: 12px; align-content: start; }
+  .pq-home-guide__card {
+    padding: clamp(16px, 2.5vw, 26px);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+  }
+  .pq-home-guide .pq-home-guide__card h3 {
+    margin-block-end: 8px;
+    color: var(--color-text-primary);
+    font-size: clamp(19px, 2.3vw, 25px);
+  }
+  .pq-home-guide__card ul { margin: 0; padding-inline-start: 1.15em; list-style: disc; }
+  .pq-home-guide__card li + li { margin-block-start: 6px; }
+  .pq-home-guide__card--gold {
+    border-color: var(--color-border-accent);
+    background: var(--gradient-gold);
+    color: var(--color-text-on-gold);
+  }
+  .pq-home-guide .pq-home-guide__card--gold h3 { color: var(--color-text-on-gold); }
+  @media (min-width: 750px) {
+    .pq-home-guide__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
 </main><footer class="pq pq-footer">
   <div class="pq-footer-lead">
     <div class="pq-container pq-footer-lead__layout">
