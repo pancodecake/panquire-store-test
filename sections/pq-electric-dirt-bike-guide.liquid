@@ -1,0 +1,126 @@
+<section class="pq pq-home-guide" aria-labelledby="GuideHeading-{{ section.id }}">
+  <div class="pq-container">
+    <h2 class="pq-home-guide__heading heading-gold" id="GuideHeading-{{ section.id }}">{{ section.settings.guide_heading | escape }}</h2>
+    <div class="pq-home-guide__grid">
+      {% assign columns = 'definition,selection,comparison|categories,teen' | split: '|' %}
+      {% for column in columns %}
+        <div class="pq-home-guide__column">
+          {% assign cards = column | split: ',' %}
+          {% for card in cards %}
+            {% assign heading_key = card | append: '_heading' %}
+            <article class="pq-home-guide__card{% if card == 'definition' or card == 'comparison' or card == 'teen' %} pq-home-guide__card--gold{% endif %}">
+              <h3>{{ section.settings[heading_key] | escape }}</h3>
+              {{ section.settings[card] }}
+            </article>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pq-home-guide { padding-block: clamp(46px, 6vw, 80px); }
+  .pq-home-guide .pq-home-guide__heading { font-size: clamp(28px, 4vw, 42px); margin-block-end: 20px; }
+  .pq-home-guide__grid, .pq-home-guide__column { display: grid; gap: 12px; align-content: start; }
+  .pq-home-guide__card {
+    padding: clamp(16px, 2.5vw, 26px);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+  }
+  .pq-home-guide .pq-home-guide__card h3 {
+    margin-block-end: 8px;
+    color: var(--color-text-primary);
+    font-size: clamp(19px, 2.3vw, 25px);
+  }
+  .pq-home-guide__card ul { margin: 0; padding-inline-start: 1.15em; list-style: disc; }
+  .pq-home-guide__card li + li { margin-block-start: 6px; }
+  .pq-home-guide__card--gold {
+    border-color: var(--color-border-accent);
+    background: var(--gradient-gold);
+    color: var(--color-text-on-gold);
+  }
+  .pq-home-guide .pq-home-guide__card--gold h3 { color: var(--color-text-on-gold); }
+  @media (min-width: 750px) {
+    .pq-home-guide__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Electric dirt bike guide",
+  "limit": 1,
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    {
+      "type": "text",
+      "id": "guide_heading",
+      "label": "Heading",
+      "default": "Electric Dirt Bikes & Panquire"
+    },
+    {
+      "type": "text",
+      "id": "definition_heading",
+      "label": "Definition heading",
+      "default": "What is an electric dirt bike?"
+    },
+    {
+      "type": "richtext",
+      "id": "definition",
+      "label": "Definition",
+      "default": "<p>An electric dirt bike is an off-road motorcycle powered by a battery and an electric motor. It’s built for riding on dirt trails, climbing hills, and handling uneven terrain.</p>"
+    },
+    {
+      "type": "text",
+      "id": "categories_heading",
+      "label": "Categories heading",
+      "default": "What’s the difference between an electric dirt bike, an E-Bike, and an electric motorcycle?"
+    },
+    {
+      "type": "richtext",
+      "id": "categories",
+      "label": "Categories",
+      "default": "<ul><li><strong>Electric dirt bikes</strong> are a type of electric motorcycle built for off-road riding. They typically have knobby tires, sturdy frames, and long-travel suspension to handle rough terrain.</li><li><strong>E-Bikes</strong> are bicycles with pedals and an electric motor. Common types include commuter eBikes and electric mountain bikes.</li><li><strong>Electric motorcycles</strong> are the broader category. It includes off-road dirt bikes and street models designed for paved roads.</li></ul>"
+    },
+    {
+      "type": "text",
+      "id": "selection_heading",
+      "label": "Choosing a bike heading",
+      "default": "How to choose an electric dirt bike"
+    },
+    {
+      "type": "richtext",
+      "id": "selection",
+      "label": "Choosing a bike",
+      "default": "<p>Start with where you ride and how long you plan to be out. For steep climbs and rough trails, look for enough motor power to climb at a pace you can control, suspension that can absorb bumps, and a durable frame. For longer rides, compare battery range under conditions similar to your own. Steep terrain and faster riding can reduce how far you get on a charge.</p>"
+    },
+    {
+      "type": "text",
+      "id": "teen_heading",
+      "label": "Teen riders heading",
+      "default": "Are electric dirt bikes suitable for teenagers?"
+    },
+    {
+      "type": "richtext",
+      "id": "teen",
+      "label": "Teen riders",
+      "default": "<p>Yes, some electric dirt bikes are suitable for teenagers. The right model depends on the rider’s size and experience. Look for a bike they can comfortably balance and maneuver, with manageable power, predictable throttle response, and brakes they can operate easily.</p>"
+    },
+    {
+      "type": "text",
+      "id": "comparison_heading",
+      "label": "Alternatives heading",
+      "default": "Panquire Electric Dirt Bikes over Alternatives"
+    },
+    {
+      "type": "richtext",
+      "id": "comparison",
+      "label": "Alternatives",
+      "default": "<p>Every brand’s electric motorcycles have their own strengths and weaknesses. There is no such thing as the perfect model. So what model should you choose if there is no such thing as the best? You go for the most balanced option. From price to performance, from battery to reliability, that electric vehicle should be the perfect middle ground that leaves you with no regrets. And that’s exactly what Panquire is aiming to achieve. Panquire is more than an alternative to Surron, Stark Future, and Qronge. We are the upgrade.</p>"
+    }
+  ],
+  "presets": [{ "name": "Electric dirt bike guide" }]
+}
+{% endschema %}

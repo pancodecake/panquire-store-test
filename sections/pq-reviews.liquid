@@ -1,0 +1,99 @@
+<script src="{{ 'pq-home-reviews.js' | asset_url }}" type="module"></script>
+<section class="pq pq-home-reviews" aria-labelledby="ReviewsHeading-{{ section.id }}">
+  <div class="pq-container">
+    <h2 class="pq-home-reviews__heading heading-gold" id="ReviewsHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    {% if section.settings.text != blank %}<p class="pq-home-reviews__intro">{{ section.settings.text | escape }}</p>{% endif %}
+    <pq-home-reviews class="pq-home-reviews__carousel">
+      <div class="pq-home-reviews__controls" hidden>
+        <button type="button" data-step="-1" aria-label="{{ section.settings.previous | escape }}" aria-controls="ReviewsTrack-{{ section.id }}">&#8249;</button>
+        <button type="button" data-step="1" aria-label="{{ section.settings.next | escape }}" aria-controls="ReviewsTrack-{{ section.id }}">&#8250;</button>
+      </div>
+      <ul class="pq-home-reviews__track" id="ReviewsTrack-{{ section.id }}" role="list" tabindex="0" aria-labelledby="ReviewsHeading-{{ section.id }}">
+        {% for block in section.blocks %}
+          <li class="pq-home-reviews__card" {{ block.shopify_attributes }}>
+            {% if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 760 | image_tag: class: 'pq-home-reviews__photo', widths: '320, 480, 640, 760', sizes: '(min-width: 750px) 380px, 82vw', loading: 'lazy', alt: '' }}
+            {% elsif block.settings.asset != blank %}
+              <img class="pq-home-reviews__photo" src="{{ block.settings.asset | asset_url }}" width="720" height="576" alt="" loading="lazy" decoding="async">
+            {% endif %}
+            <figure class="pq-home-reviews__copy">
+              <blockquote>{{ block.settings.quote | escape }}</blockquote>
+              <figcaption>{{ block.settings.name | escape }}</figcaption>
+            </figure>
+          </li>
+        {% endfor %}
+      </ul>
+    </pq-home-reviews>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pq-home-reviews { padding-block: clamp(48px, 6vw, 84px) 24px; }
+  .pq-home-reviews__heading, .pq-home-reviews__intro { text-align: center; }
+  .pq-home-reviews .pq-home-reviews__heading { font-size: clamp(28px, 4vw, 42px); margin-block-end: 20px; }
+  .pq-home-reviews__intro { color: var(--color-text-secondary); }
+  .pq-home-reviews__carousel { position: relative; display: block; container-type: inline-size; }
+  .pq-home-reviews__track {
+    --pq-review-width: min(82cqw, 380px);
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 8px calc((100% - var(--pq-review-width)) / 2) 12px;
+    margin: 0;
+    list-style: none;
+  }
+  .pq-home-reviews__card {
+    flex: 0 0 var(--pq-review-width);
+    scroll-snap-align: center;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: var(--color-surface);
+  }
+  .pq-home-reviews__photo { display: block; width: 100%; aspect-ratio: 5 / 4; height: auto; object-fit: cover; }
+  .pq-home-reviews__copy { margin: 0; padding: 16px; }
+  .pq-home-reviews__copy figcaption { margin-block-start: 12px; font-weight: 700; color: var(--color-text-accent); }
+  .pq-home-reviews__controls { display: flex; justify-content: center; gap: 12px; margin-block-end: 8px; }
+  .pq-home-reviews__controls button {
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font-size: 24px;
+    line-height: 1;
+  }
+  .pq-home-reviews__controls button:hover { border-color: var(--color-gold); }
+
+  @media (min-width: 750px) {
+    .pq-home-reviews__track {
+      margin-inline: 58px;
+      padding-inline: calc((100cqw - 116px - var(--pq-review-width)) / 2);
+    }
+    .pq-home-reviews__controls { position: absolute; inset: 42% 0 auto; justify-content: space-between; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Panquire customer reviews",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Customer Reviews" },
+    { "type": "text", "id": "text", "label": "Description" },
+    { "type": "text", "id": "previous", "label": "Previous button label", "default": "Previous review" },
+    { "type": "text", "id": "next", "label": "Next button label", "default": "Next review" }
+  ],
+  "blocks": [{ "type": "review", "name": "Review", "settings": [
+    { "type": "image_picker", "id": "image", "label": "Customer photo" },
+    { "type": "text", "id": "asset", "label": "Bundled image filename" },
+    { "type": "text", "id": "name", "label": "Reviewer name" },
+    { "type": "textarea", "id": "quote", "label": "Review" }
+  ] }],
+  "presets": [{ "name": "Panquire customer reviews" }]
+}
+{% endschema %}
