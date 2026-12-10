@@ -1,3 +1,10 @@
+@font-face {
+  font-family: 'Panquire Intro Rust';
+  src: url('introrustg-base2line-webfont.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* Bring the video under the navigation when it opens the page. */
 body:has(#MainContent > .pq-home-hero, #MainContent > .shopify-section:first-child > .pq-home-hero) {
   --pq-hero-overlap: var(--pq-header-row-height);
@@ -77,6 +84,15 @@ body:has(#MainContent > .pq-home-hero, #MainContent > .shopify-section:first-chi
   font: 700 clamp(20px, 3vw, 32px)/1.18 var(--pq-body-font);
 }
 
+.pq-home-hero__category::before {
+  content: '';
+  display: block;
+  width: min(150px, 40%);
+  height: 2px;
+  margin: 0 auto 12px;
+  background: var(--color-heading-accent);
+}
+
 .pq-home-hero__copy p {
   margin-block-start: 18px;
   color: var(--color-text-primary);
@@ -128,4 +144,8 @@ body:has(#MainContent > .pq-home-hero, #MainContent > .shopify-section:first-chi
       linear-gradient(rgb(var(--color-background-rgb) / .78), rgb(var(--color-background-rgb) / .36) 100px, transparent 240px),
       linear-gradient(0deg, rgb(var(--color-background-rgb) / .92), rgb(var(--color-background-rgb) / .58) 58%, rgb(var(--color-background-rgb) / .16));
   }
+}
+
+@media (max-width: 380px) {
+  .pq-home-hero__category { font-size: clamp(36px, 11.6vw, 44px); }
 }
