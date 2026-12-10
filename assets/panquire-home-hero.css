@@ -1,3 +1,10 @@
+@font-face {
+  font-family: 'Panquire Intro Rust';
+  src: url('introrustg-base2line-webfont.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* Bring the video under the navigation when it opens the page. */
 body:has(#MainContent > .pq-home-hero, #MainContent > .shopify-section:first-child > .pq-home-hero) {
   --pq-hero-overlap: var(--pq-header-row-height);
@@ -74,7 +81,7 @@ body:has(#MainContent > .pq-home-hero, #MainContent > .shopify-section:first-chi
 .pq-home-hero__category {
     margin: 12px auto 16px;
     color: var(--color-heading-accent);
-    font-family: var(--pq-hero-font);
+    font-family: 'Panquire Intro Rust', var(--pq-hero-font);
     font-size: clamp(44px, 4vw, 78px);
     font-style: normal;
     font-weight: 400;
