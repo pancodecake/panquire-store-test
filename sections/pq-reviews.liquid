@@ -69,6 +69,34 @@
   }
   .pq-home-reviews__controls button:hover { border-color: var(--color-gold); }
 
+  .pq-home-reviews__carousel[data-ready] .pq-home-reviews__track {
+    display: grid;
+    grid-template-columns: min(68cqw, 300px);
+    justify-content: center;
+    overflow: clip;
+    padding: 8px 0 20px;
+    touch-action: pan-y pinch-zoom;
+  }
+  .pq-home-reviews__carousel[data-ready] .pq-home-reviews__card {
+    grid-area: 1 / 1;
+  }
+  .pq-home-reviews__card[data-position="hidden"] { visibility: hidden; }
+  .pq-home-reviews__card[data-position="active"] {
+    visibility: visible;
+    z-index: 1;
+  }
+  .pq-home-reviews__card:is([data-position="previous"], [data-position="next"]) {
+    visibility: visible;
+    filter: blur(2.5px);
+    opacity: .52;
+    transform: translateX(var(--pq-review-shift)) scale(.86);
+    pointer-events: none;
+  }
+  .pq-home-reviews__card[data-position="previous"] { --pq-review-shift: -66%; }
+  .pq-home-reviews__card[data-position="next"] { --pq-review-shift: 66%; }
+  .pq-home-reviews__card[data-position="previous"]:dir(rtl) { --pq-review-shift: 66%; }
+  .pq-home-reviews__card[data-position="next"]:dir(rtl) { --pq-review-shift: -66%; }
+
   @media (min-width: 750px) {
     .pq-home-reviews__track {
       margin-inline: 58px;
