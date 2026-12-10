@@ -79,16 +79,15 @@ body:has(#MainContent > .pq-home-hero, #MainContent > .shopify-section:first-chi
 }
 
 .pq-home-hero__category {
-  max-width: 11ch;
-  margin: 12px auto 16px;
-  color: var(--color-heading-accent);
-  font-family: var(--pq-hero-font);
-  font-size: clamp(44px, 5vw, 78px);
-  font-style: normal;
-  font-weight: 400;
-  line-height: .96;
-  text-transform: uppercase;
-  letter-spacing: -.055em;
+    margin: 12px auto 16px;
+    color: var(--color-heading-accent);
+    font-family: var(--pq-hero-font);
+    font-size: clamp(44px, 4vw, 78px);
+    font-style: normal;
+    font-weight: 400;
+    line-height: .96;
+    text-transform: uppercase;
+    letter-spacing: -.055em;
 }
 
 .pq-home-hero__category::before {
