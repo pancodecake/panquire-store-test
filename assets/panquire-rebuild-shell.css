@@ -17,7 +17,7 @@
   --pq-header-fade-height: 84px;
   content: '';
   position: absolute;
-  inset: auto 0 calc(var(--pq-header-row-height) - var(--pq-header-fade-height));
+  inset: 0 0 auto;
   height: var(--pq-header-fade-height);
   z-index: -1;
   pointer-events: none;
