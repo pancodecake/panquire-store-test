@@ -17,7 +17,7 @@
   --pq-header-fade-height: 84px;
   content: '';
   position: absolute;
-  inset: auto 0 calc(var(--pq-header-row-height) - var(--pq-header-fade-height));
+  inset: 0 0 auto;
   height: var(--pq-header-fade-height);
   z-index: -1;
   pointer-events: none;
@@ -82,8 +82,8 @@
   width: calc(100% - 2 * var(--pq-content-gutter));
   min-height: var(--pq-header-row-height);
 }
-.pq-header .pq-wordmark { display: grid; place-items: center; grid-column: 2; grid-row: 1; min-width: 44px; min-height: 44px; }
-.pq-brand-emblem { display: block; width: 44px; height: 36px; object-fit: contain; }
+.pq-header .pq-wordmark { display: grid; place-items: center; grid-column: 2; grid-row: 1; min-width: 44px; min-height: 44px; margin-top: 5px; }
+.pq-brand-emblem { display: block; height: 46px; object-fit: contain; }
 .pq-desktop-nav { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 24px); }
 .pq-desktop-nav > a, .pq-desktop-nav .pq-model-menu > summary {
   display: flex;
