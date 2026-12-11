@@ -73,11 +73,11 @@
 
 {% stylesheet %}
   .pq-holiday {
-    padding: clamp(32px, 5vw, 80px) 16px;
+    padding: 4px 6px 0;
   }
 
   .pq-holiday__viewport {
-    width: min(100%, 1084px);
+    width: 100%;
     margin-inline: auto;
     container-type: inline-size;
   }
@@ -85,8 +85,8 @@
   .pq-holiday__composition {
     position: relative;
     isolation: isolate;
-    aspect-ratio: 1084 / 440;
-    --pq-holiday-unit: calc(100cqw / 1084);
+    aspect-ratio: 14 / 5;
+    --pq-holiday-radius: clamp(14px, 1.85cqw, 24px);
   }
 
   .pq-holiday__frame,
@@ -98,18 +98,19 @@
 
   .pq-holiday__floor {
     inset: 57.73% 0 0;
+    border-radius: 0 0 var(--pq-holiday-radius) var(--pq-holiday-radius);
     background: var(--color-surface);
   }
 
   .pq-holiday__frame {
-    inset: 0 7.75% 26.36% 8.21%;
+    inset: 0;
     z-index: 1;
     border: clamp(2px, .37cqw, 4px) solid var(--color-text-primary);
-    border-radius: clamp(14px, 1.85cqw, 20px);
+    border-radius: var(--pq-holiday-radius);
   }
 
   .pq-holiday__stripes {
-    inset: 57.73% auto 0 4.43%;
+    inset: 57.73% auto 4px 4.43%;
     z-index: 2;
     width: 9.2%;
     transform: skewX(-33deg);
@@ -120,8 +121,8 @@
   .pq-holiday__copy {
     position: absolute;
     z-index: 3;
-    inset: calc(40 * var(--pq-holiday-unit)) auto auto 9.6%;
-    width: 18.7%;
+    inset: 9.1% auto auto 3%;
+    width: 22.7%;
   }
 
   .pq-holiday__brand {
@@ -189,7 +190,7 @@
     --pq-panel-width: 31.18%;
     --pq-name-left: 44.74%;
     --pq-image-left: 25.9%;
-    --pq-image-top: 15%;
+    --pq-image-top: 13.5%;
     --pq-image-width: 32.8%;
     --pq-price-left: 36.0%;
   }
@@ -199,7 +200,7 @@
     --pq-panel-width: 27.4%;
     --pq-name-left: 76.48%;
     --pq-image-left: 66.54%;
-    --pq-image-top: 20.8%;
+    --pq-image-top: 18%;
     --pq-image-width: 30.75%;
     --pq-price-left: 64.85%;
   }
@@ -260,15 +261,13 @@
 
   .pq-holiday__prices {
     position: absolute;
-    inset: 76.36% auto auto var(--pq-price-left);
+    inset: auto auto 6% var(--pq-price-left);
     z-index: 3;
     display: grid;
-    align-content: center;
-    gap: .3cqw;
     width: 19.9%;
-    min-height: 17.73%;
-    padding: .6cqw 1.25cqw;
-    background: color-mix(in srgb, var(--color-background) 48%, var(--color-surface));
+    container-type: inline-size;
+    font-family: var(--pq-heading-font);
+    font-variant-numeric: tabular-nums;
     text-align: center;
     white-space: nowrap;
   }
@@ -276,74 +275,91 @@
   .pq-holiday__original,
   .pq-holiday__current {
     position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
     font-weight: 900;
-    line-height: 1.1;
+    line-height: 1;
   }
 
   .pq-holiday__original {
-    margin-inline: .9em .65em;
-    min-height: 1.68em;
-    border-radius: .35em;
-    background: color-mix(in srgb, var(--color-text-secondary) 63%, var(--color-surface));
-    clip-path: polygon(0 0, 88% 0, 100% 100%, 12% 100%);
-    -webkit-mask-image: linear-gradient(5deg, #000 0 45%, transparent 46% 54%, #000 55%);
-    mask-image: linear-gradient(5deg, #000 0 45%, transparent 46% 54%, #000 55%);
-    font-size: 1.38cqw;
-  }
-
-  .pq-holiday__original s {
+    min-height: 12.4cqw;
+    margin: 0 3cqw 2.2cqw 14cqw;
+    font-size: 8cqw;
     color: var(--color-text-primary);
-    text-decoration: none;
   }
 
-  .pq-holiday__current {
-    min-height: 1.7em;
-    padding-inline: .65em;
-    isolation: isolate;
-    color: var(--color-text-on-gold);
-    font-size: 1.55cqw;
-  }
-
-  .pq-holiday__current strong {
-    font-weight: inherit;
-  }
-
+  .pq-holiday__original::before,
   .pq-holiday__current::before {
     content: '';
     position: absolute;
-    inset: 0;
     z-index: -1;
-    border-radius: .55em;
-    background: var(--gradient-gold);
-    transform: skewX(-18deg);
+  }
+
+  .pq-holiday__original::before {
+    inset: 0;
+    border-radius: 2.5cqw;
+    background: color-mix(in srgb, var(--color-text-primary) 40%, var(--color-surface));
+    transform: skewX(29deg);
+  }
+
+  .pq-holiday__original::after {
+    content: '';
+    position: absolute;
+    inset: 50% -5cqw auto;
+    height: 1.45cqw;
+    background: var(--color-background);
+    transform: translateY(-50%) rotate(6.25deg);
+  }
+
+  .pq-holiday__original s { text-decoration: none; }
+
+  .pq-holiday__current {
+    min-height: 14.8cqw;
+    margin-inline: 3cqw;
+    padding-inline: 2cqw;
+    color: var(--color-text-on-gold);
+    font-size: 8.4cqw;
+  }
+
+  .pq-holiday__current strong { font-weight: inherit; }
+
+  .pq-holiday__current::before {
+    inset: 0;
+    border-radius: 3.8cqw;
+    background: linear-gradient(110deg, var(--color-gold), color-mix(in srgb, var(--color-gold) 65%, var(--color-gold-light)), var(--color-gold));
+    transform: skewX(-22deg);
   }
 
   .pq-holiday__current--discounted {
-    margin-inline-start: .9em;
-    padding-inline-start: 1.3em;
+    margin-inline-start: 11cqw;
+    padding-inline-start: 10cqw;
   }
 
   .pq-holiday__badge {
     position: absolute;
-    inset: 50% auto auto -1.4em;
+    inset: 50% auto auto -11.75cqw;
     transform: translateY(-50%);
     display: grid;
     place-items: center;
-    width: 2.25em;
-    height: 2.25em;
+    width: 24cqw;
+    height: 21cqw;
+    font-size: 6.55cqw;
   }
 
-  .pq-holiday__badge--custom {
-    border: 1px solid var(--color-gold);
-    border-radius: 50%;
-    background: var(--color-text-primary);
+  .pq-holiday__badge svg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    fill: var(--color-text-primary);
+    stroke: var(--color-gold);
+    stroke-width: .58;
   }
 
-  .pq-holiday__badge--custom span {
-    font-size: .72em;
+  @media (width < 872px) {
+    .pq-holiday { padding: clamp(32px, 5vw, 48px) 16px; }
   }
 
   @container (width < 840px) {
@@ -412,20 +428,19 @@
     .pq-holiday__prices {
       position: relative;
       inset: auto;
-      gap: 4px;
-      width: min(100%, 220px);
-      min-height: 64px;
-      padding: 8px 12px;
+      width: min(96%, 250px);
       margin-block-start: -13px;
     }
-
-    .pq-holiday__original { font-size: clamp(12px, 2.2cqw, 16px); }
-    .pq-holiday__current { font-size: clamp(13px, 2.5cqw, 18px); }
   }
 
   @container (width < 470px) {
     .pq-holiday__composition { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .pq-holiday__prices { width: min(96%, 220px); }
+    .pq-holiday__prices {
+      position: relative;
+      inset: auto;
+      width: min(96%, 250px);
+      margin-block-start: -13px;
+    }
   }
 {% endstylesheet %}
 

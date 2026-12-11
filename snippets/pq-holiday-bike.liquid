@@ -28,7 +28,7 @@
   </h3>
 
   {% if image != blank %}
-    {{ image | image_url: width: 810 | image_tag: class: 'pq-holiday__image', widths: '320, 480, 640, 810', sizes: '(min-width: 872px) 356px, (min-width: 502px) 42vw, 90vw', loading: 'lazy', decoding: 'async', alt: name }}
+    {{ image | image_url: width: 1100 | image_tag: class: 'pq-holiday__image', widths: '320, 480, 640, 810, 1100', sizes: '(min-width: 872px) 33vw, (min-width: 502px) 42vw, 90vw', loading: 'lazy', decoding: 'async', alt: name }}
   {% else %}
     <img class="pq-holiday__image" src="{{ asset | asset_url }}" alt="{{ name | escape }}" width="1254" height="1254" loading="lazy" decoding="async">
   {% endif %}
@@ -45,10 +45,13 @@
           {% if discount > 0 %}<span class="visually-hidden">{{ 'content.price_sale' | t }} </span>{% endif %}
           {{ price | money_with_currency }}
         </strong>
-        {% if discount == 32 %}
-          <img class="pq-holiday__badge" src="{{ 'pq-holiday-32-percent-badge.svg' | asset_url }}" alt="32% off" width="24" height="24" loading="lazy" decoding="async">
-        {% elsif discount > 0 %}
-          <span class="pq-holiday__badge pq-holiday__badge--custom"><span>−{{ discount }}%</span></span>
+        {% if discount > 0 %}
+          <span class="pq-holiday__badge">
+            <svg viewBox="0 0 24 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path d="M12 1.5 C13.5 1.5 14.2 3.5 15.5 3.7 S18.5 3.6 19.43 4.57 S20 7.5 20.34 8.56 S22.5 10.5 22.5 12 S20.6 14.5 20.34 15.44 S20.4 18.5 19.43 19.43 S16.5 20 15.44 20.34 S13.5 22.5 12 22.5 S9.5 20.6 8.56 20.34 S5.5 20.4 4.57 19.43 S4 16.5 3.66 15.44 S1.5 13.5 1.5 12 S3.4 9.5 3.66 8.56 S3.6 5.5 4.57 4.57 S7.5 4 8.56 3.66 S10.5 1.5 12 1.5 Z"/>
+            </svg>
+            −{{ discount }}%
+          </span>
         {% endif %}
       </div>
     </div>
