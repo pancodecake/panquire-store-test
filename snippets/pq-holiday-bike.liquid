@@ -1,48 +1,56 @@
 {%- doc -%}
-  Renders one bike in the Holiday Sale.
+  Renders one featured bike and its current offer.
   @param {object} section - Campaign settings.
-  @param {string} slot - Position: golden, dark, or mini.
+  @param {string} slot - Position: dark or golden.
   @param {string} asset - Default transparent WebP.
-  @param {number} width - Default image width.
-  @param {number} height - Default image height.
+  @param {object} product - Shopify product, if available in this market.
+  @param {number} price - Current price in Shopify currency subunits.
+  @param {number} original - Original price when discounted.
+  @param {number} discount - Rounded discount percent, or zero.
 {%- enddoc -%}
 {% liquid
   assign settings = section.settings
   assign model_key = slot | append: '_model'
   assign trim_key = slot | append: '_trim'
   assign image_key = slot | append: '_image'
-  assign original_key = slot | append: '_original'
-  assign sale_key = slot | append: '_sale'
-  assign model = settings[model_key]
-  assign trim = settings[trim_key]
+  assign name = settings[model_key] | append: ' ' | append: settings[trim_key] | strip | default: product.title
   assign image = settings[image_key]
-  assign image_alt = model | append: ' ' | append: trim | strip
 %}
-<article class="pq-holiday__bike pq-holiday__bike--{{ slot }}" aria-labelledby="HolidayBike-{{ section.id }}-{{ slot }}">
-  <div class="pq-holiday__stage">
-    {% if image != blank %}
-      {{ image | image_url: width: 1260 | image_tag: class: 'pq-holiday__image', widths: '320, 480, 640, 900, 1260', sizes: '(min-width: 901px) 30vw, 390px', loading: 'lazy', alt: image_alt }}
-    {% else %}
-      <img class="pq-holiday__image" src="{{ asset | asset_url }}" alt="{{ image_alt | escape }}" width="{{ width }}" height="{{ height }}" loading="lazy" decoding="async">
-    {% endif %}
-  </div>
 
+<article class="pq-holiday__bike pq-holiday__bike--{{ slot }}" aria-labelledby="HolidayBike-{{ section.id }}-{{ slot }}">
+  <div class="pq-holiday__panel" aria-hidden="true"></div>
   <h3 class="pq-holiday__name" id="HolidayBike-{{ section.id }}-{{ slot }}">
-    {{ model | escape }}{% if trim != blank %} <span>{{ trim | escape }}</span>{% endif %}
+    {% if product.url != blank %}
+      <a href="{% render 'pq-local-path', url: product.url %}">{{ name | escape }}</a>
+    {% else %}
+      <span>{{ name | escape }}</span>
+    {% endif %}
   </h3>
-  {% if slot == 'mini' %}
-    <p class="pq-holiday__subtitle">{{ settings.mini_subtitle | escape }}</p>
-    {% render 'pq-holiday-specs', settings: settings, prefix: 'mini' %}
+
+  {% if image != blank %}
+    {{ image | image_url: width: 810 | image_tag: class: 'pq-holiday__image', widths: '320, 480, 640, 810', sizes: '(min-width: 872px) 356px, (min-width: 502px) 42vw, 90vw', loading: 'lazy', decoding: 'async', alt: name }}
+  {% else %}
+    <img class="pq-holiday__image" src="{{ asset | asset_url }}" alt="{{ name | escape }}" width="1254" height="1254" loading="lazy" decoding="async">
   {% endif %}
-  <div class="pq-holiday__prices">
-    <div class="pq-holiday__original"><s>{{ settings[original_key] | escape }}</s></div>
-    <div class="pq-holiday__current">
-      <strong>{{ settings[sale_key] | escape }}</strong>
-      {% if settings.discount == '-32%' %}
-        <img class="pq-holiday__badge" src="{{ 'pq-holiday-32-percent-badge.svg' | asset_url }}" alt="{{ settings.discount | escape }}" width="24" height="24" loading="lazy" decoding="async">
-      {% elsif settings.discount != blank %}
-        <span class="pq-holiday__badge pq-holiday__badge--custom">{{ settings.discount | escape }}</span>
+
+  {% if price != blank %}
+    <div class="pq-holiday__prices">
+      {% if discount > 0 %}
+        <div class="pq-holiday__original">
+          <s><span class="visually-hidden">{{ 'content.price_regular' | t }} </span>{{ original | money_with_currency }}</s>
+        </div>
       {% endif %}
+      <div class="pq-holiday__current{% if discount > 0 %} pq-holiday__current--discounted{% endif %}">
+        <strong>
+          {% if discount > 0 %}<span class="visually-hidden">{{ 'content.price_sale' | t }} </span>{% endif %}
+          {{ price | money_with_currency }}
+        </strong>
+        {% if discount == 32 %}
+          <img class="pq-holiday__badge" src="{{ 'pq-holiday-32-percent-badge.svg' | asset_url }}" alt="32% off" width="24" height="24" loading="lazy" decoding="async">
+        {% elsif discount > 0 %}
+          <span class="pq-holiday__badge pq-holiday__badge--custom"><span>−{{ discount }}%</span></span>
+        {% endif %}
+      </div>
     </div>
-  </div>
+  {% endif %}
 </article>

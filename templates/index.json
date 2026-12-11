@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "home_hero": {
       "type": "pq-home-hero",
@@ -70,33 +71,11 @@
       "settings": {
         "brand": "Panquire",
         "heading": "Holiday Sale",
-        "offer": "All Items",
-        "discount": "-32%",
-        "dirt_heading": "Electric Dirt Bike",
-        "dirt_value_1": "9500 w",
-        "dirt_label_1": "PEAK POWER",
-        "dirt_value_2": "60 V",
-        "dirt_label_2": "312 Ah BATTERY",
-        "dirt_value_3": "150KG",
-        "dirt_label_3": "Max Load",
+        "offer": "Featured Bikes",
         "golden_model": "T-01",
-        "golden_trim": "Golden Road",
-        "golden_original": "$4000.00 USD",
-        "golden_sale": "$2,699.00 USD",
-        "dark_model": "T-01",
-        "dark_trim": "Dark Path",
-        "dark_original": "$4000.00 USD",
-        "dark_sale": "$2,699.00 USD",
-        "mini_model": "T-03",
-        "mini_original": "$4000.00 USD",
-        "mini_sale": "$2,699.00 USD",
-        "mini_subtitle": "Electric Mini Motorcycle",
-        "mini_value_1": "80 km/h",
-        "mini_label_1": "TOP SPEED",
-        "mini_value_2": "60 V",
-        "mini_label_2": "41.2 Ah BATTERY",
-        "mini_value_3": "55 KG",
-        "mini_label_3": "Weight"
+        "golden_trim": "Gold Road",
+        "dark_model": "T-02",
+        "dark_trim": "Dark Trail"
       }
     },
     "product_list_fa6P9H": {
@@ -284,7 +263,7 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
-    },
+    },
     "customer_reviews": {
       "type": "pq-reviews",
       "blocks": {
