@@ -43,11 +43,12 @@
 {% endcapture %}
 
 <section class="pq pq-holiday" aria-labelledby="HolidaySale-{{ section.id }}">
+  <div class="pq-holiday__floor" aria-hidden="true">
+    <div class="pq-holiday__stripes"></div>
+  </div>
   <div class="pq-holiday__viewport">
     <div class="pq-holiday__composition">
-      <div class="pq-holiday__floor" aria-hidden="true"></div>
       <div class="pq-holiday__frame" aria-hidden="true"></div>
-      <div class="pq-holiday__stripes" aria-hidden="true"></div>
 
       <header class="pq-holiday__copy">
         <p class="pq-holiday__brand"><span aria-hidden="true">/// </span>{{ settings.brand | escape }}</p>
@@ -73,12 +74,22 @@
 
 {% stylesheet %}
   .pq-holiday {
+    display: grid;
+    isolation: isolate;
+    container-type: inline-size;
     padding: 4px 6px 0;
+    --pq-holiday-frame-width: clamp(min(840px, 100cqw), 70cqw, 100cqw);
+  }
+
+  .pq-holiday__viewport,
+  .pq-holiday__floor {
+    grid-area: 1 / 1;
+    align-self: start;
   }
 
   .pq-holiday__viewport {
-    width: 100%;
-    margin-inline: auto;
+    width: var(--pq-holiday-frame-width);
+    margin-inline-start: max(0px, calc((100cqw - var(--pq-holiday-frame-width)) / 2 - .9cqw));
     container-type: inline-size;
   }
 
@@ -90,15 +101,17 @@
   }
 
   .pq-holiday__frame,
-  .pq-holiday__floor,
   .pq-holiday__stripes {
     position: absolute;
     pointer-events: none;
   }
 
   .pq-holiday__floor {
-    inset: 57.73% 0 0;
-    border-radius: 0 0 var(--pq-holiday-radius) var(--pq-holiday-radius);
+    position: relative;
+    margin-block-start: calc(var(--pq-holiday-frame-width) * 5 / 14 * .5773);
+    height: calc(100cqw * 5 / 14 * .4227);
+    border-radius: 0 0 14px 14px;
+    overflow: hidden;
     background: var(--color-surface);
   }
 
@@ -110,8 +123,7 @@
   }
 
   .pq-holiday__stripes {
-    inset: 57.73% auto 4px 4.43%;
-    z-index: 2;
+    inset: 0 auto 4px 4.43%;
     width: 9.2%;
     transform: skewX(-33deg);
     transform-origin: left bottom;
@@ -192,7 +204,6 @@
     --pq-image-left: 25.9%;
     --pq-image-top: 13.5%;
     --pq-image-width: 32.8%;
-    --pq-price-left: 36.0%;
   }
 
   .pq-holiday__bike--golden {
@@ -202,7 +213,6 @@
     --pq-image-left: 66.54%;
     --pq-image-top: 18%;
     --pq-image-width: 30.75%;
-    --pq-price-left: 64.85%;
   }
 
   .pq-holiday__panel {
@@ -261,7 +271,8 @@
 
   .pq-holiday__prices {
     position: absolute;
-    inset: auto auto 6% var(--pq-price-left);
+    inset: auto auto 6% var(--pq-name-left);
+    translate: -50% 0;
     z-index: 3;
     display: grid;
     width: 19.9%;
@@ -284,7 +295,7 @@
 
   .pq-holiday__original {
     min-height: 12.4cqw;
-    margin: 0 3cqw 2.2cqw 14cqw;
+    margin: 0 3cqw 2.2cqw 11cqw;
     font-size: 8cqw;
     color: var(--color-text-primary);
   }
@@ -300,16 +311,15 @@
     inset: 0;
     border-radius: 2.5cqw;
     background: color-mix(in srgb, var(--color-text-primary) 40%, var(--color-surface));
-    transform: skewX(29deg);
   }
 
   .pq-holiday__original::after {
     content: '';
     position: absolute;
-    inset: 50% -5cqw auto;
+    inset: 50% 0 auto;
     height: 1.45cqw;
     background: var(--color-background);
-    transform: translateY(-50%) rotate(6.25deg);
+    transform: translateY(-50%);
   }
 
   .pq-holiday__original s { text-decoration: none; }
@@ -328,7 +338,6 @@
     inset: 0;
     border-radius: 3.8cqw;
     background: linear-gradient(110deg, var(--color-gold), color-mix(in srgb, var(--color-gold) 65%, var(--color-gold-light)), var(--color-gold));
-    transform: skewX(-22deg);
   }
 
   .pq-holiday__current--discounted {
@@ -372,7 +381,7 @@
     }
 
     .pq-holiday__frame { inset: 0; z-index: 0; }
-    .pq-holiday__floor { inset: auto 0 0; height: 35%; border-radius: 0 0 14px 14px; }
+    .pq-holiday__floor { align-self: end; height: 35%; margin-block-start: 0; }
     .pq-holiday__stripes { display: none; }
 
     .pq-holiday__copy {
@@ -428,6 +437,7 @@
     .pq-holiday__prices {
       position: relative;
       inset: auto;
+      translate: none;
       width: min(96%, 250px);
       margin-block-start: -13px;
     }
@@ -435,12 +445,6 @@
 
   @container (width < 470px) {
     .pq-holiday__composition { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .pq-holiday__prices {
-      position: relative;
-      inset: auto;
-      width: min(96%, 250px);
-      margin-block-start: -13px;
-    }
   }
 {% endstylesheet %}
 
