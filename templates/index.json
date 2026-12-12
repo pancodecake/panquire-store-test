@@ -6,89 +6,76 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
-    "hero_jVaWmY": {
-      "type": "hero",
+    "home_hero": {
+      "type": "pq-home-hero",
+      "settings": {
+        "video": "shopify://files/videos/panquire-home-hero.mp4",
+        "heading": "Panquire",
+        "category": "Electric Dirt Bikes & Motorcycles",
+        "description": "Conquer off-road terrain and blaze through the streets. Because quality can be affordable.",
+        "button": "Explore Models",
+        "link": "/collections/all",
+        "secondary_button": "T-01",
+        "secondary_link": "/products/t-01"
+      }
+    },
+    "benefits": {
+      "type": "pq-benefits",
       "blocks": {
-        "text_YLPk4p": {
-          "type": "text",
-          "name": "t:names.heading",
+        "shipping": {
+          "type": "benefit",
           "settings": {
-            "text": "<p>Browse our latest products</p>",
-            "text_color": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "icon": "shipping",
+            "heading": "Free Shipping",
+            "text": "Free shipping to North America, Europe and other supported destinations."
+          }
         },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
+        "warranty": {
+          "type": "benefit",
           "settings": {
-            "label": "Shop all",
-            "link": "shopify://collections/all",
-            "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "rgba(0,0,0,0)",
-            "custom_button_text": "{{ settings.color_palette.background }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
+            "icon": "warranty",
+            "heading": "1 Year Warranty",
+            "text": "One-year limited commercial warranty."
+          }
+        },
+        "returns": {
+          "type": "benefit",
+          "settings": {
+            "icon": "returns",
+            "heading": "7-Day Returns",
+            "text": "Eligible change-of-mind returns within 7 days after delivery."
+          }
+        },
+        "factory": {
+          "type": "benefit",
+          "settings": {
+            "icon": "factory",
+            "heading": "Factory Direct",
+            "text": "Contact us about custom designs for business orders."
+          }
         }
       },
       "block_order": [
-        "text_YLPk4p",
-        "button_H9gpTf"
+        "shipping",
+        "warranty",
+        "returns",
+        "factory"
       ],
-      "name": "t:names.hero",
+      "settings": {}
+    },
+    "holiday_sale": {
+      "type": "pq-holiday-sale",
       "settings": {
-        "media_type_1": "image",
-        "media_type_2": "image",
-        "stack_media_on_mobile": false,
-        "custom_mobile_media": false,
-        "media_type_1_mobile": "image",
-        "media_type_2_mobile": "image",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 24,
-        "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 50,
-        "background_color": "rgba(0,0,0,0)",
-        "toggle_overlay": true,
-        "overlay_color": "#12121266",
-        "overlay_style": "solid",
-        "gradient_direction": "to bottom",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 100,
-        "padding-block-end": 72
+        "brand": "Panquire",
+        "heading": "Holiday Sale",
+        "offer": "Dirt Bikes",
+        "golden_model": "T-01",
+        "golden_trim": "Gold Road",
+        "dark_model": "T-02",
+        "dark_trim": "Dark Trail"
       }
     },
     "product_list_fa6P9H": {
@@ -276,10 +263,96 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "customer_reviews": {
+      "type": "pq-reviews",
+      "blocks": {
+        "review1": {
+          "type": "review",
+          "settings": {
+            "asset": "panquire-review-1.webp",
+            "name": "Sophia R.",
+            "quote": "Very good bike overall, at least the T-01 version. Usually I don't like leaving reviews because i am too lazy but I don't mind helping a startup.Keep it up Panquire!"
+          }
+        },
+        "review2": {
+          "type": "review",
+          "settings": {
+            "asset": "panquire-review-2.webp",
+            "name": "Mateo A.",
+            "quote": "The T-01 was the first electric dirt bike I ever bought, and tbh I think for the price it was worth it. There are definatly better ones out there but not in my studen price range haha."
+          }
+        },
+        "review3": {
+          "type": "review",
+          "settings": {
+            "asset": "panquire-review-3.webp",
+            "name": "Tyler B.",
+            "quote": "Been expirimenting on this bad boy for couple of weeks now, seems solid, T-02 definatly suits me more then the T-01 because it's just more powerfull innit. So yeah I can recommend this upcoming brand, hope they make even better bikes in the future while still not being overpriced!"
+          }
+        },
+        "review4": {
+          "type": "review",
+          "settings": {
+            "asset": "panquire-review-4.webp",
+            "name": "Sam W.",
+            "quote": "Been using T-02 for my weekend forest rides, absolutely love it! I used to ride gas bikes before but after tired of spending the maintanence price on it I decided to try the electric ones, and Panquire price to quality ratio was what convinced me and if it also wont break then I will be their probably first loyal customer."
+          }
+        },
+        "review5": {
+          "type": "review",
+          "settings": {
+            "asset": "panquire-review-5.webp",
+            "name": "Alfred Jr",
+            "quote": "I was very careful before buying because of my unfamiliarity with Panquire brand, but because of their 1 year warranty I decided to risk it and well, it was worth it. I got their T-02 and it arrived without any issues so I been safely enjoying it ever since."
+          }
+        },
+        "review6": {
+          "type": "review",
+          "settings": {
+            "asset": "panquire-review-6.webp",
+            "name": "Luca R.",
+            "quote": "I bought the T-02 for it looks, but kept it for the power, absolute beast!!!"
+          }
+        }
+      },
+      "block_order": [
+        "review1",
+        "review2",
+        "review3",
+        "review4",
+        "review5",
+        "review6"
+      ],
+      "settings": {
+        "heading": "Customer Reviews",
+        "previous": "Previous review",
+        "next": "Next review"
+      }
+    },
+    "electricDirtBikeGuide": {
+      "type": "pq-electric-dirt-bike-guide",
+      "settings": {
+        "guide_heading": "Electric Dirt Bikes & Panquire",
+        "definition_heading": "What is an electric dirt bike?",
+        "definition": "<p>An electric dirt bike is an off-road motorcycle powered by a battery and an electric motor. It’s built for riding on dirt trails, climbing hills, and handling uneven terrain.</p>",
+        "categories_heading": "What’s the difference between an electric dirt bike, an E-Bike, and an electric motorcycle?",
+        "categories": "<ul><li><strong>Electric dirt bikes</strong> are a type of electric motorcycle built for off-road riding. They typically have knobby tires, sturdy frames, and long-travel suspension to handle rough terrain.</li><li><strong>E-Bikes</strong> are bicycles with pedals and an electric motor. Common types include commuter eBikes and electric mountain bikes.</li><li><strong>Electric motorcycles</strong> are the broader category. It includes off-road dirt bikes and street models designed for paved roads.</li></ul>",
+        "selection_heading": "How to choose an electric dirt bike",
+        "selection": "<p>Start with where you ride and how long you plan to be out. For steep climbs and rough trails, look for enough motor power to climb at a pace you can control, suspension that can absorb bumps, and a durable frame. For longer rides, compare battery range under conditions similar to your own. Steep terrain and faster riding can reduce how far you get on a charge.</p>",
+        "teen_heading": "Are electric dirt bikes suitable for teenagers?",
+        "teen": "<p>Yes, some electric dirt bikes are suitable for teenagers. The right model depends on the rider’s size and experience. Look for a bike they can comfortably balance and maneuver, with manageable power, predictable throttle response, and brakes they can operate easily.</p>",
+        "comparison_heading": "Panquire Electric Dirt Bikes over Alternatives",
+        "comparison": "<p>Every brand’s electric motorcycles have their own strengths and weaknesses. There is no such thing as the perfect model. So what model should you choose if there is no such thing as the best? You go for the most balanced option. From price to performance, from battery to reliability, that electric vehicle should be the perfect middle ground that leaves you with no regrets. And that’s exactly what Panquire is aiming to achieve. Panquire is more than an alternative to Surron, Stark Future, and Qronge. We are the upgrade.</p>"
+      }
     }
   },
   "order": [
-    "hero_jVaWmY",
-    "product_list_fa6P9H"
+    "home_hero",
+    "benefits",
+    "holiday_sale",
+    "product_list_fa6P9H",
+    "customer_reviews",
+    "electricDirtBikeGuide"
   ]
 }

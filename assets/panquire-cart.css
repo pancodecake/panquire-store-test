@@ -1,16 +1,16 @@
 .pq-cart-panel {
   --theme-drawer-width: min(100vw, 950px);
   --pq-cart-surface: var(--color-surface);
-  --pq-cart-card: var(--color-card-surface);
+  --pq-cart-card: var(--color-background);
   --pq-cart-border: var(--color-border);
   --pq-cart-gold: var(--color-gold);
   --pq-cart-text: var(--color-text-primary);
   color-scheme: dark;
   background: var(--pq-cart-surface);
   color: var(--pq-cart-text);
-  font: 400 14px/1.4 'Panquire Work Sans', Arial, sans-serif;
+  font: 400 14px/1.4 var(--pq-body-font);
 }
-.pq-cart-panel :is(h2,h3,.pq-cart-heading,.pq-cart-checkout) { font-family: 'Panquire Montserrat', Arial, sans-serif; }
+.pq-cart-panel :is(h2,h3,.pq-cart-heading,.pq-cart-checkout) { font-family: var(--pq-heading-font); }
 .pq-cart-panel :is(button,a) { color: inherit; }
 .pq-cart-panel :is(button,a):focus-visible { outline: 2px solid var(--pq-cart-gold); outline-offset: 3px; }
 .pq-cart-panel :is(.pq-cart-heading,.theme-drawer__header) { padding: 12px 22px; border-bottom: 1px solid var(--pq-cart-border); }
@@ -28,9 +28,7 @@
   align-items: start;
   margin: 0 0 12px;
   padding: 24px 16px 20px;
-  border: var(--card-border);
-  border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
+  border-radius: 9px;
   background: var(--pq-cart-card);
   color: var(--pq-cart-text);
 }
