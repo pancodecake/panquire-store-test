@@ -61,13 +61,13 @@
   color: var(--pq-text);
 }
 .pq-native-policy .shopify-policy__container {
-  font-family: var(--pq-body-font);
+  font-family: 'Panquire Work Sans', 'Work Sans', Arial, sans-serif;
   line-height: 1.65;
   padding-block: clamp(24px, 5vw, 72px);
 }
 .pq-native-policy .shopify-policy__title h1 {
   color: var(--color-heading-accent);
-  font-family: var(--pq-heading-font);
+  font-family: 'Panquire Montserrat', Montserrat, Arial, sans-serif;
   text-wrap: balance;
 }
 .pq-native-policy .shopify-policy__body a {

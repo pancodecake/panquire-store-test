@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Videó betöltése: {{ description }}",
@@ -370,91 +379,5 @@
       "default_title": "Alapértelmezett cím",
       "sticky_add_to_cart": "Gyors hozzáadás a kosárhoz sáv"
     }
-  },
-  "panquire": {
-    "storefront": {
-      "join_us_because_we_will_be_riding": "Csatlakozz hozzánk, mert messze megyünk",
-      "facebook_opens_in_a_new_tab": "Facebook — új lapon nyílik meg",
-      "instagram_opens_in_a_new_tab": "Instagram — új lapon nyílik meg",
-      "youtube_opens_in_a_new_tab": "YouTube — új lapon nyílik meg",
-      "tiktok_opens_in_a_new_tab": "TikTok — új lapon nyílik meg",
-      "terms_conditions": "Általános Szerződési Feltételek",
-      "panquire_vs": "Panquire összevetve",
-      "competitors": "A versenyzők",
-      "considering_panquire_as_an_alternative_to_sur": "A Panquire-t a Sur-Ron, Qronge vagy más elektromos motorkerékpár alternatívájaként gondolja? Segítünk dönteni. Válassza ki a pontos modelleket alább a gyártó által megadott specifikációk összehasonlításához, majd fedezze fel a vásárlási útmutatót, hogy megértse a kompromisszumokat.",
-      "comparison_methodology": "Összehasonlítás módszertana",
-      "panquire_models_are_compared_with_similar_electric": "A Panquire modelleket hasonló elektromos dirt biciklikkel hasonlítják össze az egyes gyártók hivatalos weboldalán nyilvánosan elérhető specifikációk alapján. A versenytársak árai a USD-ben, a felülvizsgálat időpontjában érvényes, nyilvánosan meghirdetett egyesült államokbeli árakat tükrözik. Ha egy terméket több konfigurációban kínálnak, a feltüntetett ár a feltüntetett kikiáltási árnak felelhet meg.",
-      "we_aim_to_keep_every_comparison_accurate": "Célunk, hogy minden összehasonlítás pontos, átlátható és tisztességes legyen. A termékleírások és az árak idővel változhatnak, ezért arra biztatjuk a látogatókat, hogy tekintsék át a linkelt",
-      "source": "Forrás",
-      "for_the_latest_information_if_you_identify": "a legfrissebb információkért. Ha pontatlan vagy elavult információt talál, vagy úgy gondolja, hogy az összehasonlítást felül kell vizsgálni, kérjük, lépjen kapcsolatba velünk",
-      "competitor_brands_are_not_affiliated_with_or": "A versenytárs márkák nem kapcsolódnak a Panquire-hez, és nem támogatják azokat. A terméknevek és védjegyek a megfelelő tulajdonosokat illetik.",
-      "competition": "Verseny",
-      "product_image": "TERMÉKKÉP",
-      "explore_specifications": "Fedezze fel a specifikációkat",
-      "biggest_differences": "LEGNAGYOBB KÜLÖNBSÉGEK",
-      "reset": "Visszaállítás",
-      "difference_panquire_competition_accent_highlights_follow_each": "Különbség = Panquire − Verseny. Az ékezetes kiemelések az egyes specifikációk összehasonlítási szabályait követik; a minősített és nem rangsorolt ​​sorok semlegesek maradnak.",
-      "view_all_specifications": "Tekintse meg az összes specifikációt",
-      "complete_specifications": "Teljes specifikációk",
-      "the_panquire_model_selection_table_below_is": "Az alábbi Panquire modellválasztási táblázat JavaScript nélkül érhető el. Más márkák kiválasztásához és specifikációik felfedezéséhez engedélyezze a JavaScriptet.",
-      "choosing_an_electric_dirt_bike_alternative": "Elektromos terepmotorkerékpár alternatíva választása",
-      "start_with_the_bike_you_need": "Kezdje a szükséges kerékpárral",
-      "when_considering_a_sur_ron_alternative_compare": "Ha a Sur-Ron alternatívát fontolgatja, hasonlítsa össze a lovaglás célját, az illeszkedést és a tulajdonosi támogatást, mielőtt a csúcsteljesítmény alapján választana. Egy alacsonyabb árú kerékpárnak kevesebb akkumulátorenergiája, eltérő felfüggesztése, eltérő méretei vagy kisebb alkatrészhálózata lehet. A hasonló címelőírások nem biztosítanak egyenlő vezetési teljesítményt.",
-      "compare_the_complete_battery_system": "Hasonlítsa össze a teljes akkumulátorrendszert",
-      "voltage_and_amp_hours_describe_different_things": "A feszültség és az amperóra különböző dolgokat ír le. A névleges wattóra a feszültség szorozva az amperórákkal. A nagyobb névleges energia nem garantálja az adott futási távolságot: a sebesség, a versenyző súlya, a terep és a hőmérséklet mind számít. Ellenőrizze, hogy a töltési adatok ugyanazt az akkumulátor kezdési és befejezési százalékát írják-e le.",
-      "match_the_comparison_to_your_budget": "Párosítsa az összehasonlítást a költségvetésével",
-      "compare_the_exact_configuration_and_the_total": "Hasonlítsa össze a pontos konfigurációt és az úticél teljes árát, beleértve az adókat és vámokat. Ellenőrizze a",
-      "and": "és",
-      "product_pages_for_current_offers_use_each": "termékoldalak az aktuális ajánlatokhoz. Használja az egyes gyártók fenti forráshivatkozását a versenytársak árainak és specifikációinak ellenőrzéséhez.",
-      "keep_claimed_and_tested_results_separate": "Tartsa külön az állítólagos és a tesztelt eredményeket",
-      "the_tables_use_published_manufacturer_specifications_they": "A táblázatok a gyártó közzétett specifikációit használják. Nem fej-fej melletti gyorsulási, kezelhetőségi vagy távolsági tesztek. Hasonlítsa össze a tartomány feltételeit és a súlymeghatározásokat, mielőtt következtetéseket vonna le. Érdeklődjön a kompatibilis alkatrészekről, a jótállás terjedelméről és a kiválasztott modellhez és rendeltetési helyre vonatkozó szervizmegállapodásokról.",
-      "t_01_or_t_02": "T-01 vagy T-02?",
-      "t_01_is_panquire_s_lower_priced": "A T-01 a Panquire alacsonyabb árú 60V opciója. A T-02 72V akkumulátort használ, nagyobb névleges energiával és magasabb csúcsteljesítménnyel. Tekintse át az alábbi aktuális adatokat, majd látogasson el a termékoldalra az illeszkedés, a terhelés és a tulajdonjog részleteiért.",
-      "t_01_and_t_02_manufacturer_stated": "A T-01 és T-02 gyártó által megadott specifikációk",
-      "compare": "Hasonlítsa össze",
-      "explore_the_t_01": "Fedezze fel a T-01-t",
-      "explore_the_t_02": "Fedezze fel a T-02-t",
-      "ask_a_comparison_question": "Tegyél fel egy összehasonlító kérdést",
-      "current_bike_price": "A kerékpár aktuális ára",
-      "listed_bike_weight": "A felsorolt kerékpár súlya",
-      "net": "nettó",
-      "approximate_charging_time": "Hozzávetőleges töltési idő",
-      "5_2_hours": "5.2 óra",
-      "4_hours_from_0_100_or_2": "4 óra 0–100%, vagy 2–3 óra 20–80% között",
-      "panquire_vs_competitors": "Panquire a versenytársakkal szemben",
-      "compare_bikes": "Compare Bikes",
-      "about_us": "Rólunk",
-      "our_story_team_mission": "Történetünk, csapatunk és küldetésünk",
-      "strategic_partnerships": "Stratégiai partnerségek",
-      "corporate_bulk_purchase": "Vállalati és tömeges vásárlás",
-      "dealers_fleet": "Kereskedők és flotta",
-      "affiliate_program": "Társprogram",
-      "affiliate_terms": "Partnervállalkozási feltételek",
-      "contact_us": "Lépjen kapcsolatba velünk",
-      "shipping_policy": "Szállítási szabályzat",
-      "payment_methods": "Fizetési módok",
-      "warranty_policy": "Jótállási szabályzat",
-      "returns_refunds": "Visszaküldések és visszatérítések",
-      "location_country": "Ország",
-      "location_currency": "Pénznem",
-      "full_location_list": "Teljes helylista"
-    },
-    "holiday": {
-      "announcement": "Panquire Electric Dirt Bike Holiday Sale is now LIVE"
-    },
-    "main_navigation": "Fő navigáció",
-    "search": "Keresés",
-    "cart": "Kosár",
-    "menu": "Menü",
-    "model": {
-      "peak": "csúcsteljesítmény"
-    },
-    "shopping": {
-      "electric_dirt_bikes": "Electric Dirt Bikes",
-      "electric_motorcycles": "Electric Motorcycles"
-    },
-    "about": "Rólunk",
-    "partners": "Partner velünk",
-    "terms": "Szolgáltatási feltételek"
   }
 }

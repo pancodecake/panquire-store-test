@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Lataa video: {{ description }}",
@@ -370,91 +379,5 @@
       "success_moderated": "Kommentti on julkaistu; odotetaan moderointia",
       "success": "Kommentti on julkaistu"
     }
-  },
-  "panquire": {
-    "storefront": {
-      "join_us_because_we_will_be_riding": "Liity joukkoomme, sillä ratsastamme pitkälle",
-      "facebook_opens_in_a_new_tab": "Facebook — avautuu uuteen välilehteen",
-      "instagram_opens_in_a_new_tab": "Instagram — avautuu uuteen välilehteen",
-      "youtube_opens_in_a_new_tab": "YouTube — avautuu uuteen välilehteen",
-      "tiktok_opens_in_a_new_tab": "TikTok — avautuu uuteen välilehteen",
-      "terms_conditions": "Ehdot",
-      "panquire_vs": "Panquire verrattuna",
-      "competitors": "Kilpailijat",
-      "considering_panquire_as_an_alternative_to_sur": "Harkitsetko Panquire:tä vaihtoehtona Sur-Ron:lle, Qronge:lle tai muulle sähkömoottoripyörälle? Autamme sinua päättämään. Valitse alta tarkat mallit vertaillaksesi valmistajan ilmoittamia teknisiä tietoja ja tutustu sitten osto-ohjeisiin ymmärtääksesi kompromissit.",
-      "comparison_methodology": "Vertailumenetelmät",
-      "panquire_models_are_compared_with_similar_electric": "Panquire-malleja verrataan vastaaviin sähkökäyttöisiin maastopyöriin käyttämällä julkisesti saatavilla olevia teknisiä tietoja kunkin valmistajan viralliselta verkkosivustolta. Kilpailijan hinnoittelu heijastaa julkisesti mainostettuja hintoja Yhdysvalloissa USD-arvossa tarkasteluhetkellä. Jos tuotetta tarjotaan useissa eri kokoonpanoissa, esitetty hinta voi edustaa ilmoitettua lähtöhintaa.",
-      "we_aim_to_keep_every_comparison_accurate": "Pyrimme pitämään jokaisen vertailun täsmällisenä, läpinäkyvänä ja oikeudenmukaisena. Tuotteiden tekniset tiedot ja hinnat voivat muuttua ajan myötä, joten kehotamme vierailijoita tarkistamaan linkitetyt tuotteet",
-      "source": "lähde",
-      "for_the_latest_information_if_you_identify": "saadaksesi viimeisimmät tiedot. Jos huomaat virheellisiä tai vanhentuneita tietoja tai uskot vertailun tarkistamisen, ota yhteyttä",
-      "competitor_brands_are_not_affiliated_with_or": "Kilpailevat tuotemerkit eivät ole sidoksissa Panquire:ään tai niitä tue. Tuotenimet ja tavaramerkit kuuluvat vastaaville omistajilleen.",
-      "competition": "Kilpailu",
-      "product_image": "TUOTEKUVA",
-      "explore_specifications": "Tutustu teknisiin tietoihin",
-      "biggest_differences": "SUURIMMAT EROT",
-      "reset": "Palauta",
-      "difference_panquire_competition_accent_highlights_follow_each": "Ero = Panquire − Kilpailu. Korostetut korostukset noudattavat kunkin spesifikaation vertailusääntöä; Hyväksytyt ja ei-sijoitetut rivit pysyvät neutraaleina.",
-      "view_all_specifications": "Katso kaikki tekniset tiedot",
-      "complete_specifications": "Täydelliset tekniset tiedot",
-      "the_panquire_model_selection_table_below_is": "Alla oleva Panquire-mallin valintataulukko on saatavilla ilman JavaScriptiä. Ota JavaScript käyttöön valitaksesi muita merkkejä ja tutkiaksesi niiden teknisiä tietoja.",
-      "choosing_an_electric_dirt_bike_alternative": "Vaihtoehtoisen sähkömaastomoottoripyörän valitseminen",
-      "start_with_the_bike_you_need": "Aloita tarvitsemastasi pyörästä",
-      "when_considering_a_sur_ron_alternative_compare": "Kun harkitset Sur-Ron-vaihtoehtoa, vertaa ajotarkoitusta, istuvuutta ja omistajan tukea ennen kuin valitset huipputeholla. Halvemmalla pyörällä voi olla vähemmän akkuvirtaa, erilainen jousitus, erilaiset mitat tai pienempi osaverkosto. Samanlaiset otsikon tekniset tiedot eivät takaa yhtäläistä ajokykyä.",
-      "compare_the_complete_battery_system": "Vertaa koko akkujärjestelmää",
-      "voltage_and_amp_hours_describe_different_things": "Jännite ja ampeeritunnit kuvaavat eri asioita. Nimelliswattitunnit on jännite kerrottuna ampeeritunteilla. Suurempi nimellisenergia ei takaa tiettyä ajomatkaa: nopeus, ajajan paino, maasto ja lämpötila ovat tärkeitä. Tarkista, kuvaavatko latausluvut samoja akun alkamis- ja päättymisprosentteja.",
-      "match_the_comparison_to_your_budget": "Yhdistä vertailu budjettiisi",
-      "compare_the_exact_configuration_and_the_total": "Vertaa määränpääsi tarkkaa kokoonpanoa ja kokonaishintaa, mukaan lukien verot ja tullit. Tarkista",
-      "and": "ja",
-      "product_pages_for_current_offers_use_each": "tuotesivut ajankohtaisista tarjouksista. Käytä kunkin valmistajan lähdelinkkiä yllä tarkistaaksesi kilpailijoiden hinnat ja tekniset tiedot.",
-      "keep_claimed_and_tested_results_separate": "Pidä väitetyt ja testatut tulokset erillään",
-      "the_tables_use_published_manufacturer_specifications_they": "Taulukoissa käytetään valmistajan julkaisemia teknisiä tietoja. Ne eivät ole yksisuuntaisia ​​kiihtyvyys-, käsittely- tai etäisyystestejä. Vertaa alueen olosuhteita ja painomäärityksiä ennen johtopäätösten tekemistä. Kysy valitsemasi mallin ja kohteen yhteensopivista osista, takuun laajuudesta ja huoltojärjestelyistä.",
-      "t_01_or_t_02": "T-01 vai T-02?",
-      "t_01_is_panquire_s_lower_priced": "T-01 on Panquire:n edullisempi 60V-vaihtoehto. T-02 käyttää 72V-akkua, jolla on enemmän nimellisenergiaa ja korkeampi ilmoitettu huipputeho. Tarkista nykyiset luvut alla ja käy sitten tuotesivulla saadaksesi tietoja sopivuudesta, latauksesta ja omistajuudesta.",
-      "t_01_and_t_02_manufacturer_stated": "T-01 ja T-02 valmistajan ilmoittamat tekniset tiedot",
-      "compare": "Vertaa",
-      "explore_the_t_01": "Tutustu malliin T-01",
-      "explore_the_t_02": "Tutustu malliin T-02",
-      "ask_a_comparison_question": "Esitä vertailukysymys",
-      "current_bike_price": "Pyörän nykyinen hinta",
-      "listed_bike_weight": "Ilmoitettu pyörän paino",
-      "net": "netto",
-      "approximate_charging_time": "Arvioitu latausaika",
-      "5_2_hours": "5.2 tuntia",
-      "4_hours_from_0_100_or_2": "4 tuntia 0–100% tai 2–3 tuntia 20–80%",
-      "panquire_vs_competitors": "Panquire vs kilpailijat",
-      "compare_bikes": "Compare Bikes",
-      "about_us": "Tietoja meistä",
-      "our_story_team_mission": "Tarinamme, tiimimme ja tehtävämme",
-      "strategic_partnerships": "Strategiset kumppanuudet",
-      "corporate_bulk_purchase": "Yritys- ja joukkoosto",
-      "dealers_fleet": "Jälleenmyyjät ja kalusto",
-      "affiliate_program": "Kumppanuusohjelma",
-      "affiliate_terms": "Yhteistyöehdot",
-      "contact_us": "Ota yhteyttä",
-      "shipping_policy": "Toimituspolitiikka",
-      "payment_methods": "Maksutavat",
-      "warranty_policy": "Takuupolitiikka",
-      "returns_refunds": "Palautukset & Hyvitykset",
-      "location_country": "Maa",
-      "location_currency": "Valuutta",
-      "full_location_list": "Täysi sijaintiluettelo"
-    },
-    "holiday": {
-      "announcement": "Panquire Electric Dirt Bike Holiday Sale is now LIVE"
-    },
-    "main_navigation": "Päänavigointi",
-    "search": "Hae",
-    "cart": "Ostoskori",
-    "menu": "Valikko",
-    "model": {
-      "peak": "huipputeho"
-    },
-    "shopping": {
-      "electric_dirt_bikes": "Electric Dirt Bikes",
-      "electric_motorcycles": "Electric Motorcycles"
-    },
-    "about": "Tietoja meistä",
-    "partners": "Kumppani kanssamme",
-    "terms": "Palveluehdot"
   }
 }

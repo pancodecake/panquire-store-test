@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "載入影片：{{ description }}",
@@ -370,91 +379,5 @@
       "default_title": "預設標題",
       "sticky_add_to_cart": "快速加入購物車列"
     }
-  },
-  "panquire": {
-    "storefront": {
-      "join_us_because_we_will_be_riding": "加入我們，因為我們將馳騁遠方",
-      "facebook_opens_in_a_new_tab": "Facebook — 在新分頁中開啟",
-      "instagram_opens_in_a_new_tab": "Instagram — 在新分頁中開啟",
-      "youtube_opens_in_a_new_tab": "YouTube — 在新分頁中開啟",
-      "tiktok_opens_in_a_new_tab": "TikTok — 在新分頁中開啟",
-      "terms_conditions": "條款及條件",
-      "panquire_vs": "Panquire 對比",
-      "competitors": "競爭對手",
-      "considering_panquire_as_an_alternative_to_sur": "考慮將 Panquire 作為 Sur-Ron、Qronge 或其他電動摩托車的替代品？我們將幫助您做出決定。選擇下面的確切型號來比較製造商規定的規格，然後瀏覽購買指南以了解權衡。",
-      "comparison_methodology": "比較方法",
-      "panquire_models_are_compared_with_similar_electric": "使用每個製造商官方網站公開的規格，將 Panquire 車型與類似的電動越野摩托車進行比較。競爭對手的定價反映了審查時 USD 中公開廣告的美國價格。如果產品有多種配置，則顯示的價格可能代表列出的起始價格。",
-      "we_aim_to_keep_every_comparison_accurate": "我們的目標是確保每次比較都準確、透明和公平。產品規格和價格可能會隨著時間的推移而變化，因此我們鼓勵訪客查看鏈接",
-      "source": "來源",
-      "for_the_latest_information_if_you_identify": "了解最新資訊。如果您發現資訊不準確或過時，或認為應該修改比較，請聯繫",
-      "competitor_brands_are_not_affiliated_with_or": "競爭對手品牌不隸屬於 Panquire，也不受其認可。產品名稱和商標屬於其各自所有者。",
-      "competition": "競爭",
-      "product_image": "產品圖片",
-      "explore_specifications": "探索規格",
-      "biggest_differences": "最大的差異",
-      "reset": "重設",
-      "difference_panquire_competition_accent_highlights_follow_each": "差異 = Panquire − 競爭。重點突出遵循每個規格的比較規則；合格的和未排名的行保持中立。",
-      "view_all_specifications": "查看所有規格",
-      "complete_specifications": "規格齊全",
-      "the_panquire_model_selection_table_below_is": "下面的 Panquire 型號選擇表無需 JavaScript 即可使用。啟用 JavaScript 來選擇其他品牌並探索其規格。",
-      "choosing_an_electric_dirt_bike_alternative": "選擇電動越野摩托車替代品",
-      "start_with_the_bike_you_need": "從您需要的自行車開始",
-      "when_considering_a_sur_ron_alternative_compare": "在考慮 Sur-Ron 替代品時，請在按峰值功率進行選擇之前比較騎乘目的、適合性和所有權支援。價格較低的自行車可能具有較少的電池能量、不同的懸吊、不同的尺寸或較小的零件網路。類似的整體規格並不能保證同等的騎乘性能。",
-      "compare_the_complete_battery_system": "比較完整的電池系統",
-      "voltage_and_amp_hours_describe_different_things": "電壓和安培小時描述不同的事物。標稱瓦時是電壓乘以安時。更多的標稱能量並不能保證特定的騎乘距離：速度、騎士體重、地形和溫度都很重要。檢查充電數字是否描述相同的開始和結束電池百分比。",
-      "match_the_comparison_to_your_budget": "將比較與您的預算相匹配",
-      "compare_the_exact_configuration_and_the_total": "比較您目的地的確切配置和總價格，包括稅金和關稅。檢查",
-      "and": "和",
-      "product_pages_for_current_offers_use_each": "目前優惠的產品頁面。使用上面每個製造商的來源連結來檢查競爭對手的價格和規格。",
-      "keep_claimed_and_tested_results_separate": "將聲稱的結果和測試的結果分開",
-      "the_tables_use_published_manufacturer_specifications_they": "這些表使用已發布的製造商規格。它們不是面對面的加速、操控或範圍測試。在得出結論之前比較範圍條件和重量定義。詢問您選擇的型號和目的地的相容零件、保固範圍和服務安排。",
-      "t_01_or_t_02": "T-01 還是 T-02？",
-      "t_01_is_panquire_s_lower_priced": "T-01 是 Panquire 的低價 60V 選項。 T-02 使用 72V 電池，具有更高的標稱能量和更高的額定峰值輸出。查看下面的當前數據，然後訪問產品頁面以了解安裝、充電和所有權詳細資訊。",
-      "t_01_and_t_02_manufacturer_stated": "T-01 和 T-02 製造商規定的規格",
-      "compare": "比較",
-      "explore_the_t_01": "探索 T-01",
-      "explore_the_t_02": "探索 T-02",
-      "ask_a_comparison_question": "問個比較問題",
-      "current_bike_price": "目前自行車價格",
-      "listed_bike_weight": "列出的自行車重量",
-      "net": "淨重",
-      "approximate_charging_time": "大約充電時間",
-      "5_2_hours": "5.2小時",
-      "4_hours_from_0_100_or_2": "4 小時，0–100%，或 2–3 小時，20–80%",
-      "panquire_vs_competitors": "Panquire 與競爭對手",
-      "compare_bikes": "Compare Bikes",
-      "about_us": "關於我們",
-      "our_story_team_mission": "我們的故事、團隊與使命",
-      "strategic_partnerships": "策略夥伴關係",
-      "corporate_bulk_purchase": "企業及大量採購",
-      "dealers_fleet": "經銷商和車隊",
-      "affiliate_program": "聯盟計劃",
-      "affiliate_terms": "聯盟條款",
-      "contact_us": "聯絡我們",
-      "shipping_policy": "運輸政策",
-      "payment_methods": "付款方式",
-      "warranty_policy": "保固政策",
-      "returns_refunds": "退貨和退款",
-      "location_country": "國家",
-      "location_currency": "貨幣",
-      "full_location_list": "完整地點列表"
-    },
-    "holiday": {
-      "announcement": "Panquire Electric Dirt Bike Holiday Sale is now LIVE"
-    },
-    "main_navigation": "主導航",
-    "search": "搜尋",
-    "cart": "購物車",
-    "menu": "選單",
-    "model": {
-      "peak": "峰值功率"
-    },
-    "shopping": {
-      "electric_dirt_bikes": "Electric Dirt Bikes",
-      "electric_motorcycles": "Electric Motorcycles"
-    },
-    "about": "關於我們",
-    "partners": "與我們合作",
-    "terms": "服務條款"
   }
 }

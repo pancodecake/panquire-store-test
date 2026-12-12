@@ -28,23 +28,10 @@
       {%- render 'theme-editor' -%}
     {% endif %}
 
-    {% render 'pq-brand-fonts' %}
-    {{ 'panquire-rebuild-base.css' | asset_url | stylesheet_tag }}
-    {{ 'panquire-rebuild-shell.css' | asset_url | stylesheet_tag }}
-    {% if settings.cart_type == 'drawer' %}{{ 'panquire-cart.css' | asset_url | stylesheet_tag }}{% endif %}
-    {% if template.name == 'page' %}
-      {% case template.suffix %}
-        {% when 'about', 'partners', 'terms', 'contact', 'compare' %}
-          {{ 'panquire-pages.css' | asset_url | stylesheet_tag }}
-      {% endcase %}
-      {% if template.suffix == 'terms' %}
-        <script src="{{ 'panquire-pages.js' | asset_url }}" defer></script>
-      {% endif %}
-    {% endif %}
     {{ content_for_header }}
   </head>
 
-  <body class="{% if request.path contains '/policies/shipping-policy' or request.path contains '/policies/refund-policy' %}pq-native-policy {% endif %}page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
+  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
     {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
 
     {% render 'chat-drawer' %}

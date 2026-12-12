@@ -666,7 +666,37 @@
   }
 
   .custom-color-quick-add {
-    --quick-add-background: var(--color-surface);
-    --quick-add-foreground: var(--color-text-primary);
+    --quick-add-background: {{ settings.quick_add_background }};
+    --quick-add-foreground: {{ settings.quick_add_text }};
   }
 {% endstyle %}
+
+{% render 'contrast-override',
+  background_color: settings.popover_background_color,
+  text_color: settings.popover_text_color,
+  border_color: settings.popover_border_color,
+  section_id: 'popover',
+  preset: 'ui'
+%}
+
+{% render 'contrast-override',
+  background_color: settings.drawer_background_color,
+  text_color: settings.drawer_text_color,
+  border_color: settings.drawer_border_color,
+  section_id: 'drawer',
+  preset: 'ui'
+%}
+
+{% render 'contrast-override',
+  background_color: settings.badge_sale_background_color,
+  text_color: settings.badge_sale_text_color,
+  section_id: 'badge-sale',
+  preset: 'ui'
+%}
+
+{% render 'contrast-override',
+  background_color: settings.badge_sold_out_background_color,
+  text_color: settings.badge_sold_out_text_color,
+  section_id: 'badge-sold-out',
+  preset: 'ui'
+%}

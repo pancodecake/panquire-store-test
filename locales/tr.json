@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Videoyu yükle: {{ description }}",
@@ -370,91 +379,5 @@
       "default_title": "Varsayılan Başlık",
       "sticky_add_to_cart": "Sepete hızlı ekle çubuğu"
     }
-  },
-  "panquire": {
-    "storefront": {
-      "join_us_because_we_will_be_riding": "Bize katılın, çünkü çok uzaklara bineceğiz",
-      "facebook_opens_in_a_new_tab": "Facebook — Yeni bir sekmede açılır",
-      "instagram_opens_in_a_new_tab": "Instagram — Yeni bir sekmede açılır",
-      "youtube_opens_in_a_new_tab": "YouTube — Yeni bir sekmede açılır",
-      "tiktok_opens_in_a_new_tab": "TikTok - yeni bir sekmede açılır",
-      "terms_conditions": "Şartlar ve Koşullar",
-      "panquire_vs": "Panquire ve",
-      "competitors": "rakipler",
-      "considering_panquire_as_an_alternative_to_sur": "Düşünen Panquire alternatif olarak Sur-Ron, Qronge Yoksa başka bir elektrikli motosiklet mi? Karar vermenize yardımcı olacağız. Üretici tarafından belirtilen özellikleri karşılaştırmak için aşağıdaki tam modelleri seçin, ardından ödünleşimleri anlamak için satın alma kılavuzunu keşfedin.",
-      "comparison_methodology": "Karşılaştırma metodolojisi",
-      "panquire_models_are_compared_with_similar_electric": "Panquire modelleri, her üreticinin resmi web sitesinden halka açık özellikler kullanılarak benzer elektrikli kir bisikletleriyle karşılaştırılır. Rakip fiyatlandırması, inceleme sırasında halka açık olarak reklamı yapılan ABD fiyatlarını USD olarak yansıtır. Bir ürünün birden çok konfigürasyonda sunulduğu durumlarda, gösterilen fiyat listelenen başlangıç fiyatını temsil edebilir.",
-      "we_aim_to_keep_every_comparison_accurate": "Her karşılaştırmayı doğru, şeffaf ve adil tutmayı amaçlıyoruz. Ürün özellikleri ve fiyatları zamanla değişebilir, bu nedenle ziyaretçileri bağlantılı bilgileri gözden geçirmeye teşvik ediyoruz.",
-      "source": "Kaynak",
-      "for_the_latest_information_if_you_identify": "En son bilgiler için. Yanlış veya güncel olmayan bilgiler tespit ederseniz veya bir karşılaştırmanın revize edilmesi gerektiğine inanıyorsanız, lütfen iletişime geçin.",
-      "competitor_brands_are_not_affiliated_with_or": "Rakip markalar Panquire ile bağlantılı veya onaylanmamıştır. Ürün isimleri ve ticari markalar ilgili sahiplerine aittir.",
-      "competition": "Rekabet",
-      "product_image": "ürün resmi",
-      "explore_specifications": "Özellikleri Keşfet",
-      "biggest_differences": "En büyük farklılıklar",
-      "reset": "Ayarlamak",
-      "difference_panquire_competition_accent_highlights_follow_each": "Fark = Panquire − Rekabet. Vurgu vurguları, her bir spesifikasyonun karşılaştırma kuralına uyar; Nitelikli ve sırasız sıralar tarafsız kalır.",
-      "view_all_specifications": "Tüm özellikleri görüntüle",
-      "complete_specifications": "Komple Özellikler",
-      "the_panquire_model_selection_table_below_is": "Aşağıdaki Panquire model seçimi tablosu JavaScript olmadan mevcuttur. Diğer markaları seçmek ve özelliklerini keşfetmek için JavaScript'i etkinleştirin.",
-      "choosing_an_electric_dirt_bike_alternative": "Elektrikli kir bisiklet alternatifi seçmek",
-      "start_with_the_bike_you_need": "İhtiyacınız olan bisikletle başlayın",
-      "when_considering_a_sur_ron_alternative_compare": "Bir Sur-Ron alternatifi düşünürken, en yüksek güçle seçmeden önce sürüş amacını, uyumu ve sahiplik desteğini karşılaştırın. Daha düşük fiyatlı bir bisiklet daha az pil enerjisine, farklı süspansiyona, farklı boyutlara veya daha küçük parça ağına sahip olabilir. Benzer başlık özellikleri, eşit sürüş performansı oluşturmaz.",
-      "compare_the_complete_battery_system": "Komple pil sistemini karşılaştırın",
-      "voltage_and_amp_hours_describe_different_things": "Voltaj ve amp-saatler farklı şeyleri tanımlar. Nominal watt-saatler, voltajın amp-saat ile çarpılmasıdır. Daha fazla nominal enerji, belirli bir sürüş mesafesini garanti etmez: hız, binici ağırlığı, arazi ve sıcaklık tüm önemlidir. Şarj rakamlarının aynı başlangıç ve bitiş pil yüzdelerini tanımlayıp tanımlamadığını kontrol edin.",
-      "match_the_comparison_to_your_budget": "Karşılaştırmayı bütçenizle eşleştirin",
-      "compare_the_exact_configuration_and_the_total": "Vergiler ve harçlar dahil olmak üzere tam yapılandırmayı ve varış noktanız için toplam fiyatı karşılaştırın. kontrol et",
-      "and": "ve",
-      "product_pages_for_current_offers_use_each": "Güncel teklifler için ürün sayfaları. Rakip fiyatlarını ve özelliklerini kontrol etmek için yukarıdaki her üreticinin kaynak bağlantısını kullanın.",
-      "keep_claimed_and_tested_results_separate": "Talep edilen ve test edilen sonuçları ayrı tutun",
-      "the_tables_use_published_manufacturer_specifications_they": "Tablolar, yayınlanmış üretici özelliklerini kullanır. Baştan başa bir ivme, yol tutuş veya menzil testi değildirler. Sonuç çıkarmadan önce aralık koşullarını ve ağırlık tanımlarını karşılaştırın. Seçtiğiniz model ve varış noktası için uyumlu parçalar, garanti kapsamı ve servis düzenlemeleri hakkında bilgi alın.",
-      "t_01_or_t_02": "T-01 veya T-02?",
-      "t_01_is_panquire_s_lower_priced": "T-01, Panquire'ın daha düşük fiyatlı 60V seçeneğidir. T-02, daha fazla nominal enerjiye ve daha yüksek belirtilen tepe çıkışına sahip 72V pil kullanır. Aşağıdaki güncel rakamları inceleyin, ardından uygunluk, ücretlendirme ve sahiplik ayrıntıları için ürün sayfasını ziyaret edin.",
-      "t_01_and_t_02_manufacturer_stated": "T-01 ve T-02 Üretici tarafından belirtilen özellikler",
-      "compare": "Karşılaştırmak",
-      "explore_the_t_01": "T-01'yi keşfedin",
-      "explore_the_t_02": "T-02'yi keşfedin",
-      "ask_a_comparison_question": "Karşılaştırmalı bir soru sorun",
-      "current_bike_price": "Güncel bisiklet fiyatı",
-      "listed_bike_weight": "Listelenen bisiklet ağırlığı",
-      "net": "net ağırlık",
-      "approximate_charging_time": "Yaklaşık şarj süresi",
-      "5_2_hours": "5.2 saat",
-      "4_hours_from_0_100_or_2": "4 saat 0–100% veya 2–3 saat 20–80%",
-      "panquire_vs_competitors": "Panquire rakiplere karşı",
-      "compare_bikes": "Compare Bikes",
-      "about_us": "Bizim hakkımızda",
-      "our_story_team_mission": "Hikayemiz, Ekibimiz ve Misyonumuz",
-      "strategic_partnerships": "Stratejik Ortaklıklar",
-      "corporate_bulk_purchase": "Kurumsal ve Toplu Satın Alma",
-      "dealers_fleet": "Bayiler ve Filo",
-      "affiliate_program": "ortaklık programı",
-      "affiliate_terms": "Bağlı kuruluş şartları",
-      "contact_us": "Bizimle iletişime geçin",
-      "shipping_policy": "nakliye politikası",
-      "payment_methods": "Ödeme Yöntemleri",
-      "warranty_policy": "Garanti Politikası",
-      "returns_refunds": "İade ve İadeler",
-      "location_country": "Ülke",
-      "location_currency": "Para birimi",
-      "full_location_list": "Tam Konum Listesi"
-    },
-    "holiday": {
-      "announcement": "Panquire elektrikli arazi motosikletlerinde yıl sonu indirimi başladı"
-    },
-    "main_navigation": "Ana gezinme",
-    "search": "Arama",
-    "cart": "Araba",
-    "menu": "Menü",
-    "model": {
-      "peak": "zirve"
-    },
-    "shopping": {
-      "electric_dirt_bikes": "Elektrikli arazi motosikletleri",
-      "electric_motorcycles": "Elektrikli motosikletler"
-    },
-    "about": "Bizim hakkımızda",
-    "partners": "Bizimle Ortak",
-    "terms": "Kullanım şartları"
   }
 }

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Video laden: {{ description }}",
@@ -370,91 +379,5 @@
       "success_moderated": "Kommentar gepostet, Moderation ausstehend",
       "success": "Kommentar gepostet"
     }
-  },
-  "panquire": {
-    "storefront": {
-      "join_us_because_we_will_be_riding": "Mach mit, weil wir weit fahren werden",
-      "facebook_opens_in_a_new_tab": "Facebook - wird in einem neuen Tab geöffnet",
-      "instagram_opens_in_a_new_tab": "Instagram - öffnet sich in einem neuen Tab",
-      "youtube_opens_in_a_new_tab": "Youtube – öffnet sich in einem neuen Tab",
-      "tiktok_opens_in_a_new_tab": "TikTok – öffnet sich in einem neuen Tab",
-      "terms_conditions": "Allgemeine Geschäftsbedingungen",
-      "panquire_vs": "Panquire im Vergleich zu",
-      "competitors": "Konkurrenz",
-      "considering_panquire_as_an_alternative_to_sur": "Betrachten Sie Panquire als Alternative zu Sur-Ron, Qronge oder einem anderen Elektromotorrad? Wir helfen Ihnen bei der Entscheidung. Wählen Sie die folgenden genauen Modelle aus, um vom Hersteller angegebene Spezifikationen zu vergleichen, und prüfen Sie dann die Kaufrichtlinien, um die Kompromisse zu verstehen.",
-      "comparison_methodology": "Vergleichsmethode",
-      "panquire_models_are_compared_with_similar_electric": "Panquire Modelle werden mit ähnlichen elektrischen Dirtbikes verglichen, die öffentlich verfügbare Spezifikationen der offiziellen Website jedes Herstellers verwenden. Die Preise für Wettbewerber spiegeln die öffentlich angekündigten US-Preise in USD zum Zeitpunkt der Überprüfung wider. Wenn ein Produkt in mehreren Konfigurationen angeboten wird, kann der angegebene Preis den angegebenen Startpreis darstellen.",
-      "we_aim_to_keep_every_comparison_accurate": "Wir möchten jeden Vergleich genau, transparent und fair halten. Produktspezifikationen und Preise können sich im Laufe der Zeit ändern. Daher empfehlen wir den Besuchern, die verlinkten Produkte zu überprüfen",
-      "source": "Quelle",
-      "for_the_latest_information_if_you_identify": "für die neuesten Informationen. Wenn Sie ungenaue oder veraltete Informationen identifizieren oder der Meinung sind, dass ein Vergleich überarbeitet werden sollte, wenden Sie sich bitte an",
-      "competitor_brands_are_not_affiliated_with_or": "Mitbewerbermarken sind nicht mit Panquire verbunden oder werden von ihnen gebilligt. Produktnamen und Warenzeichen gehören ihren jeweiligen Inhabern.",
-      "competition": "Wettbewerb",
-      "product_image": "Produktbild",
-      "explore_specifications": "Spezifikationen erkunden",
-      "biggest_differences": "Größte Unterschiede",
-      "reset": "Rücksetzen",
-      "difference_panquire_competition_accent_highlights_follow_each": "Differenz = Panquire − Wettbewerb. Akzent-Highlights folgen der Vergleichsregel jeder Spezifikation. Qualifizierte und nicht-rangige Reihen bleiben neutral.",
-      "view_all_specifications": "Alle Spezifikationen anzeigen",
-      "complete_specifications": "Vollständige Spezifikationen",
-      "the_panquire_model_selection_table_below_is": "Die nachstehende Panquire-Modellauswahltabelle ist ohne Javascript verfügbar. Aktivieren Sie JavaScript, um andere Marken auszuwählen und deren Spezifikationen zu erkunden.",
-      "choosing_an_electric_dirt_bike_alternative": "Wahl einer elektrischen Dirtbike-Alternative",
-      "start_with_the_bike_you_need": "Beginnen Sie mit dem Fahrrad, das Sie benötigen",
-      "when_considering_a_sur_ron_alternative_compare": "Wenn Sie eine Sur-Ron-Alternative in Betracht ziehen, vergleichen Sie den Reitzweck, die Passform und die Eigentümerunterstützung, bevor Sie die Spitzenleistung wählen. Ein günstigeres Fahrrad kann weniger Batterieenergie, unterschiedliche Federung, unterschiedliche Abmessungen oder ein kleineres Teilenetzwerk haben. Ähnliche Überschriftenspezifikationen stellen nicht die gleiche Fahrleistung fest.",
-      "compare_the_complete_battery_system": "Vergleichen Sie das komplette Batteriesystem",
-      "voltage_and_amp_hours_describe_different_things": "Spannung und Amp-Stunden beschreiben verschiedene Dinge. Nenn-Wattstunden sind Spannung multipliziert mit Ampere-Stunden. Mehr Nennenergie garantiert keine bestimmte Fahrstrecke: Geschwindigkeit, Fahrergewicht, Gelände und Temperatur sind wichtig. Überprüfen Sie, ob die Ladewerte die gleichen Prozentangaben für die Start- und Endbatterie beschreiben.",
-      "match_the_comparison_to_your_budget": "Passen Sie den Vergleich an Ihr Budget an",
-      "compare_the_exact_configuration_and_the_total": "Vergleichen Sie die genaue Konfiguration und den Gesamtpreis für Ihr Ziel, einschließlich Steuern und Abgaben. Überprüfen Sie die",
-      "and": "und",
-      "product_pages_for_current_offers_use_each": "Produktseiten für aktuelle Angebote. Verwenden Sie oben den Quelllink jedes Herstellers, um die Preise und Spezifikationen der Wettbewerber zu überprüfen.",
-      "keep_claimed_and_tested_results_separate": "Beanspruchte und getestete Ergebnisse getrennt halten",
-      "the_tables_use_published_manufacturer_specifications_they": "Die Tabellen verwenden veröffentlichte Herstellerangaben. Sie sind keine Kopf-an-Kopf-Beschleunigung, Handling oder Reichweitenprüfung. Vergleichen Sie Bereichsbedingungen und Gewichtsdefinitionen, bevor Sie Schlussfolgerungen ziehen. Fragen Sie nach kompatiblen Teilen, Garantieumfang und Serviceanordnungen für das von Ihnen gewählte Modell und Ziel.",
-      "t_01_or_t_02": "T-01 oder T-02?",
-      "t_01_is_panquire_s_lower_priced": "T-01 ist die Option Panquire günstiger 60V. T-02 verwendet eine 72V-Batterie mit mehr Nennenergie und einer höheren angegebenen Spitzenleistung. Überprüfen Sie die aktuellen Abbildungen und besuchen Sie die Produktseite, um Details zu Passform, Gebühren und Eigentümer zu erhalten.",
-      "t_01_and_t_02_manufacturer_stated": "T-01 und T-02 Herstellerangaben",
-      "compare": "Vergleichen",
-      "explore_the_t_01": "Entdecken Sie die T-01",
-      "explore_the_t_02": "Entdecken Sie die T-02",
-      "ask_a_comparison_question": "Stellen Sie eine Vergleichsfrage",
-      "current_bike_price": "Aktueller Fahrradpreis",
-      "listed_bike_weight": "Gelistetes Fahrradgewicht",
-      "net": "Netz",
-      "approximate_charging_time": "Ungefähre Ladezeit",
-      "5_2_hours": "5.2 Stunden",
-      "4_hours_from_0_100_or_2": "4 Stunden ab 0–100 % oder 2–3 Stunden ab 20–80 %",
-      "panquire_vs_competitors": "Panquire gegen Konkurrenten",
-      "compare_bikes": "Compare Bikes",
-      "about_us": "Über uns",
-      "our_story_team_mission": "Unsere Geschichte, Team & Mission",
-      "strategic_partnerships": "Strategische Partnerschaften",
-      "corporate_bulk_purchase": "Unternehmens- und Massenkauf",
-      "dealers_fleet": "Händler & Flotte",
-      "affiliate_program": "Partnerprogramm",
-      "affiliate_terms": "Affiliate-Bedingungen",
-      "contact_us": "Kontaktiere uns",
-      "shipping_policy": "Versandpolitik",
-      "payment_methods": "Zahlungsmethoden",
-      "warranty_policy": "Garantierichtlinie",
-      "returns_refunds": "Rückgaben & Rückerstattungen",
-      "location_country": "Land",
-      "location_currency": "Währung",
-      "full_location_list": "Vollständige Standortliste"
-    },
-    "holiday": {
-      "announcement": "Der Panquire-Festtagsverkauf für Elektro-Dirtbikes läuft jetzt"
-    },
-    "main_navigation": "Hauptnavigation",
-    "search": "Suche",
-    "cart": "Karren",
-    "menu": "Menü",
-    "model": {
-      "peak": "Haupt"
-    },
-    "shopping": {
-      "electric_dirt_bikes": "Elektro-Dirtbikes",
-      "electric_motorcycles": "Elektromotorräder"
-    },
-    "about": "Über uns",
-    "partners": "Partner mit uns",
-    "terms": "Nutzungsbedingungen"
   }
 }

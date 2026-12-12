@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "accessibility": {
     "account": "اکاؤنٹ",
@@ -370,91 +379,5 @@
       "default_title": "ڈیفالٹ عنوان",
       "sticky_add_to_cart": "کوئیک ایڈ ٹو کارٹ بار"
     }
-  },
-  "panquire": {
-    "storefront": {
-      "join_us_because_we_will_be_riding": "ہمارے ساتھ شامل ہوں، کیونکہ ہم دور تک سوار ہوں گے۔",
-      "facebook_opens_in_a_new_tab": "Facebook — ایک نئے ٹیب میں کھلتا ہے۔",
-      "instagram_opens_in_a_new_tab": "Instagram — ایک نئے ٹیب میں کھلتا ہے۔",
-      "youtube_opens_in_a_new_tab": "YouTube — ایک نئے ٹیب میں کھلتا ہے۔",
-      "tiktok_opens_in_a_new_tab": "TikTok — ایک نئے ٹیب میں کھلتا ہے۔",
-      "terms_conditions": "شرائط و ضوابط",
-      "panquire_vs": "Panquire بمقابلہ",
-      "competitors": "حریف",
-      "considering_panquire_as_an_alternative_to_sur": "Panquire کو Sur-Ron، Qronge یا کسی اور الیکٹرک موٹر سائیکل کے متبادل کے طور پر غور کر رہے ہیں؟ ہم فیصلہ کرنے میں آپ کی مدد کریں گے۔ مینوفیکچرر کے بیان کردہ تصریحات کا موازنہ کرنے کے لیے نیچے دیے گئے عین مطابق ماڈلز کو منتخب کریں، پھر تجارت کو سمجھنے کے لیے خریداری کی رہنمائی دریافت کریں۔",
-      "comparison_methodology": "موازنہ کا طریقہ کار",
-      "panquire_models_are_compared_with_similar_electric": "Panquire ماڈلز کا موازنہ ہر ایک مینوفیکچرر کی آفیشل ویب سائٹ سے عوامی طور پر دستیاب تصریحات کا استعمال کرتے ہوئے اسی طرح کی الیکٹرک ڈرٹ بائیکس سے کیا جاتا ہے۔ مسابقتی قیمتوں کا تعین جائزے کے وقت USD میں عوامی طور پر مشتہر امریکی قیمتوں کی عکاسی کرتا ہے۔ جہاں ایک پروڈکٹ کو متعدد کنفیگریشنز میں پیش کیا جاتا ہے، دکھائی گئی قیمت درج کردہ ابتدائی قیمت کی نمائندگی کر سکتی ہے۔",
-      "we_aim_to_keep_every_comparison_accurate": "ہمارا مقصد ہر موازنہ کو درست، شفاف اور منصفانہ رکھنا ہے۔ پروڈکٹ کی وضاحتیں اور قیمتیں وقت کے ساتھ بدل سکتی ہیں، اس لیے ہم زائرین کو لنک کا جائزہ لینے کی ترغیب دیتے ہیں۔",
-      "source": "ماخذ",
-      "for_the_latest_information_if_you_identify": "تازہ ترین معلومات کے لیے اگر آپ غلط یا پرانی معلومات کی نشاندہی کرتے ہیں، یا سمجھتے ہیں کہ موازنہ پر نظر ثانی کی جانی چاہیے، تو براہ کرم رابطہ کریں۔",
-      "competitor_brands_are_not_affiliated_with_or": "مدمقابل برانڈز Panquire کے ساتھ منسلک یا اس کی تائید نہیں کرتے ہیں۔ پروڈکٹ کے نام اور ٹریڈ مارک ان کے متعلقہ مالکان سے تعلق رکھتے ہیں۔",
-      "competition": "مقابلہ",
-      "product_image": "پروڈکٹ امیج",
-      "explore_specifications": "وضاحتیں دریافت کریں۔",
-      "biggest_differences": "سب سے بڑا فرق",
-      "reset": "ری سیٹ کریں",
-      "difference_panquire_competition_accent_highlights_follow_each": "فرق = Panquire − مقابلہ۔ لہجے کی جھلکیاں ہر تصریح کے موازنہ کے اصول کی پیروی کرتی ہیں۔ اہل اور غیر درجہ بندی والی قطاریں غیر جانبدار رہیں۔",
-      "view_all_specifications": "تمام وضاحتیں دیکھیں",
-      "complete_specifications": "مکمل وضاحتیں",
-      "the_panquire_model_selection_table_below_is": "ذیل میں Panquire ماڈل سلیکشن ٹیبل جاوا اسکرپٹ کے بغیر دستیاب ہے۔ دوسرے برانڈز کو منتخب کرنے اور ان کی وضاحتیں دریافت کرنے کے لیے JavaScript کو فعال کریں۔",
-      "choosing_an_electric_dirt_bike_alternative": "الیکٹرک ڈرٹ بائیک کا متبادل منتخب کرنا",
-      "start_with_the_bike_you_need": "اپنی ضرورت کی موٹر سائیکل سے شروع کریں۔",
-      "when_considering_a_sur_ron_alternative_compare": "Sur-Ron متبادل پر غور کرتے وقت، چوٹی کی طاقت کے ذریعے انتخاب کرنے سے پہلے سواری کے مقصد، فٹ اور ملکیت کے تعاون کا موازنہ کریں۔ کم قیمت والی موٹر سائیکل میں کم بیٹری توانائی، مختلف سسپنشن، مختلف جہتیں یا چھوٹے حصوں کا نیٹ ورک ہو سکتا ہے۔ اسی طرح کی سرخی کی وضاحتیں مساوی سواری کی کارکردگی کو قائم نہیں کرتی ہیں۔",
-      "compare_the_complete_battery_system": "مکمل بیٹری سسٹم کا موازنہ کریں۔",
-      "voltage_and_amp_hours_describe_different_things": "وولٹیج اور amp-hours مختلف چیزوں کو بیان کرتے ہیں۔ برائے نام واٹ گھنٹے وولٹیج کو amp-hours سے ضرب دیا جاتا ہے۔ زیادہ برائے نام توانائی کسی خاص سواری کے فاصلے کی ضمانت نہیں دیتی: رفتار، سوار کا وزن، خطہ اور درجہ حرارت سب کچھ اہمیت رکھتا ہے۔ چیک کریں کہ آیا چارجنگ کے اعداد و شمار یکساں بیٹری کے ابتدائی اور اختتامی فیصد کو بیان کرتے ہیں۔",
-      "match_the_comparison_to_your_budget": "اپنے بجٹ سے موازنہ کریں۔",
-      "compare_the_exact_configuration_and_the_total": "ٹیکس اور ڈیوٹی سمیت اپنی منزل کے لیے درست ترتیب اور کل قیمت کا موازنہ کریں۔ چیک کریں۔",
-      "and": "اور",
-      "product_pages_for_current_offers_use_each": "موجودہ پیشکشوں کے لیے پروڈکٹ کے صفحات۔ مسابقتی قیمتوں اور وضاحتیں چیک کرنے کے لیے اوپر ہر مینوفیکچرر کا سورس لنک استعمال کریں۔",
-      "keep_claimed_and_tested_results_separate": "دعوی اور جانچ شدہ نتائج کو الگ رکھیں",
-      "the_tables_use_published_manufacturer_specifications_they": "میزیں شائع شدہ صنعت کار کی وضاحتیں استعمال کرتی ہیں۔ وہ سر سے سر سرعت، ہینڈلنگ یا رینج ٹیسٹ نہیں ہیں۔ نتیجہ اخذ کرنے سے پہلے حد کے حالات اور وزن کی تعریفوں کا موازنہ کریں۔ اپنے منتخب کردہ ماڈل اور منزل کے لیے مطابقت پذیر حصوں، وارنٹی کی گنجائش اور سروس کے انتظامات کے بارے میں پوچھیں۔",
-      "t_01_or_t_02": "T-01 یا T-02؟",
-      "t_01_is_panquire_s_lower_priced": "T-01 Panquire کا کم قیمت والا 60V اختیار ہے۔ T-02 ایک 72V بیٹری استعمال کرتا ہے جس میں زیادہ برائے نام توانائی اور زیادہ بیان کردہ چوٹی آؤٹ پٹ ہے۔ ذیل میں موجودہ اعداد و شمار کا جائزہ لیں، پھر فٹ، چارجنگ اور ملکیت کی تفصیلات کے لیے پروڈکٹ کا صفحہ دیکھیں۔",
-      "t_01_and_t_02_manufacturer_stated": "T-01 اور T-02 مینوفیکچرر کی بیان کردہ وضاحتیں",
-      "compare": "موازنہ کریں۔",
-      "explore_the_t_01": "T-01 کو دریافت کریں۔",
-      "explore_the_t_02": "T-02 کو دریافت کریں۔",
-      "ask_a_comparison_question": "موازنہ کا سوال پوچھیں۔",
-      "current_bike_price": "موٹر سائیکل کی موجودہ قیمت",
-      "listed_bike_weight": "درج شدہ موٹر سائیکل کا وزن",
-      "net": "خالص",
-      "approximate_charging_time": "لگ بھگ چارج کرنے کا وقت",
-      "5_2_hours": "5.2 گھنٹے",
-      "4_hours_from_0_100_or_2": "4 گھنٹے 0–100%، یا 2–3 گھنٹے 20–80% سے",
-      "panquire_vs_competitors": "Panquire اور دیگر برانڈز کا موازنہ",
-      "compare_bikes": "Compare Bikes",
-      "about_us": "ہمارے بارے میں",
-      "our_story_team_mission": "ہماری کہانی، ٹیم اور مشن",
-      "strategic_partnerships": "اسٹریٹجک پارٹنرشپس",
-      "corporate_bulk_purchase": "کارپوریٹ اور بلک خریداری",
-      "dealers_fleet": "ڈیلرز اور فلیٹ",
-      "affiliate_program": "ملحق پروگرام",
-      "affiliate_terms": "الحاق کی شرائط",
-      "contact_us": "ہم سے رابطہ کریں",
-      "shipping_policy": "ترسیل کی پالیسی",
-      "payment_methods": "ادائیگی کے طریقے",
-      "warranty_policy": "وارنٹی پالیسی",
-      "returns_refunds": "واپسی اور رقم کی واپسی",
-      "location_country": "ملک",
-      "location_currency": "کرنسی",
-      "full_location_list": "تمام مقامات کی فہرست"
-    },
-    "holiday": {
-      "announcement": "Panquire کی الیکٹرک ڈرٹ بائیکس کی تعطیلاتی سیل شروع ہو گئی ہے"
-    },
-    "main_navigation": "مین نیویگیشن",
-    "search": "تلاش",
-    "cart": "کارٹ",
-    "menu": "مینو",
-    "model": {
-      "peak": "انتہائی طاقت"
-    },
-    "shopping": {
-      "electric_dirt_bikes": "الیکٹرک ڈرٹ بائیکس",
-      "electric_motorcycles": "الیکٹرک موٹر سائیکلیں"
-    },
-    "about": "ہمارے بارے میں",
-    "partners": "ہمارے ساتھ شراکت دار",
-    "terms": "سروس کی شرائط"
   }
 }

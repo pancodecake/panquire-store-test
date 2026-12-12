@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "accessibility": {
     "account": "الحساب",
@@ -398,91 +407,5 @@
       "default_title": "العنوان الافتراضي",
       "sticky_add_to_cart": "شريط الإضافة السريعة إلى سلة التسوق"
     }
-  },
-  "panquire": {
-    "storefront": {
-      "join_us_because_we_will_be_riding": "انضم إلينا ، لأننا سنركب مسافة بعيدة",
-      "facebook_opens_in_a_new_tab": "Facebook - يفتح في علامة تبويب جديدة",
-      "instagram_opens_in_a_new_tab": "Instagram - يفتح في علامة تبويب جديدة",
-      "youtube_opens_in_a_new_tab": "YouTube - يفتح في علامة تبويب جديدة",
-      "tiktok_opens_in_a_new_tab": "TikTok - يفتح في علامة تبويب جديدة",
-      "terms_conditions": "الشروط والأحكام",
-      "panquire_vs": "Panquire ضد",
-      "competitors": "المنافسين",
-      "considering_panquire_as_an_alternative_to_sur": "هل تفكر في Panquire كبديل لـ Sur-Ron أو Qronge أو دراجة نارية كهربائية أخرى؟ سنساعدك على اتخاذ القرار. حدد النماذج الدقيقة أدناه لمقارنة المواصفات المعلنة من قبل الشركة المصنعة ، ثم استكشف إرشادات الشراء لفهم المفاضلات.",
-      "comparison_methodology": "منهجية المقارنة",
-      "panquire_models_are_compared_with_similar_electric": "Panquire تتم مقارنة النماذج مع الدراجات الترابية الكهربائية المماثلة باستخدام المواصفات المتاحة للجمهور من الموقع الرسمي لكل مصنع. يعكس تسعير المنافسين الأسعار الأمريكية المعلن عنها علنًا في USD في وقت المراجعة. عندما يتم تقديم منتج في تكوينات متعددة ، قد يمثل السعر المعروض سعر البداية المدرج.",
-      "we_aim_to_keep_every_comparison_accurate": "نحن نهدف إلى الحفاظ على كل مقارنة دقيقة وشفافة وعادلة. قد تتغير مواصفات المنتج والأسعار بمرور الوقت، لذلك نشجع الزوار على مراجعة الرابط",
-      "source": "مصدر",
-      "for_the_latest_information_if_you_identify": "للحصول على أحدث المعلومات. إذا حددت معلومات غير دقيقة أو قديمة ، أو تعتقد أنه يجب مراجعة المقارنة ، فيرجى الاتصال",
-      "competitor_brands_are_not_affiliated_with_or": "لا تنتمي العلامات التجارية المنافسة أو تصادق عليها Panquire. أسماء المنتجات والعلامات التجارية ملك لأصحابها.",
-      "competition": "منافسة",
-      "product_image": "صورة المنتج",
-      "explore_specifications": "استكشاف المواصفات",
-      "biggest_differences": "أكبر الاختلافات",
-      "reset": "أعاد للوضع السابق",
-      "difference_panquire_competition_accent_highlights_follow_each": "الفرق = Panquire - المنافسة. تسليط الضوء على اللكنة تتبع قاعدة المقارنة لكل مواصفات ؛ تظل الصفوف المؤهلة وغير المصنفة محايدة.",
-      "view_all_specifications": "عرض جميع المواصفات",
-      "complete_specifications": "مواصفات كاملة",
-      "the_panquire_model_selection_table_below_is": "يتوفر جدول اختيار نموذج Panquire أدناه بدون JavaScript. قم بتمكين JavaScript لاختيار العلامات التجارية الأخرى واستكشاف مواصفاتها.",
-      "choosing_an_electric_dirt_bike_alternative": "اختيار بديل للدراجات الترابية الكهربائية",
-      "start_with_the_bike_you_need": "ابدأ بالدراجة التي تحتاجها",
-      "when_considering_a_sur_ron_alternative_compare": "عند التفكير في بديل Sur-Ron ، قارن بين أغراض الركوب والملاءمة ودعم الملكية قبل الاختيار بواسطة Pear Power. قد تحتوي الدراجة ذات السعر المنخفض على طاقة بطارية أقل أو تعليق مختلف أو أبعاد مختلفة أو شبكة أجزاء أصغر. مواصفات العنوان المماثلة لا تؤسس أداء ركوب متساوٍ.",
-      "compare_the_complete_battery_system": "قارن نظام البطارية الكامل",
-      "voltage_and_amp_hours_describe_different_things": "يصف الجهد وساعات الأمبير أشياء مختلفة. الساعات الاسمية هي الجهد مضروبًا في ساعات الأمبير. المزيد من الطاقة الاسمية لا تضمن مسافة ركوب معينة: السرعة ووزن الراكب والتضاريس ودرجة الحرارة كلها مهمة. تحقق مما إذا كانت أرقام الشحن تصف نفس نسب بطارية البداية والنهاية.",
-      "match_the_comparison_to_your_budget": "تطابق المقارنة مع ميزانيتك",
-      "compare_the_exact_configuration_and_the_total": "قارن التكوين الدقيق والسعر الإجمالي لوجهتك ، بما في ذلك الضرائب والرسوم. تحقق من",
-      "and": "و",
-      "product_pages_for_current_offers_use_each": "صفحات المنتج للعروض الحالية. استخدم رابط مصدر كل مصنع أعلاه للتحقق من أسعار ومواصفات المنافسين.",
-      "keep_claimed_and_tested_results_separate": "حافظ على النتائج المطالب بها والمختبرة منفصلة",
-      "the_tables_use_published_manufacturer_specifications_they": "تستخدم الجداول مواصفات الشركة المصنعة المنشورة. إنها ليست اختبار تسارع أو معالجة أو اختبار للمدى. قارن شروط النطاق وتعريفات الوزن قبل استخلاص النتائج. اسأل عن الأجزاء المتوافقة ونطاق الضمان وترتيبات الخدمة للطراز والوجهة التي تختارها.",
-      "t_01_or_t_02": "T-01 أو T-02؟",
-      "t_01_is_panquire_s_lower_priced": "T-01 يكون Panquireسعرها اقل 60V الخيار. T-02 يستخدم أ 72V بطارية ذات طاقة اسمية أكبر وإخراج ذروة أعلى. راجع الأرقام الحالية أدناه ، ثم قم بزيارة صفحة المنتج للحصول على تفاصيل الملاءمة والشحن والملكية.",
-      "t_01_and_t_02_manufacturer_stated": "T-01 و T-02 المواصفات المصنعة",
-      "compare": "قارن",
-      "explore_the_t_01": "استكشف T-01",
-      "explore_the_t_02": "استكشف T-02",
-      "ask_a_comparison_question": "اطرح سؤال مقارنة",
-      "current_bike_price": "سعر الدراجة الحالي",
-      "listed_bike_weight": "وزن الدراجة المدرجة",
-      "net": "شبكة",
-      "approximate_charging_time": "وقت الشحن التقريبي",
-      "5_2_hours": "5.2 ساعة",
-      "4_hours_from_0_100_or_2": "4 ساعات من 0–100٪ أو 2–3 ساعات من 20–80%",
-      "panquire_vs_competitors": "Panquire ضد المنافسين",
-      "compare_bikes": "Compare Bikes",
-      "about_us": "عنا",
-      "our_story_team_mission": "قصتنا وفريقنا ورسالتنا",
-      "strategic_partnerships": "الشراكات الاستراتيجية",
-      "corporate_bulk_purchase": "شراء الشركات والجملة",
-      "dealers_fleet": "تجار وأسطول",
-      "affiliate_program": "برنامج تابع",
-      "affiliate_terms": "شروط الشركة التابعة",
-      "contact_us": "اتصل بنا",
-      "shipping_policy": "سياسة الشحن",
-      "payment_methods": "طرق الدفع",
-      "warranty_policy": "سياسة الضمان",
-      "returns_refunds": "المرتجعات والمبالغ المستردة",
-      "location_country": "البلد",
-      "location_currency": "العملة",
-      "full_location_list": "قائمة المواقع الكاملة"
-    },
-    "holiday": {
-      "announcement": "بدأت الآن عروض Panquire الموسمية لدراجات الطرق الوعرة الكهربائية"
-    },
-    "main_navigation": "الملاحة الرئيسية",
-    "search": "بحث",
-    "cart": "عربة لنقل الاثقال مجرورة",
-    "menu": "قائمة الطعام",
-    "model": {
-      "peak": "قمة"
-    },
-    "shopping": {
-      "electric_dirt_bikes": "دراجات كهربائية للطرق الوعرة",
-      "electric_motorcycles": "دراجات نارية كهربائية"
-    },
-    "about": "عنا",
-    "partners": "شريك معنا",
-    "terms": "شروط الخدمة"
   }
 }

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "accessibility": {
     "account": "खाते",
@@ -370,91 +379,5 @@
       "default_title": "डीफॉल्ट शीर्षक",
       "sticky_add_to_cart": "द्रुत कार्टमध्ये जोडा बार"
     }
-  },
-  "panquire": {
-    "storefront": {
-      "join_us_because_we_will_be_riding": "Join us, because we will be riding far",
-      "facebook_opens_in_a_new_tab": "Facebook — opens in a new tab",
-      "instagram_opens_in_a_new_tab": "Instagram — opens in a new tab",
-      "youtube_opens_in_a_new_tab": "YouTube — opens in a new tab",
-      "tiktok_opens_in_a_new_tab": "TikTok — opens in a new tab",
-      "terms_conditions": "Terms & Conditions",
-      "panquire_vs": "Panquire vs",
-      "competitors": "Competitors",
-      "considering_panquire_as_an_alternative_to_sur": "Considering Panquire as an alternative to Sur-Ron, Qronge or another electric motorcycle? We will help you decide. Select the exact models below to compare manufacturer-stated specifications, then explore the buying guidance to understand the tradeoffs.",
-      "comparison_methodology": "Comparison Methodology",
-      "panquire_models_are_compared_with_similar_electric": "Panquire models are compared with similar electric dirt bikes using publicly available specifications from each manufacturer’s official website. Competitor pricing reflects publicly advertised U.S. or EU prices that do not include limited time promotional prices(to keep it fair) in USD and EURO at the time of review. Where a product is offered in multiple configurations, the price shown may represent the listed starting price.",
-      "we_aim_to_keep_every_comparison_accurate": "We aim to keep every comparison accurate, transparent, and fair. Product specifications and prices may change over time, so we encourage visitors to review the linked",
-      "source": "Source",
-      "for_the_latest_information_if_you_identify": "for the latest information. If you identify inaccurate or outdated information, or believe a comparison should be revised, please contact",
-      "competitor_brands_are_not_affiliated_with_or": "Competitor brands are not affiliated with or endorsed by Panquire. Product names and trademarks belong to their respective owners.",
-      "competition": "Competition",
-      "product_image": "PRODUCT IMAGE",
-      "explore_specifications": "Explore specifications",
-      "biggest_differences": "BIGGEST DIFFERENCES",
-      "reset": "Reset",
-      "difference_panquire_competition_accent_highlights_follow_each": "Difference = Panquire − Competition. Accent highlights follow each specification's comparison rule; qualified and non-ranked rows stay neutral.",
-      "view_all_specifications": "View all specifications",
-      "complete_specifications": "Complete specifications",
-      "the_panquire_model_selection_table_below_is": "The Panquire model-selection table below is available without JavaScript. Enable JavaScript to select other brands and explore their specifications.",
-      "choosing_an_electric_dirt_bike_alternative": "Choosing an electric dirt bike alternative",
-      "start_with_the_bike_you_need": "Start with the bike you need",
-      "when_considering_a_sur_ron_alternative_compare": "When considering a Sur-Ron alternative, compare riding purpose, fit and ownership support before choosing by peak power. A lower-priced bike may have less battery energy, different suspension, different dimensions or a smaller parts network. Similar headline specifications do not establish equal riding performance.",
-      "compare_the_complete_battery_system": "Compare the complete battery system",
-      "voltage_and_amp_hours_describe_different_things": "Voltage and amp-hours describe different things. Nominal watt-hours are voltage multiplied by amp-hours. More nominal energy does not guarantee a particular riding distance: speed, rider weight, terrain and temperature all matter. Check whether charging figures describe the same starting and ending battery percentages.",
-      "match_the_comparison_to_your_budget": "Match the comparison to your budget",
-      "compare_the_exact_configuration_and_the_total": "Compare the exact configuration and the total price for your destination, including taxes and duties. Check the",
-      "and": "and",
-      "product_pages_for_current_offers_use_each": "product pages for current offers. Use each manufacturer's source link above to check competitor prices and specifications.",
-      "keep_claimed_and_tested_results_separate": "Keep claimed and tested results separate",
-      "the_tables_use_published_manufacturer_specifications_they": "The tables use published manufacturer specifications. They are not a head-to-head acceleration, handling or range test. Compare range conditions and weight definitions before drawing conclusions. Ask about compatible parts, warranty scope and service arrangements for the model and destination you choose.",
-      "t_01_or_t_02": "T-01 or T-02?",
-      "t_01_is_panquire_s_lower_priced": "T-01 is Panquire's lower-priced 60V option. T-02 uses a 72V battery with more nominal energy and a higher stated peak output. Review the current figures below, then visit the product page for fit, charging and ownership details.",
-      "t_01_and_t_02_manufacturer_stated": "T-01 and T-02 manufacturer-stated specifications",
-      "compare": "Compare",
-      "explore_the_t_01": "Explore the T-01",
-      "explore_the_t_02": "Explore the T-02",
-      "ask_a_comparison_question": "Ask a comparison question",
-      "current_bike_price": "Current bike price",
-      "listed_bike_weight": "Listed bike weight",
-      "net": "net",
-      "approximate_charging_time": "Approximate charging time",
-      "5_2_hours": "5.2 hours",
-      "4_hours_from_0_100_or_2": "4 hours from 0–100%, or 2–3 hours from 20–80%",
-      "panquire_vs_competitors": "Panquire vs Competitors",
-      "compare_bikes": "Compare Bikes",
-      "about_us": "About Us",
-      "our_story_team_mission": "Our Story, Team & Mission",
-      "strategic_partnerships": "Strategic Partnerships",
-      "corporate_bulk_purchase": "Corporate & Bulk Purchase",
-      "dealers_fleet": "Dealers & Fleet",
-      "affiliate_program": "Affiliate Program",
-      "affiliate_terms": "Affiliate Terms",
-      "contact_us": "Contact Us",
-      "shipping_policy": "Shipping Policy",
-      "payment_methods": "Payment Methods",
-      "warranty_policy": "Warranty Policy",
-      "returns_refunds": "Returns & Refunds",
-      "location_country": "Country",
-      "location_currency": "Currency",
-      "full_location_list": "Full Location List"
-    },
-    "holiday": {
-      "announcement": "Panquire Electric Dirt Bike Holiday Sale is now LIVE"
-    },
-    "main_navigation": "Main navigation",
-    "search": "Search",
-    "cart": "Cart",
-    "menu": "Menu",
-    "model": {
-      "peak": "peak"
-    },
-    "shopping": {
-      "electric_dirt_bikes": "Electric Dirt Bikes",
-      "electric_motorcycles": "Electric Motorcycles"
-    },
-    "about": "About Us",
-    "partners": "Partner With Us",
-    "terms": "Terms of Service"
   }
 }

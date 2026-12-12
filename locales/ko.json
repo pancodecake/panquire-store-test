@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "동영상 로드: {{ description }}",
@@ -370,91 +379,5 @@
       "success_moderated": "댓글이 게시되었습니다. 조정 대기 중입니다",
       "success": "댓글 게시됨"
     }
-  },
-  "panquire": {
-    "storefront": {
-      "join_us_because_we_will_be_riding": "우리는 멀리 탈 것이기 때문에 우리와 함께하십시오",
-      "facebook_opens_in_a_new_tab": "Facebook — 새 탭에서 열립니다",
-      "instagram_opens_in_a_new_tab": "Instagram — 새 탭에서 열립니다",
-      "youtube_opens_in_a_new_tab": "YouTube — 새 탭에서 열립니다",
-      "tiktok_opens_in_a_new_tab": "TikTok — 새 탭에서 열립니다",
-      "terms_conditions": "이용약관",
-      "panquire_vs": "Panquire 대",
-      "competitors": "경쟁자",
-      "considering_panquire_as_an_alternative_to_sur": "Panquire Sur-Ron , Qronge 또는 다른 전기 오토바이의 대안으로 고려하시겠습니까? 결정을 도와드리겠습니다. 아래의 정확한 모델을 선택하여 제조업체에서 명시한 사양을 비교한 다음 구매 지침을 살펴보고 절충안을 이해하십시오.",
-      "comparison_methodology": "비교 방법론",
-      "panquire_models_are_compared_with_similar_electric": "Panquire 모델은 각 제조업체의 공식 웹사이트에서 공개적으로 사용 가능한 사양을 사용하여 유사한 전기 먼지 자전거와 비교됩니다. 경쟁사 가격은 검토 당시 USD에 공개적으로 광고된 미국 가격을 반영합니다. 제품이 여러 구성으로 제공되는 경우 표시된 가격은 나열된 시작 가격을 나타낼 수 있습니다.",
-      "we_aim_to_keep_every_comparison_accurate": "우리는 모든 비교를 정확하고 투명하며 공정하게 유지하는 것을 목표로 합니다. 제품 사양 및 가격은 시간이 지남에 따라 변경될 수 있으므로 방문자가 링크된 링크를 검토하도록 권장합니다.",
-      "source": "출처",
-      "for_the_latest_information_if_you_identify": "최신 정보를 위해. 정확하지 않거나 오래된 정보를 식별하거나 비교를 수정해야 한다고 생각하는 경우 연락하십시오.",
-      "competitor_brands_are_not_affiliated_with_or": "경쟁사 브랜드는 Panquire와 제휴하거나 보증하지 않습니다. 제품 이름과 상표는 해당 소유자의 소유입니다.",
-      "competition": "경쟁",
-      "product_image": "제품 이미지",
-      "explore_specifications": "사양을 탐색합니다",
-      "biggest_differences": "가장 큰 차이점",
-      "reset": "날을 다시 끼우다",
-      "difference_panquire_competition_accent_highlights_follow_each": "차이 = Panquire − 경쟁. 악센트 하이라이트는 각 사양의 비교 규칙을 따릅니다. 자격을 갖춘 행과 순위가 없는 행은 중립을 유지합니다.",
-      "view_all_specifications": "모든 사양 보기",
-      "complete_specifications": "완전한 사양",
-      "the_panquire_model_selection_table_below_is": "아래의 Panquire 모델 선택 표는 JavaScript 없이 사용할 수 있습니다. JavaScript를 활성화하여 다른 브랜드를 선택하고 사양을 탐색합니다.",
-      "choosing_an_electric_dirt_bike_alternative": "전기 먼지 자전거 대안 선택",
-      "start_with_the_bike_you_need": "필요한 자전거로 시작하십시오",
-      "when_considering_a_sur_ron_alternative_compare": "Sur-Ron 대안을 고려할 때 피크 파워로 선택하기 전에 라이딩 목적, 핏 및 소유권 지원을 비교하십시오. 저가 자전거는 배터리 에너지가 적고, 서스펜션이 다르거나, 치수가 다르거나 부품 네트워크가 더 작을 수 있습니다. 유사한 헤드라인 사양은 동일한 라이딩 성능을 확립하지 않습니다.",
-      "compare_the_complete_battery_system": "전체 배터리 시스템을 비교하십시오",
-      "voltage_and_amp_hours_describe_different_things": "전압 및 Amp-시간은 다른 것을 설명합니다. 공칭 와트시는 전압에 앰프시를 곱합니다. 더 많은 명목 에너지가 특정 라이딩 거리를 보장하지 않습니다. 속도, 라이더 무게, 지형 및 온도가 중요합니다. 충전 수치가 동일한 시작 및 종료 배터리 백분율을 설명하는지 확인하십시오.",
-      "match_the_comparison_to_your_budget": "귀하의 예산과 비교를 일치시키십시오",
-      "compare_the_exact_configuration_and_the_total": "세금 및 관세를 포함하여 목적지의 정확한 구성과 총 가격을 비교하십시오. 를 확인하십시오",
-      "and": "과",
-      "product_pages_for_current_offers_use_each": "현재 제안에 대한 제품 페이지. 경쟁사 가격과 사양을 확인하려면 위의 각 제조업체의 소스 링크를 사용하십시오.",
-      "keep_claimed_and_tested_results_separate": "주장하고 테스트한 결과를 별도로 보관하십시오",
-      "the_tables_use_published_manufacturer_specifications_they": "표는 게시된 제조업체 사양을 사용합니다. 그들은 일대일 가속, 핸들링 또는 범위 테스트가 아닙니다. 결론을 도출하기 전에 범위 조건과 가중치 정의를 비교하십시오. 선택한 모델 및 목적지에 대한 호환 가능한 부품, 보증 범위 및 서비스 준비에 대해 문의하십시오.",
-      "t_01_or_t_02": "T-01 또는 T-02 ?",
-      "t_01_is_panquire_s_lower_priced": "T-01는 Panquire의 저가의 60V 옵션입니다. T-02 72V 배터리를 사용하여 명목 에너지가 더 많고 피크 출력이 더 높습니다. 아래의 현재 수치를 검토한 다음 제품 페이지에서 적합성, 충전 및 소유권 세부 정보를 확인하십시오.",
-      "t_01_and_t_02_manufacturer_stated": "T-01 및 T-02 제조사별 사양",
-      "compare": "비교",
-      "explore_the_t_01": "T-01 탐색",
-      "explore_the_t_02": "T-02 탐색",
-      "ask_a_comparison_question": "비교 질문을 하십시오",
-      "current_bike_price": "현재 자전거 가격",
-      "listed_bike_weight": "나열된 자전거 무게",
-      "net": "그물",
-      "approximate_charging_time": "대략적인 충전 시간",
-      "5_2_hours": "5.2 시간",
-      "4_hours_from_0_100_or_2": "4 0–100 %, 또는 20–80 %의 2–3 시간",
-      "panquire_vs_competitors": "Panquire vs 경쟁자",
-      "compare_bikes": "Compare Bikes",
-      "about_us": "우리에 대해",
-      "our_story_team_mission": "우리의 이야기, 팀 및 사명",
-      "strategic_partnerships": "전략적 파트너십",
-      "corporate_bulk_purchase": "기업 및 대량 구매",
-      "dealers_fleet": "딜러 및 차량",
-      "affiliate_program": "제휴 프로그램",
-      "affiliate_terms": "제휴 약관",
-      "contact_us": "저희에게 연락하십시오",
-      "shipping_policy": "배송 정책",
-      "payment_methods": "지불 방법",
-      "warranty_policy": "보증 정책",
-      "returns_refunds": "반품 및 환불",
-      "location_country": "국가",
-      "location_currency": "통화",
-      "full_location_list": "전체 위치 목록"
-    },
-    "holiday": {
-      "announcement": "Panquire 전기 더트 바이크 홀리데이 세일이 시작되었습니다"
-    },
-    "main_navigation": "메인 네비게이션",
-    "search": "수색",
-    "cart": "카트",
-    "menu": "메뉴",
-    "model": {
-      "peak": "피크"
-    },
-    "shopping": {
-      "electric_dirt_bikes": "전기 더트 바이크",
-      "electric_motorcycles": "전기 모터사이클"
-    },
-    "about": "우리에 대해",
-    "partners": "우리와 파트너가 됩니다",
-    "terms": "서비스 약관"
   }
 }

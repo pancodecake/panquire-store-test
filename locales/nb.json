@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Last inn video: {{ description }}",
@@ -370,91 +379,5 @@
       "default_title": "Standardtittel",
       "sticky_add_to_cart": "Hurtiglinje for «Legg i handlekurv»"
     }
-  },
-  "panquire": {
-    "storefront": {
-      "join_us_because_we_will_be_riding": "Bli med oss, for vi skal sykle langt",
-      "facebook_opens_in_a_new_tab": "Facebook — åpnes i en ny fane",
-      "instagram_opens_in_a_new_tab": "Instagram — åpnes i en ny fane",
-      "youtube_opens_in_a_new_tab": "YouTube — åpnes i en ny fane",
-      "tiktok_opens_in_a_new_tab": "TikTok — åpnes i en ny fane",
-      "terms_conditions": "Vilkår og betingelser",
-      "panquire_vs": "Panquire mot",
-      "competitors": "Konkurrenter",
-      "considering_panquire_as_an_alternative_to_sur": "Vurderer du Panquire som et alternativ til Sur-Ron, Qronge eller en annen elektrisk motorsykkel? Vi hjelper deg med å bestemme. Velg de nøyaktige modellene nedenfor for å sammenligne produsentens spesifikasjoner, og utforsk deretter kjøpsveiledningen for å forstå avveiningene.",
-      "comparison_methodology": "Sammenligningsmetodikk",
-      "panquire_models_are_compared_with_similar_electric": "Panquire-modeller sammenlignes med lignende elektriske motorsykler ved å bruke offentlig tilgjengelige spesifikasjoner fra hver produsents offisielle nettsted. Konkurrentpriser reflekterer offentlig annonserte amerikanske priser i USD på vurderingstidspunktet. Der et produkt tilbys i flere konfigurasjoner, kan prisen som vises representere den oppførte startprisen.",
-      "we_aim_to_keep_every_comparison_accurate": "Vi tar sikte på å holde enhver sammenligning nøyaktig, gjennomsiktig og rettferdig. Produktspesifikasjoner og priser kan endres over tid, så vi oppfordrer besøkende til å gå gjennom de tilknyttede",
-      "source": "Kilde",
-      "for_the_latest_information_if_you_identify": "for den nyeste informasjonen. Hvis du identifiserer unøyaktig eller utdatert informasjon, eller mener at en sammenligning bør revideres, vennligst kontakt",
-      "competitor_brands_are_not_affiliated_with_or": "Konkurrerende merker er ikke tilknyttet eller godkjent av Panquire. Produktnavn og varemerker tilhører deres respektive eiere.",
-      "competition": "Konkurranse",
-      "product_image": "PRODUKTBILDE",
-      "explore_specifications": "Utforsk spesifikasjoner",
-      "biggest_differences": "STØRSTE FORSKJELLENE",
-      "reset": "Tilbakestill",
-      "difference_panquire_competition_accent_highlights_follow_each": "Differanse = Panquire − Konkurranse. Aksenthøydepunkter følger hver spesifikasjons sammenligningsregel; kvalifiserte og ikke-rangerte rader forblir nøytrale.",
-      "view_all_specifications": "Se alle spesifikasjoner",
-      "complete_specifications": "Komplette spesifikasjoner",
-      "the_panquire_model_selection_table_below_is": "Panquire modellvalgtabellen nedenfor er tilgjengelig uten JavaScript. Aktiver JavaScript for å velge andre merker og utforske spesifikasjonene deres.",
-      "choosing_an_electric_dirt_bike_alternative": "Velge et alternativ for elektrisk terrengmotorsykkel",
-      "start_with_the_bike_you_need": "Start med sykkelen du trenger",
-      "when_considering_a_sur_ron_alternative_compare": "Når du vurderer et Sur-Ron-alternativ, sammenligne kjøreformål, passform og eierskapsstøtte før du velger etter toppeffekt. En billigere sykkel kan ha mindre batterienergi, forskjellig fjæring, forskjellige dimensjoner eller et mindre delenettverk. Lignende overskriftsspesifikasjoner etablerer ikke lik kjøreytelse.",
-      "compare_the_complete_battery_system": "Sammenlign hele batterisystemet",
-      "voltage_and_amp_hours_describe_different_things": "Spenning og amperetimer beskriver forskjellige ting. Nominelle watt-timer er spenning multiplisert med ampere-timer. Mer nominell energi garanterer ikke en bestemt kjøredistanse: hastighet, ryttervekt, terreng og temperatur betyr noe. Sjekk om ladetall beskriver samme start- og sluttbatteriprosent.",
-      "match_the_comparison_to_your_budget": "Match sammenligningen med budsjettet ditt",
-      "compare_the_exact_configuration_and_the_total": "Sammenlign den nøyaktige konfigurasjonen og totalprisen for destinasjonen din, inkludert skatter og avgifter. Sjekk",
-      "and": "og",
-      "product_pages_for_current_offers_use_each": "produktsider for aktuelle tilbud. Bruk hver produsents kildekobling ovenfor for å sjekke konkurrentpriser og spesifikasjoner.",
-      "keep_claimed_and_tested_results_separate": "Hold påståtte og testede resultater atskilt",
-      "the_tables_use_published_manufacturer_specifications_they": "Tabellene bruker publiserte produsentens spesifikasjoner. De er ikke en head-to-head akselerasjon, håndtering eller rekkevidde test. Sammenlign rekkeviddeforhold og vektdefinisjoner før du trekker konklusjoner. Spør om kompatible deler, garantiomfang og serviceordninger for modellen og destinasjonen du velger.",
-      "t_01_or_t_02": "T-01 eller T-02?",
-      "t_01_is_panquire_s_lower_priced": "T-01 er Panquires billigere 60V-alternativ. T-02 bruker et 72V-batteri med mer nominell energi og en høyere oppgitt toppeffekt. Se de gjeldende tallene nedenfor, og gå deretter til produktsiden for detaljer om passform, lading og eierskap.",
-      "t_01_and_t_02_manufacturer_stated": "T-01 og T-02 produsentens spesifikasjoner",
-      "compare": "Sammenlign",
-      "explore_the_t_01": "Utforsk T-01",
-      "explore_the_t_02": "Utforsk T-02",
-      "ask_a_comparison_question": "Still et sammenligningsspørsmål",
-      "current_bike_price": "Gjeldende sykkelpris",
-      "listed_bike_weight": "Oppført sykkelvekt",
-      "net": "netto",
-      "approximate_charging_time": "Omtrentlig ladetid",
-      "5_2_hours": "5.2 timer",
-      "4_hours_from_0_100_or_2": "4 timer fra 0–100%, eller 2–3 timer fra 20–80%",
-      "panquire_vs_competitors": "Panquire vs konkurrenter",
-      "compare_bikes": "Compare Bikes",
-      "about_us": "Om oss",
-      "our_story_team_mission": "Vår historie, team og oppdrag",
-      "strategic_partnerships": "Strategiske partnerskap",
-      "corporate_bulk_purchase": "Bedrifts- og bulkkjøp",
-      "dealers_fleet": "Forhandlere og flåte",
-      "affiliate_program": "Tilknyttet program",
-      "affiliate_terms": "Tilknyttede vilkår",
-      "contact_us": "Kontakt oss",
-      "shipping_policy": "Fraktpolicy",
-      "payment_methods": "Betalingsmetoder",
-      "warranty_policy": "Garantipolicy",
-      "returns_refunds": "Returer og refusjoner",
-      "location_country": "Land",
-      "location_currency": "Valuta",
-      "full_location_list": "Full plasseringsliste"
-    },
-    "holiday": {
-      "announcement": "Panquire Electric Dirt Bike Holiday Sale is now LIVE"
-    },
-    "main_navigation": "Hovednavigasjon",
-    "search": "Søk",
-    "cart": "Handlekurv",
-    "menu": "Meny",
-    "model": {
-      "peak": "toppeffekt"
-    },
-    "shopping": {
-      "electric_dirt_bikes": "Electric Dirt Bikes",
-      "electric_motorcycles": "Electric Motorcycles"
-    },
-    "about": "Om oss",
-    "partners": "Partner med oss",
-    "terms": "Vilkår for bruk"
   }
 }

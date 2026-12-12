@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Încarcă clipul video: {{ description }}",
@@ -377,91 +386,5 @@
       "default_title": "Titlu implicit",
       "sticky_add_to_cart": "Bara de adăugare rapidă în coș"
     }
-  },
-  "panquire": {
-    "storefront": {
-      "join_us_because_we_will_be_riding": "Alăturați-vă nouă, pentru că vom merge departe",
-      "facebook_opens_in_a_new_tab": "Facebook — Se deschide într-o filă nouă",
-      "instagram_opens_in_a_new_tab": "Instagram — Se deschide într-o filă nouă",
-      "youtube_opens_in_a_new_tab": "YouTube — Se deschide într-o filă nouă",
-      "tiktok_opens_in_a_new_tab": "Tiktok — Se deschide într-o filă nouă",
-      "terms_conditions": "Termeni și condiții",
-      "panquire_vs": "Panquire în comparație cu",
-      "competitors": "Concurenți",
-      "considering_panquire_as_an_alternative_to_sur": "Considerând Panquire ca o alternativă la Sur-Ron , Qronge sau o altă motocicletă electrică? Vă vom ajuta să decideți. Selectați modelele exacte de mai jos pentru a compara specificațiile declarate de producător, apoi explorați îndrumările de cumpărare pentru a înțelege compromisurile.",
-      "comparison_methodology": "Metodologia de comparare",
-      "panquire_models_are_compared_with_similar_electric": "Panquire Modelele sunt comparate cu biciclete electrice similare, folosind specificațiile disponibile public de pe site-ul oficial al fiecărui producător. Prețurile concurenților reflectă prețurile din SUA promovate public în USD la momentul examinării. În cazul în care un produs este oferit în mai multe configurații, prețul afișat poate reprezenta prețul de pornire afișat.",
-      "we_aim_to_keep_every_comparison_accurate": "Ne propunem să păstrăm fiecare comparație exactă, transparentă și corectă. Specificațiile și prețurile produselor se pot schimba în timp, așa că încurajăm vizitatorii să examineze linkul",
-      "source": "Sursă",
-      "for_the_latest_information_if_you_identify": "Pentru cele mai recente informații. Dacă identificați informații inexacte sau învechite sau credeți că o comparație ar trebui revizuită, vă rugăm să contactați",
-      "competitor_brands_are_not_affiliated_with_or": "Mărcile concurente nu sunt afiliate sau aprobate de Panquire . Numele de produse și mărcile comerciale aparțin proprietarilor respectivi.",
-      "competition": "Concurență",
-      "product_image": "Imaginea produsului",
-      "explore_specifications": "Explorați specificațiile",
-      "biggest_differences": "Cele mai mari diferențe",
-      "reset": "Restabili",
-      "difference_panquire_competition_accent_highlights_follow_each": "Diferență = Panquire − Concurență. Accent Highlights urmează regula de comparație a fiecărei specificații; Rândurile calificate și neclasate rămân neutre.",
-      "view_all_specifications": "Vizualizați toate specificațiile",
-      "complete_specifications": "Specificații complete",
-      "the_panquire_model_selection_table_below_is": "Tabelul de selecție a modelului Panquire de mai jos este disponibil fără JavaScript. Activați JavaScript pentru a selecta alte mărci și a explora specificațiile acestora.",
-      "choosing_an_electric_dirt_bike_alternative": "Alegerea unei alternative de bicicletă electrică",
-      "start_with_the_bike_you_need": "Începeți cu bicicleta de care aveți nevoie",
-      "when_considering_a_sur_ron_alternative_compare": "Când luați în considerare o alternativă Sur-Ron, comparați scopul de călărie, potrivirea și suportul de proprietate înainte de a alege după puterea de vârf. O bicicletă cu preț mai mic poate avea mai puțină energie a bateriei, suspensie diferită, dimensiuni diferite sau o rețea de piese mai mică. Specificațiile similare ale titlurilor nu stabilesc performanțe egale.",
-      "compare_the_complete_battery_system": "Comparați sistemul complet de baterii",
-      "voltage_and_amp_hours_describe_different_things": "Tensiunea și amperi-ore descriu lucruri diferite. Watt-oră nominală este înmulțită cu tensiunea cu amperi-ore. Mai multă energie nominală nu garantează o anumită distanță de condus: viteza, greutatea călărețului, terenul și temperatura contează. Verificați dacă cifrele de încărcare descriu aceleași procente de pornire și de sfârșit ale bateriei.",
-      "match_the_comparison_to_your_budget": "Potriviți comparația cu bugetul dvs",
-      "compare_the_exact_configuration_and_the_total": "Comparați configurația exactă și prețul total pentru destinația dvs., inclusiv taxele și taxele. Verifică",
-      "and": "și",
-      "product_pages_for_current_offers_use_each": "pagini de produse pentru oferte curente. Utilizați linkul sursă al fiecărui producător de mai sus pentru a verifica prețurile și specificațiile concurenților.",
-      "keep_claimed_and_tested_results_separate": "Păstrați separat rezultatele revendicate și testate",
-      "the_tables_use_published_manufacturer_specifications_they": "Tabelele folosesc specificațiile publicate ale producătorului. Nu sunt un test de accelerație, manipulare sau de gamă. Comparați condițiile intervalului și definițiile de greutate înainte de a trage concluzii. Întrebați despre piesele compatibile, domeniul de garanție și aranjamentele de service pentru modelul și destinația pe care le alegeți.",
-      "t_01_or_t_02": "T-01 sau T-02 ?",
-      "t_01_is_panquire_s_lower_priced": "T-01 este opțiunea Panquire cu preț mai mic 60V. T-02 Utilizează o baterie 72V cu mai multă energie nominală și o ieșire de vârf declarată mai mare. Examinați cifrele actuale de mai jos, apoi vizitați pagina produsului pentru detalii de potrivire, încărcare și proprietate.",
-      "t_01_and_t_02_manufacturer_stated": "T-01 și T-02 specificații declarate de producător",
-      "compare": "Comparație",
-      "explore_the_t_01": "Explorați T-01",
-      "explore_the_t_02": "Explorați T-02",
-      "ask_a_comparison_question": "Pune o întrebare de comparație",
-      "current_bike_price": "Prețul actual al bicicletei",
-      "listed_bike_weight": "Greutatea bicicletei listată",
-      "net": "net",
-      "approximate_charging_time": "Timp aproximativ de încărcare",
-      "5_2_hours": "5.2 Ore",
-      "4_hours_from_0_100_or_2": "4 ore de la 0–100 % sau 2–3 ore de la 20–80 %",
-      "panquire_vs_competitors": "Panquire vs concurenți",
-      "compare_bikes": "Compare Bikes",
-      "about_us": "Despre noi",
-      "our_story_team_mission": "Povestea, echipa și misiunea noastră",
-      "strategic_partnerships": "Parteneriate strategice",
-      "corporate_bulk_purchase": "Achiziții corporative și în vrac",
-      "dealers_fleet": "Dealeri și flotă",
-      "affiliate_program": "Program de afiliere",
-      "affiliate_terms": "Condiții de afiliere",
-      "contact_us": "Contacteaza-ne",
-      "shipping_policy": "Politica de expediere",
-      "payment_methods": "Metode de plata",
-      "warranty_policy": "Politica de garanție",
-      "returns_refunds": "Retururi și rambursări",
-      "location_country": "Țară",
-      "location_currency": "Monedă",
-      "full_location_list": "Lista completă a locației"
-    },
-    "holiday": {
-      "announcement": "Au început ofertele de sărbători la motocicletele electrice de teren Panquire"
-    },
-    "main_navigation": "Navigație principală",
-    "search": "Căutare",
-    "cart": "Coș",
-    "menu": "MENIUL",
-    "model": {
-      "peak": "vârf"
-    },
-    "shopping": {
-      "electric_dirt_bikes": "Motociclete electrice de teren",
-      "electric_motorcycles": "Motociclete electrice"
-    },
-    "about": "Despre noi",
-    "partners": "Colaborați cu noi",
-    "terms": "Termenii și condițiile"
   }
 }

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Načítať video: {{ description }}",
@@ -384,91 +393,5 @@
       "default_title": "Predvolený názov",
       "sticky_add_to_cart": "Panel rýchleho pridania do košíka"
     }
-  },
-  "panquire": {
-    "storefront": {
-      "join_us_because_we_will_be_riding": "Pridajte sa k nám, pretože budeme jazdiť ďaleko",
-      "facebook_opens_in_a_new_tab": "Facebook — otvorí sa na novej karte",
-      "instagram_opens_in_a_new_tab": "Instagram — otvorí sa na novej karte",
-      "youtube_opens_in_a_new_tab": "YouTube — otvorí sa na novej karte",
-      "tiktok_opens_in_a_new_tab": "TikTok — otvorí sa na novej karte",
-      "terms_conditions": "Zmluvné podmienky",
-      "panquire_vs": "Panquire v porovnaní s",
-      "competitors": "Súťažiaci",
-      "considering_panquire_as_an_alternative_to_sur": "Zvažujete Panquire ako alternatívu k Sur-Ron, Qronge alebo inému elektrickému motocyklu? Pomôžeme vám rozhodnúť sa. Nižšie vyberte presné modely na porovnanie špecifikácií uvedených výrobcom a potom si pozrite pokyny pre nákup, aby ste pochopili kompromisy.",
-      "comparison_methodology": "Metodika porovnávania",
-      "panquire_models_are_compared_with_similar_electric": "Modely Panquire sa porovnávajú s podobnými elektrickými motobicyklami pomocou verejne dostupných špecifikácií z oficiálnych webových stránok každého výrobcu. Ceny konkurentov odrážajú verejne inzerované ceny v USA v USD v čase kontroly. Ak je produkt ponúkaný vo viacerých konfiguráciách, uvedená cena môže predstavovať uvedenú vyvolávaciu cenu.",
-      "we_aim_to_keep_every_comparison_accurate": "Naším cieľom je, aby každé porovnanie bolo presné, transparentné a spravodlivé. Špecifikácie produktov a ceny sa môžu časom meniť, preto odporúčame návštevníkom, aby si prezreli odkaz",
-      "source": "Zdroj",
-      "for_the_latest_information_if_you_identify": "pre najnovšie informácie. Ak zistíte nepresné alebo neaktuálne informácie alebo sa domnievate, že porovnanie by sa malo prepracovať, kontaktujte nás",
-      "competitor_brands_are_not_affiliated_with_or": "Konkurenčné značky nie sú pridružené ani podporované Panquire. Názvy produktov a ochranné známky patria ich príslušným vlastníkom.",
-      "competition": "konkurencia",
-      "product_image": "OBRÁZOK PRODUKTU",
-      "explore_specifications": "Preskúmajte špecifikácie",
-      "biggest_differences": "NAJVÄČŠIE ROZDIELY",
-      "reset": "Resetovať",
-      "difference_panquire_competition_accent_highlights_follow_each": "Rozdiel = Panquire − Konkurencia. Zvýraznenia sa riadia pravidlom porovnávania každej špecifikácie; kvalifikované a nezaradené riadky zostávajú neutrálne.",
-      "view_all_specifications": "Pozrite si všetky špecifikácie",
-      "complete_specifications": "Kompletné špecifikácie",
-      "the_panquire_model_selection_table_below_is": "Nižšie uvedená tabuľka výberu modelu Panquire je dostupná bez JavaScriptu. Ak chcete vybrať iné značky a preskúmať ich špecifikácie, povoľte JavaScript.",
-      "choosing_an_electric_dirt_bike_alternative": "Výber alternatívy elektrického terénneho motocykla",
-      "start_with_the_bike_you_need": "Začnite s bicyklom, ktorý potrebujete",
-      "when_considering_a_sur_ron_alternative_compare": "Pri zvažovaní alternatívy Sur-Ron porovnajte jazdný účel, prispôsobenie a podporu vlastníctva pred výberom podľa špičkového výkonu. Lacnejší bicykel môže mať menšiu energiu batérie, iné odpruženie, iné rozmery alebo menšiu sieť dielov. Podobné hlavné špecifikácie nezaručujú rovnaký jazdný výkon.",
-      "compare_the_complete_battery_system": "Porovnajte kompletný batériový systém",
-      "voltage_and_amp_hours_describe_different_things": "Napätie a ampérhodiny opisujú rôzne veci. Nominálne watthodiny sú napätie vynásobené ampérhodinami. Väčšia nominálna energia nezaručuje konkrétnu vzdialenosť jazdy: záleží na rýchlosti, hmotnosti jazdca, terénu a teplote. Skontrolujte, či čísla nabíjania popisujú rovnaké počiatočné a koncové percentá batérie.",
-      "match_the_comparison_to_your_budget": "Priraďte porovnanie k svojmu rozpočtu",
-      "compare_the_exact_configuration_and_the_total": "Porovnajte presnú konfiguráciu a celkovú cenu pre vašu destináciu vrátane daní a ciel. Skontrolujte",
-      "and": "a",
-      "product_pages_for_current_offers_use_each": "produktové stránky pre aktuálne ponuky. Pomocou vyššie uvedeného zdrojového odkazu každého výrobcu skontrolujte ceny a špecifikácie konkurentov.",
-      "keep_claimed_and_tested_results_separate": "Nárokované a testované výsledky uchovávajte oddelene",
-      "the_tables_use_published_manufacturer_specifications_they": "Tabuľky používajú zverejnené špecifikácie výrobcu. Nie sú priamym testom zrýchlenia, ovládania alebo dosahu. Pred vyvodením záverov porovnajte podmienky rozsahu a definície hmotnosti. Opýtajte sa na kompatibilné diely, rozsah záruky a servisné opatrenia pre model a miesto určenia, ktoré si vyberiete.",
-      "t_01_or_t_02": "T-01 alebo T-02?",
-      "t_01_is_panquire_s_lower_priced": "T-01 je lacnejšia možnosť 60V od Panquire. T-02 používa batériu 72V s vyššou nominálnou energiou a vyšším udávaným špičkovým výkonom. Pozrite si aktuálne čísla nižšie a potom navštívte stránku produktu, kde nájdete podrobnosti o vhodnosti, nabíjaní a vlastníctve.",
-      "t_01_and_t_02_manufacturer_stated": "Špecifikácie T-01 a T-02 uvedené výrobcom",
-      "compare": "Porovnaj",
-      "explore_the_t_01": "Preskúmajte T-01",
-      "explore_the_t_02": "Preskúmajte T-02",
-      "ask_a_comparison_question": "Položte porovnávaciu otázku",
-      "current_bike_price": "Aktuálna cena bicykla",
-      "listed_bike_weight": "Uvedená hmotnosť bicykla",
-      "net": "netto",
-      "approximate_charging_time": "Približný čas nabíjania",
-      "5_2_hours": "5.2 hodín",
-      "4_hours_from_0_100_or_2": "4 hodín od 0–100% alebo 2–3 hodín od 20–80%",
-      "panquire_vs_competitors": "Panquire vs konkurenti",
-      "compare_bikes": "Compare Bikes",
-      "about_us": "O nás",
-      "our_story_team_mission": "Náš príbeh, tím a poslanie",
-      "strategic_partnerships": "strategické partnerstvá",
-      "corporate_bulk_purchase": "Firemný a hromadný nákup",
-      "dealers_fleet": "Predajcovia a flotila",
-      "affiliate_program": "Partnerský program",
-      "affiliate_terms": "Podmienky pridruženia",
-      "contact_us": "Kontaktujte nás",
-      "shipping_policy": "Pravidlá prepravy",
-      "payment_methods": "Spôsoby platby",
-      "warranty_policy": "Záručná politika",
-      "returns_refunds": "Vrátenie tovaru a vrátenie peňazí",
-      "location_country": "Krajina",
-      "location_currency": "mena",
-      "full_location_list": "Úplný zoznam miest"
-    },
-    "holiday": {
-      "announcement": "Panquire Electric Dirt Bike Holiday Sale is now LIVE"
-    },
-    "main_navigation": "Hlavná navigácia",
-    "search": "Vyhľadať",
-    "cart": "Košík",
-    "menu": "Ponuka",
-    "model": {
-      "peak": "špičkový výkon"
-    },
-    "shopping": {
-      "electric_dirt_bikes": "Electric Dirt Bikes",
-      "electric_motorcycles": "Electric Motorcycles"
-    },
-    "about": "O nás",
-    "partners": "Partner s nami",
-    "terms": "Zmluvné podmienky"
   }
 }
