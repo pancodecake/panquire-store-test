@@ -201,6 +201,8 @@
     --pq-panel-left: 28.97%;
     --pq-panel-width: 31.18%;
     --pq-name-left: 44.74%;
+    --pq-price-left: 44.74%;
+    --pq-price-bottom: 6%;
     --pq-image-left: 25.9%;
     --pq-image-top: 13.5%;
     --pq-image-width: 32.8%;
@@ -210,6 +212,8 @@
     --pq-panel-left: 62.27%;
     --pq-panel-width: 27.4%;
     --pq-name-left: 76.48%;
+    --pq-price-left: 76.48%;
+    --pq-price-bottom: 6%;
     --pq-image-left: 66.54%;
     --pq-image-top: 18%;
     --pq-image-width: 30.75%;
@@ -271,11 +275,11 @@
 
   .pq-holiday__prices {
     position: absolute;
-    inset: auto auto 6% var(--pq-name-left);
+    inset: auto auto var(--pq-price-bottom) var(--pq-price-left);
     translate: -50% 0;
     z-index: 3;
     display: grid;
-    width: 19.9%;
+    width: 15%;
     container-type: inline-size;
     font-family: var(--pq-heading-font);
     font-variant-numeric: tabular-nums;
@@ -309,7 +313,7 @@
 
   .pq-holiday__original::before {
     inset: 0;
-    border-radius: 2.5cqw;
+    border-radius: 3cqw;
     background: color-mix(in srgb, var(--color-text-primary) 40%, var(--color-surface));
     transform: skewX(26deg);
   }
@@ -317,7 +321,7 @@
   .pq-holiday__original::after {
     content: '';
     position: absolute;
-    inset: 50% -2cqw auto;
+    inset: 50% 1cqw auto;
     height: 1.45cqw;
     background: var(--color-background);
     transform: translateY(-50%) rotate(6deg);
@@ -337,7 +341,7 @@
 
   .pq-holiday__current::before {
     inset: 0;
-    border-radius: 3.8cqw;
+    border-radius: 3cqw;
     background: linear-gradient(110deg, var(--color-gold), color-mix(in srgb, var(--color-gold) 65%, var(--color-gold-light)), var(--color-gold));
     transform: skewX(-22deg);
   }
