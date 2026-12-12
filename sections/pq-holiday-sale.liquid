@@ -298,10 +298,14 @@
   }
 
   .pq-holiday__original {
-    min-height: 12.4cqw;
+    min-height: 14.8cqw;
     margin: 0 3cqw 2.2cqw 11cqw;
     font-size: 8cqw;
     color: var(--color-text-primary);
+    border-radius: 3cqw;
+    overflow: hidden;
+    transform: skewX(22deg);
+    background: color-mix(in srgb, var(--color-text-primary) 40%, var(--color-surface));
   }
 
   .pq-holiday__original::before,
@@ -311,23 +315,17 @@
     z-index: -1;
   }
 
-  .pq-holiday__original::before {
-    inset: 0;
-    border-radius: 3cqw;
-    background: color-mix(in srgb, var(--color-text-primary) 40%, var(--color-surface));
-    transform: skewX(26deg);
-  }
 
   .pq-holiday__original::after {
     content: '';
     position: absolute;
-    inset: 50% 1cqw auto;
+    inset: 50% -12cqw auto;
     height: 1.45cqw;
     background: var(--color-background);
-    transform: translateY(-50%) rotate(6deg);
+    transform: translateY(-50%) skewX(-22deg) rotate(6deg);
   }
 
-  .pq-holiday__original s { text-decoration: none; }
+  .pq-holiday__original s { display: block; transform: skewX(-22deg); text-decoration: none; }
 
   .pq-holiday__current {
     min-height: 14.8cqw;
@@ -348,7 +346,7 @@
 
   .pq-holiday__current--discounted {
     margin-inline-start: 11cqw;
-    padding-inline-start: 10cqw;
+    padding-inline-start: 2cqw;
   }
 
   .pq-holiday__badge {
