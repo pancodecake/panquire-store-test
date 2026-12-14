@@ -24,21 +24,20 @@
             {% if block.settings.image != blank or block.settings.asset != blank %}
               <div class="pq-home-reviews__media">
                 {% if block.settings.image != blank %}
-                  {{ block.settings.image | image_url: width: 760 | image_tag: class: 'pq-home-reviews__photo', widths: '320, 480, 640, 760', sizes: '(min-width: 750px) 354px, 76vw', loading: 'lazy' }}
+                  {{ block.settings.image | image_url: width: 760 | image_tag: class: 'pq-home-reviews__photo', widths: '320, 480, 640, 760', sizes: '(min-width: 750px) 364px, 76vw', loading: 'lazy' }}
                 {% else %}
                   <img class="pq-home-reviews__photo" src="{{ block.settings.asset | asset_url }}" width="720" height="576" alt="" loading="lazy" decoding="async">
                 {% endif %}
               </div>
             {% endif %}
-            <svg class="pq-home-reviews__heart" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-              <defs>
-                <linearGradient id="ReviewHeart-{{ section.id }}-{{ block.id }}" x2="0%" y2="100%">
-                  <stop stop-color="var(--color-text-primary)"/>
-                  <stop offset="100%" stop-color="var(--color-text-secondary)"/>
-                </linearGradient>
-              </defs>
-              <path fill="url(#ReviewHeart-{{ section.id }}-{{ block.id }})" d="M12 21.35 3.4 13a5.7 5.7 0 0 1 8.6-7.5 5.7 5.7 0 0 1 8.6 7.5z"/>
-            </svg>
+            <div class="pq-home-reviews__icons" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
+                <path fill="currentColor" d="M12 21.35 3.4 13a5.7 5.7 0 0 1 8.6-7.5 5.7 5.7 0 0 1 8.6 7.5z"/>
+              </svg>
+              <svg viewBox="0 0 32 32" width="19" height="19" focusable="false">
+                <path fill="currentColor" fill-rule="evenodd" transform="translate(-100 -255)" d="M116,281 C114.832,281 113.704,280.864 112.62,280.633 L107.912,283.463 L107.975,278.824 C104.366,276.654 102,273.066 102,269 C102,262.373 108.268,257 116,257 C123.732,257 130,262.373 130,269 C130,275.628 123.732,281 116,281 Z M116,255 C107.164,255 100,261.269 100,269 C100,273.419 102.345,277.354 106,279.919 L106,287 L113.009,282.747 C113.979,282.907 114.977,283 116,283 C124.836,283 132,276.732 132,269 C132,261.269 124.836,255 116,255 Z"/>
+              </svg>
+            </div>
             <p class="pq-home-reviews__copy">
               {% if reviewer_name != blank %}<strong>{{ reviewer_name }}</strong>{% endif %}
               {{ block.settings.quote | escape }}
@@ -55,7 +54,12 @@
   .pq-home-reviews__heading, .pq-home-reviews__intro { text-align: center; }
   .pq-home-reviews .pq-home-reviews__heading { font-size: clamp(28px, 4vw, 42px); margin-block-end: 20px; }
   .pq-home-reviews__intro { color: var(--color-text-secondary); }
-  .pq-home-reviews__carousel { position: relative; display: block; container-type: inline-size; }
+  .pq-home-reviews__carousel {
+    --pq-review-active-width: min(76cqw, 390px);
+    position: relative;
+    display: block;
+    container-type: inline-size;
+  }
   .pq-home-reviews__track {
     --pq-review-width: min(82cqw, 380px);
     display: flex;
@@ -93,13 +97,19 @@
     color: var(--color-text-secondary);
   }
   .pq-home-reviews__media {
-    aspect-ratio: 1;
+    aspect-ratio: 5 / 4;
     overflow: hidden;
     border-radius: 4px;
     background: var(--color-bg-page);
   }
-  .pq-home-reviews__photo { display: block; width: 100%; height: 100%; object-fit: contain; }
-  .pq-home-reviews__heart { display: block; margin-block: .625rem .375rem; }
+  .pq-home-reviews__photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pq-home-reviews__icons {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-block: .625rem .375rem;
+    color: var(--color-text-primary);
+  }
   .pq-home-reviews__copy {
     margin: 0;
     color: var(--color-text-secondary);
@@ -109,6 +119,7 @@
   }
   .pq-home-reviews__copy strong { color: var(--color-text-primary); }
   .pq-home-reviews__controls { display: flex; justify-content: center; gap: 12px; margin-block-end: 8px; }
+  .pq-home-reviews__controls[hidden] { display: none; }
   .pq-home-reviews__controls button {
     display: grid;
     place-items: center;
@@ -125,7 +136,7 @@
 
   .pq-home-reviews__carousel[data-ready] .pq-home-reviews__track {
     display: grid;
-    grid-template-columns: min(68cqw, 300px);
+    grid-template-columns: var(--pq-review-active-width);
     justify-content: center;
     overflow: clip;
     padding: 8px 0 20px;
@@ -156,7 +167,17 @@
       margin-inline: 58px;
       padding-inline: calc((100cqw - 116px - var(--pq-review-width)) / 2);
     }
-    .pq-home-reviews__controls { position: absolute; inset: 42% 0 auto; justify-content: space-between; }
+    .pq-home-reviews__controls {
+      position: absolute;
+      inset: 50% 0 auto;
+      inline-size: min(100%, calc(var(--pq-review-active-width) + 128px));
+      margin: 0 auto;
+      transform: translateY(-50%);
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .pq-home-reviews__controls button { pointer-events: auto; }
   }
 {% endstylesheet %}
 
