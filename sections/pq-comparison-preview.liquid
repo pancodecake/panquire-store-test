@@ -28,11 +28,16 @@
         {% for side in sides %}
           {% if forloop.last %}<div class="pq-comparison-preview__versus" aria-hidden="true">VS</div>{% endif %}
           <figure class="pq-comparison-preview__bike" data-product="{{ side }}">
+            <figcaption data-name></figcaption>
             <div class="pq-comparison-preview__media">
-              <img data-image width="1000" height="700" sizes="(max-width: 899px) 42vw, 26vw" alt="" loading="lazy" decoding="async" hidden>
+              <img data-image width="1000" height="700" sizes="(min-width: 1440px) 640px, 47vw"
+                {% if forloop.first %}
+                  data-image-override="{{ 'pq-comparison-t01-1280.webp' | asset_url }}"
+                  data-image-small="{{ 'pq-comparison-t01-680.webp' | asset_url }}"
+                {% endif %}
+                alt="" loading="lazy" decoding="async" hidden>
               <p data-placeholder hidden>Image unavailable</p>
             </div>
-            <figcaption data-name></figcaption>
           </figure>
         {% endfor %}
       </div>

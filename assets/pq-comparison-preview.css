@@ -9,7 +9,8 @@
   gap: clamp(20px, 3vw, 48px);
 }
 .pq-comparison-preview__top {
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 44px);
 }
 .pq-comparison-preview .pq-comparison-preview__label {
   letter-spacing: .22em;
@@ -30,13 +31,13 @@
   color: var(--pq-muted);
   font-size: clamp(15px, 1.4vw, 20px);
 }
-.pq-comparison-preview .pq-comparison-preview__description { margin-block-start: 18px; }
+.pq-comparison-preview .pq-comparison-preview__description { margin-block-start: 18px; max-width: 68ch; }
 .pq-comparison-preview__bikes {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(24px, 4vw, 60px) minmax(0, 1fr);
-  gap: clamp(5px, 1vw, 14px);
+  grid-template-columns: minmax(0, 1fr) clamp(26px, 5vw, 74px) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: clamp(5px, 1.3vw, 20px);
 }
-.pq-comparison-preview__bike,
 .pq-comparison-preview__table {
   margin: 0;
   min-width: 0;
@@ -46,8 +47,10 @@
 }
 .pq-comparison-preview__bike {
   display: grid;
-  align-content: start;
-  overflow: hidden;
+  grid-row: 1 / span 2;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  margin: 0;
   text-align: center;
 }
 .pq-comparison-preview__media {
@@ -55,9 +58,7 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  aspect-ratio: 1.32;
-  padding: 0;
-  background: var(--pq-surface);
+  aspect-ratio: 1.56;
 }
 .pq-comparison-preview__media img {
   display: block;
@@ -68,9 +69,10 @@
 }
 .pq-comparison-preview__media p { color: var(--pq-muted); }
 .pq-comparison-preview__bike figcaption {
-  padding: 0 8px 14px;
+  align-self: start;
+  padding-inline: 4px;
   color: var(--pq-accent);
-  font-size: clamp(13px, 1.6vw, 24px);
+  font-size: clamp(15px, 3.45vw, 52px);
   line-height: 1.2;
   font-weight: 800;
 }
@@ -78,6 +80,7 @@
   color: color-mix(in srgb, var(--color-comparison-secondary) 83%, var(--pq-text));
 }
 .pq-comparison-preview__versus {
+  grid-area: 2 / 2;
   display: grid;
   grid-template-rows: 1fr auto 1fr;
   place-items: center;
@@ -98,17 +101,9 @@
 .pq-comparison-preview__analysis {
   grid-template-columns: minmax(0, .72fr) minmax(0, 1fr);
   position: relative;
-  margin-block: 36px;
-  padding-block-start: 36px;
+  margin-block: 0 36px;
+  padding-block-start: 30px;
   border-top: 1px solid var(--color-border-strong);
-}
-.pq-comparison-preview__analysis::before {
-  content: '';
-  position: absolute;
-  inset: -1px auto auto 5%;
-  width: 52px;
-  height: 2px;
-  background: var(--gradient-gold);
 }
 .pq-comparison-preview .pq-compare__chart { width: min(100%, 480px); margin-inline: auto; }
 .pq-comparison-preview .pq-compare__legend { margin-block-start: 0; }
@@ -163,7 +158,6 @@
   }
 }
 @media (max-width: 899px) {
-  .pq-comparison-preview__top,
   .pq-comparison-preview__analysis { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {

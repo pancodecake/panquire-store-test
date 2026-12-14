@@ -112,13 +112,16 @@
     const bikeHeight = bounds.height * height;
     // Match visible area while keeping wide and tall silhouettes within the card.
     const preview = image.closest('[data-comparison-preview]');
-    const scale = Math.min(
-      frameWidth * 0.94 / bikeWidth,
-      frameHeight * 0.88 / bikeHeight,
-      Math.sqrt(frameWidth * frameHeight * (preview ? 0.84 : 0.64) / (bikeWidth * bikeHeight))
-    );
+    const scale = preview
+      ? Math.min(frameWidth * 0.98 / bikeWidth, frameHeight * 0.98 / bikeHeight)
+      : Math.min(
+        frameWidth * 0.94 / bikeWidth,
+        frameHeight * 0.88 / bikeHeight,
+        Math.sqrt(frameWidth * frameHeight * 0.64 / (bikeWidth * bikeHeight))
+      );
     const shiftX = (0.5 - bounds.centerX) * width * scale;
-    const shiftY = (0.5 - bounds.centerY) * height * scale;
+    const baselineOffset = preview ? (frameHeight - bikeHeight * scale) / 2 : 0;
+    const shiftY = (0.5 - bounds.centerY) * height * scale + baselineOffset;
     image.style.transform = 'translate(' + shiftX + 'px, ' + shiftY + 'px) scale(' + scale + ')';
   }
 
@@ -127,9 +130,10 @@
     const srcset = url && source.small && source.medium
       ? [`${safeUrl(source.small)} 400w`, `${safeUrl(source.medium)} 700w`, `${url} 1000w`].join(', ')
       : '';
-    if (srcset) {
+    const responsiveSources = source?.srcset || srcset;
+    if (responsiveSources) {
       image.sizes = sizes;
-      if (image.srcset !== srcset) image.srcset = srcset;
+      if (image.srcset !== responsiveSources) image.srcset = responsiveSources;
     } else {
       image.removeAttribute('srcset');
     }
@@ -717,7 +721,10 @@
         this.selected[side] = record;
         const product = this.querySelector(`[data-product="${side}"]`);
         const image = product.querySelector('[data-image]');
-        const sourceImage = this.comparisonImage(side, this.selects[side].value, record);
+        const { imageOverride, imageSmall } = image.dataset;
+        const sourceImage = imageOverride
+          ? { src: imageOverride, srcset: imageSmall + ' 680w, ' + imageOverride + ' 1280w' }
+          : this.comparisonImage(side, this.selects[side].value, record);
         const imageSizesOverride = this.hasAttribute('data-comparison-preview') ? image.getAttribute('sizes') : undefined;
         const hasImage = setComparisonImage(image, sourceImage, imageSizesOverride);
         image.alt = hasImage ? sourceImage.alt || record.name : '';
