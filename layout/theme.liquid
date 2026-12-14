@@ -42,11 +42,6 @@
       {% endif %}
     {% endif %}
     {{ content_for_header }}
-    {% if settings.pq_google_ads_page_view and request.design_mode == false %}
-      {% if request.page_type == 'index' or request.page_type == 'product' or template.name == 'page' and template.suffix == 'compare' %}
-        {% render 'pq-google-ads-page-view' %}
-      {% endif %}
-    {% endif %}
   </head>
 
   <body class="{% if request.path contains '/policies/shipping-policy' or request.path contains '/policies/refund-policy' %}pq-native-policy {% endif %}page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">

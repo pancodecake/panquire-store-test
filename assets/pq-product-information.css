@@ -202,3 +202,10 @@
 @media (max-width: 749px) {
   .pq-product-facts { margin-inline: var(--page-margin, 16px); }
 }
+
+.pq-product-price-note {
+  margin-block: .4rem 0;
+  color: var(--color-text-secondary);
+  font-size: .8125rem;
+  line-height: 1.4;
+}

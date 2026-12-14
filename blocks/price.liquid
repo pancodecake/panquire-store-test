@@ -60,6 +60,10 @@
     show_sale_price_first: block_settings.show_sale_price_first
   %}
 
+  {% if block_settings.show_purchase_status and request.page_type == 'product' %}
+    <p class="pq-product-price-note">{{ 'content.taxes_at_checkout_shipping_at_checkout_without_policy' | t }}</p>
+  {% endif %}
+
   {% if block_settings.show_tax_info %}
     <div class="tax-note">
       {%- if cart.duties_included and cart.taxes_included -%}
