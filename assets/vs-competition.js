@@ -111,10 +111,11 @@
     const bikeWidth = bounds.width * width;
     const bikeHeight = bounds.height * height;
     // Match visible area while keeping wide and tall silhouettes within the card.
+    const preview = image.closest('[data-comparison-preview]');
     const scale = Math.min(
       frameWidth * 0.94 / bikeWidth,
       frameHeight * 0.88 / bikeHeight,
-      Math.sqrt(frameWidth * frameHeight * 0.64 / (bikeWidth * bikeHeight))
+      Math.sqrt(frameWidth * frameHeight * (preview ? 0.84 : 0.64) / (bikeWidth * bikeHeight))
     );
     const shiftX = (0.5 - bounds.centerX) * width * scale;
     const shiftY = (0.5 - bounds.centerY) * height * scale;
