@@ -10,16 +10,39 @@
       </div>
       <ul class="pq-home-reviews__track" id="ReviewsTrack-{{ section.id }}" role="list" tabindex="0" aria-labelledby="ReviewsHeading-{{ section.id }}">
         {% for block in section.blocks %}
+          {% assign reviewer_name = block.settings.name | escape %}
           <li class="pq-home-reviews__card" {{ block.shopify_attributes }}>
-            {% if block.settings.image != blank %}
-              {{ block.settings.image | image_url: width: 760 | image_tag: class: 'pq-home-reviews__photo', widths: '320, 480, 640, 760', sizes: '(min-width: 750px) 380px, 82vw', loading: 'lazy', alt: '' }}
-            {% elsif block.settings.asset != blank %}
-              <img class="pq-home-reviews__photo" src="{{ block.settings.asset | asset_url }}" width="720" height="576" alt="" loading="lazy" decoding="async">
+            {% if reviewer_name != blank %}
+              <div class="pq-home-reviews__profile" aria-hidden="true">
+                <svg class="pq-home-reviews__avatar" viewBox="0 0 32 32" width="32" height="32" focusable="false">
+                  <circle cx="16" cy="12" r="4.5" fill="currentColor"/>
+                  <path d="M7 27a9 9 0 0 1 18 0v5H7z" fill="currentColor"/>
+                </svg>
+                <strong>{{ reviewer_name }}</strong>
+              </div>
             {% endif %}
-            <figure class="pq-home-reviews__copy">
-              <blockquote>{{ block.settings.quote | escape }}</blockquote>
-              <figcaption>{{ block.settings.name | escape }}</figcaption>
-            </figure>
+            {% if block.settings.image != blank or block.settings.asset != blank %}
+              <div class="pq-home-reviews__media">
+                {% if block.settings.image != blank %}
+                  {{ block.settings.image | image_url: width: 760 | image_tag: class: 'pq-home-reviews__photo', widths: '320, 480, 640, 760', sizes: '(min-width: 750px) 354px, 76vw', loading: 'lazy' }}
+                {% else %}
+                  <img class="pq-home-reviews__photo" src="{{ block.settings.asset | asset_url }}" width="720" height="576" alt="" loading="lazy" decoding="async">
+                {% endif %}
+              </div>
+            {% endif %}
+            <svg class="pq-home-reviews__heart" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="ReviewHeart-{{ section.id }}-{{ block.id }}" x2="0%" y2="100%">
+                  <stop stop-color="var(--color-text-primary)"/>
+                  <stop offset="100%" stop-color="var(--color-text-secondary)"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#ReviewHeart-{{ section.id }}-{{ block.id }})" d="M12 21.35 3.4 13a5.7 5.7 0 0 1 8.6-7.5 5.7 5.7 0 0 1 8.6 7.5z"/>
+            </svg>
+            <p class="pq-home-reviews__copy">
+              {% if reviewer_name != blank %}<strong>{{ reviewer_name }}</strong>{% endif %}
+              {{ block.settings.quote | escape }}
+            </p>
           </li>
         {% endfor %}
       </ul>
@@ -45,15 +68,46 @@
   }
   .pq-home-reviews__card {
     flex: 0 0 var(--pq-review-width);
+    min-inline-size: 0;
+    padding: .625rem .75rem .875rem;
     scroll-snap-align: center;
     overflow: hidden;
     border: 1px solid var(--color-border);
     border-radius: 14px;
     background: var(--color-surface);
   }
-  .pq-home-reviews__photo { display: block; width: 100%; aspect-ratio: 5 / 4; height: auto; object-fit: cover; }
-  .pq-home-reviews__copy { margin: 0; padding: 16px; }
-  .pq-home-reviews__copy figcaption { margin-block-start: 12px; font-weight: 700; color: var(--color-text-accent); }
+  .pq-home-reviews__profile {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    margin-block-end: .625rem;
+    color: var(--color-text-primary);
+    font-size: .875rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .pq-home-reviews__avatar {
+    flex: none;
+    border-radius: 50%;
+    background: var(--color-border-strong);
+    color: var(--color-text-secondary);
+  }
+  .pq-home-reviews__media {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--color-bg-page);
+  }
+  .pq-home-reviews__photo { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .pq-home-reviews__heart { display: block; margin-block: .625rem .375rem; }
+  .pq-home-reviews__copy {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: .875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .pq-home-reviews__copy strong { color: var(--color-text-primary); }
   .pq-home-reviews__controls { display: flex; justify-content: center; gap: 12px; margin-block-end: 8px; }
   .pq-home-reviews__controls button {
     display: grid;
