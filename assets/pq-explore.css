@@ -1,6 +1,6 @@
 .pq-explore {
   --silver: color-mix(in srgb, var(--pq-muted), var(--pq-text) 62%);
-  background: radial-gradient(ellipse at 86% 0%, rgb(var(--color-foreground-rgb) / .16), transparent 42%),
+  background: linear-gradient(to bottom, var(--pq-surface), transparent clamp(60px, 8vw, 150px)), radial-gradient(ellipse at 86% 0%, rgb(var(--color-foreground-rgb) / .16), transparent 42%),
     linear-gradient(var(--pq-surface), var(--pq-bg) 74%, color-mix(in srgb, var(--pq-bg), black 55%));
   overflow: clip;
 }
