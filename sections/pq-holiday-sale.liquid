@@ -77,8 +77,8 @@
     display: grid;
     isolation: isolate;
     container-type: inline-size;
-    padding: 4px 6px 0;
-    --pq-holiday-frame-width: clamp(min(840px, 100cqw), 70cqw, 100cqw);
+    padding: 4px var(--pq-content-gutter) 0;
+    --pq-holiday-frame-width: min(100cqw, var(--pq-content-max));
   }
 
   .pq-holiday__viewport,
@@ -89,7 +89,7 @@
 
   .pq-holiday__viewport {
     width: var(--pq-holiday-frame-width);
-    margin-inline-start: max(0px, calc((100cqw - var(--pq-holiday-frame-width)) / 2 - .9cqw));
+    margin-inline: auto;
     container-type: inline-size;
   }
 
