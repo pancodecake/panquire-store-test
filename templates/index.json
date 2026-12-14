@@ -78,6 +78,10 @@
         "dark_trim": "Dark Trail"
       }
     },
+    "bike_showcase": {
+      "type": "pq-explore",
+      "settings": {}
+    },
     "product_list_fa6P9H": {
       "type": "product-list",
       "blocks": {
@@ -351,6 +355,7 @@
     "home_hero",
     "benefits",
     "holiday_sale",
+    "bike_showcase",
     "product_list_fa6P9H",
     "customer_reviews",
     "electricDirtBikeGuide"
