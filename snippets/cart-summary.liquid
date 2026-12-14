@@ -2,6 +2,7 @@
   Renders the cart summary totals.
 
   @param {string} [accelerated_checkout_buttons_layout] - { 'vertical' } Forced layout of the additional checkout buttons, instead of relying on platform's layout.
+  @param {boolean} [in_drawer] - Whether this is the cart drawer summary.
   @param {string} [section_id] - The section ID for cart discount component.
 {%- enddoc -%}
 
@@ -41,7 +42,10 @@
     {%- endif -%}
   </div>
 
-  {% if settings.show_cart_note or settings.show_add_discount_code %}
+  {% assign cart_language = request.locale.iso_code | split: '-' | first %}
+  {% assign show_discount_entry = settings.show_add_discount_code %}
+  {% if in_drawer %}{% assign show_discount_entry = false %}{% endif %}
+  {% if settings.show_cart_note or show_discount_entry %}
     <div class="cart-actions">
       {% if settings.show_cart_note %}
         <cart-note style="display: flex;">
@@ -87,10 +91,10 @@
           %}
         </cart-note>
       {% endif %}
-      {% if settings.show_cart_note and settings.show_add_discount_code %}
+      {% if settings.show_cart_note and show_discount_entry %}
         <div class="cart-actions__divider"></div>
       {% endif %}
-      {% if settings.show_add_discount_code %}
+      {% if show_discount_entry %}
         {% liquid
           assign discount_codes = cart.cart_level_discount_applications | where: 'type', 'discount_code' | map: 'title'
           for item in cart.items
@@ -215,7 +219,7 @@
   {% endif %}
 
   {%- liquid
-    if settings.currency_code_enabled_cart_total
+    if in_drawer or settings.currency_code_enabled_cart_total
       assign total_price = cart.total_price | money_with_currency
     else
       assign total_price = cart.total_price | money
@@ -227,7 +231,7 @@
       class="cart-totals__item cart-totals__total"
       role="status"
     >
-      <span class="cart-totals__total-label cart-primary-typography">{{ 'content.cart_estimated_total' | t }}</span>
+      <span class="cart-totals__total-label cart-primary-typography">{% if in_drawer and cart.cart_level_discount_applications.size == 0 %}{{ 'content.cart_subtotal' | t }}{% else %}{{ 'content.cart_estimated_total' | t }}{% endif %}</span>
       <text-component
         ref="cartTotal"
         value="{{ total_price | strip_html }}"
@@ -239,6 +243,21 @@
         <bdi>{{ total_price }}</bdi>
       </text-component>
     </span>
+    {% if in_drawer and cart_language == 'en' and cart.currency.iso_code == 'USD' %}
+      <div class="pq-cart-currency-disclaimer">
+        <p class="pq-cart-currency-disclaimer__title">
+          <strong>
+            <svg viewBox="0 0 600 600" width="14" height="14" aria-hidden="true" focusable="false" fill="currentColor">
+              <path d="m 300,234 c -22.09139,0 -40,17.90861 -40,40 v 170 c 0,22.09139 17.90861,40 40,40 22.09139,0 40,-17.90861 40,-40 V 274 c 0,-22.09139 -17.90861,-40 -40,-40 z"/>
+              <path d="m 300.60937,-12.792969 c -173.60599,0 -315.214839,141.724839 -315.214839,315.404299 0,173.67945 141.608849,315.40429 315.214839,315.40429 173.606,0 315.21485,-141.72484 315.21485,-315.40429 0,-173.67946 -141.60885,-315.404299 -315.21485,-315.404299 z m 0,84.082031 c 128.13278,10e-7 231.13086,103.052738 231.13086,231.322268 0,128.26952 -102.99808,231.32226 -231.13086,231.32226 C 172.4766,533.93359 69.476562,430.88085 69.476562,302.61133 69.476563,174.3418 172.4766,71.289062 300.60937,71.289062 Z" transform="matrix(0.95173205,0,0,0.95115787,13.901174,12.168794)"/>
+              <path d="m 300,110 c -27.14042,0 -50,22.85958 -50,50 0,27.14042 22.85958,50 50,50 27.14042,0 50,-22.85958 50,-50 0,-27.14042 -22.85958,-50 -50,-50 z"/>
+            </svg>
+            Currency information
+          </strong>
+        </p>
+        <p>Local-currency prices are estimates. Checkout is in USD, and the customer's bank determines the conversion rate. Your bank or card provider may charge conversion fees.</p>
+      </div>
+    {% endif %}
     {% if settings.show_installments %}
       <span class="cart-totals__item cart-totals__installments">
         {% form 'cart', cart %}
@@ -247,7 +266,18 @@
       </span>
     {% endif %}
     <div class="cart-totals__item cart-totals__tax-note cart-primary-typography">
-      {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %}
+      {% if in_drawer and cart_language == 'en' and cart.requires_shipping and cart.taxes_included == false and cart.duties_included == false and cart.checkout_fees_enabled == false %}
+        <small>
+          Taxes may apply.
+          {% if shop.shipping_policy != blank %}
+            <a href="{{ shop.shipping_policy.url }}">Free shipping is included in the product price.</a>
+          {% else %}
+            Free shipping is included in the product price.
+          {% endif %}
+        </small>
+      {% else %}
+        {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %}
+      {% endif %}
     </div>
   </div>
 </div>
@@ -264,7 +294,7 @@
     form="cart-form"
   >
     <span class="button-text">
-      {{ 'content.checkout' | t }}
+      {% if in_drawer and cart_language == 'en' %}Checkout{% else %}{{ 'content.checkout' | t }}{% endif %}
     </span>
   </button>
 

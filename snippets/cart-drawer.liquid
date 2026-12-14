@@ -115,11 +115,14 @@
                 </scroll-hint>
 
                 <div class="cart-drawer__summary">
-                  {% render 'cart-summary', section_id: 'cart-drawer-section' %}
+                  {% render 'cart-summary', section_id: 'cart-drawer-section', in_drawer: true %}
                   {% render 'pq-payment-methods' %}
-                  <nav class="pq-cart-policy-links" aria-label="Store policies">
-                    <a href="{% render 'pq-local-path', url: '/pages/tos' %}">Terms and Policies</a>
-                    {% if shop.privacy_policy != blank %}<a href="{{ shop.privacy_policy.url }}">{{ shop.privacy_policy.title | escape }}</a>{% endif %}
+                  <nav class="pq-cart-policy-links" aria-label="{{ 'content.terms_and_policies' | t | escape }}">
+                    <a href="{% render 'pq-local-path', url: '/pages/tos' %}">{{ 'content.terms_and_policies' | t }}</a>
+                    {% assign cart_language = request.locale.iso_code | split: '-' | first %}
+                    {% if shop.privacy_policy != blank %}
+                      <a href="{{ shop.privacy_policy.url }}">{% if cart_language == 'en' %}Privacy policy{% else %}{{ shop.privacy_policy.title | escape }}{% endif %}</a>
+                    {% endif %}
                   </nav>
                 </div>
               </scroll-hint>
@@ -176,18 +179,18 @@
     overflow-y: auto;
   }
 
-  .cart-drawer__items .cart-items__table-row {
+  .cart-drawer__items .cart-items__table-row:not(.pq-cart-item-card) {
     padding-bottom: var(--gap-xl);
     border-bottom: var(--style-border-width) solid rgb(var(--color-foreground-rgb) / var(--opacity-10-25));
     margin-bottom: var(--gap-xl);
   }
 
-  .cart-drawer__items .cart-items__table-row:has(+ .cart-items__nested-line) {
+  .cart-drawer__items .cart-items__table-row:not(.pq-cart-item-card):has(+ .cart-items__nested-line) {
     border-bottom: none;
     margin-bottom: 0;
   }
 
-  .cart-drawer__items .cart-items__table-row:last-child {
+  .cart-drawer__items .cart-items__table-row:not(.pq-cart-item-card):last-child {
     border-bottom: none;
     padding-block-end: 0;
     margin-block-end: 0;
