@@ -1,0 +1,83 @@
+{% if product.handle == 't-01' and section.blocks.size > 0 %}
+  {{ 'pq-t01-ride-stories.css' | asset_url | stylesheet_tag }}
+
+  <div class="pq-ride-stories">
+    {% for block in section.blocks %}
+      {% liquid
+        case block.settings.scene
+          when 'control'
+            assign photo = 'pq-t01-control.jpg'
+            assign photo_width = 1440
+            assign photo_height = 810
+          when 'range'
+            assign photo = 'pq-t01-range.jpg'
+            assign photo_width = 1124
+            assign photo_height = 1399
+          else
+            assign photo = 'pq-t01-trail.jpg'
+            assign photo_width = 1440
+            assign photo_height = 810
+        endcase
+      %}
+      <section
+        class="pq-ride-story pq-ride-story--{{ block.settings.scene }}{% cycle '', ' pq-ride-story--reverse' %}"
+        aria-labelledby="RideStory-{{ block.id }}"
+        {{ block.shopify_attributes }}
+      >
+        <div class="pq-ride-story__media">
+          {% if block.settings.image != blank %}
+            {{
+              block.settings.image
+              | image_url: width: 1440
+              | image_tag: widths: '480, 720, 960, 1440', sizes: '(min-width: 1000px) 660px, 100vw', loading: 'lazy'
+            }}
+          {% else %}
+            <img
+              src="{{ photo | asset_url }}"
+              width="{{ photo_width }}"
+              height="{{ photo_height }}"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            >
+          {% endif %}
+        </div>
+        <div class="pq-ride-story__copy">
+          <p class="pq-ride-story__eyebrow">{{ block.settings.eyebrow | escape }}</p>
+          <h2 id="RideStory-{{ block.id }}">{{ block.settings.heading | escape | newline_to_br }}</h2>
+          <p class="pq-ride-story__body">{{ block.settings.description | escape }}</p>
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "T-01 ride stories",
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Ride story",
+      "settings": [
+        {
+          "type": "select",
+          "id": "scene",
+          "label": "Default photo",
+          "default": "trail",
+          "options": [
+            { "value": "trail", "label": "Forest trail" },
+            { "value": "control", "label": "Dirt jump" },
+            { "value": "range", "label": "Wooded slope" }
+          ]
+        },
+        { "type": "image_picker", "id": "image", "label": "Custom photo" },
+        { "type": "text", "id": "eyebrow", "label": "Label" },
+        { "type": "textarea", "id": "heading", "label": "Heading" },
+        { "type": "textarea", "id": "description", "label": "Description" }
+      ]
+    }
+  ]
+}
+{% endschema %}

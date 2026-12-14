@@ -335,6 +335,44 @@
         "padding-block-end": 0
       }
     },
+    "panquire_t01_ride_stories": {
+      "type": "pq-t01-ride-stories",
+      "blocks": {
+        "performance": {
+          "type": "story",
+          "settings": {
+            "scene": "trail",
+            "eyebrow": "Performance",
+            "heading": "A lightweight\nelectric dirt bike\nfor tight trails",
+            "description": "At 55 kg (121 lb), the T-01 is easy to move around the garage or turn around at a trail end. Its aluminum alloy frame pairs with a 19-inch front wheel and a 17-inch rear wheel. Hydraulic disc brakes help you slow into turns."
+          }
+        },
+        "control": {
+          "type": "story",
+          "settings": {
+            "scene": "control",
+            "eyebrow": "Control",
+            "heading": "Change power\nfrom the handlebar",
+            "description": "Switch between Low, Medium, and High from the handlebar. Use Low for slow sections and choose more power as the trail opens up. The 60 V system has a stated top speed of 80 km/h (50 mph)."
+          }
+        },
+        "range": {
+          "type": "story",
+          "settings": {
+            "scene": "range",
+            "eyebrow": "Range",
+            "heading": "What affects\nelectric dirt bike\nrange?",
+            "description": "Remove the 60 V, 31.2 Ah battery and charge it at an outlet with the included 6 A charger. Use the stated Eco range to plan your ride. Steep climbs, loose ground, and higher speeds can shorten it."
+          }
+        }
+      },
+      "block_order": [
+        "performance",
+        "control",
+        "range"
+      ],
+      "settings": {}
+    },
     "panquire_product_faq": {
       "type": "pq-product-faq",
       "settings": {}
@@ -484,6 +522,7 @@
   },
   "order": [
     "main",
+    "panquire_t01_ride_stories",
     "panquire_product_faq",
     "product_recommendations_qggXJq"
   ]
