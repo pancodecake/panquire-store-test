@@ -29,7 +29,7 @@
           {% assign image = 'pq-accessory-' | append: accessory | append: '.webp' %}
           {% assign label = 'panquire.product_information.' | append: accessory %}
           <li>
-            {{ image | asset_url | image_tag: width: 72, height: 72, alt: '', loading: 'lazy' }}
+            <img src="{{ image | asset_url }}" width="52" height="52" alt="" loading="lazy" decoding="async">
             <span>{{ label | t }}</span>
           </li>
         {% endfor %}

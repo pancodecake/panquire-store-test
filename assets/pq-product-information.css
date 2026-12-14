@@ -109,3 +109,7 @@
 .pq-product-resources__accessories li { display: flex; align-items: center; gap: .5rem; flex: 1 1 9rem; }
 .pq-product-resources__accessories img { display: block; width: 52px; height: 52px; object-fit: contain; }
 .pq-product-resources__links a { color: inherit; text-underline-offset: .2em; }
+
+@media (max-width: 749px) {
+  .pq-product-facts { margin-inline: var(--page-margin, 16px); }
+}
