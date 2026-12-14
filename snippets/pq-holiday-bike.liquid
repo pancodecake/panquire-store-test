@@ -28,9 +28,14 @@
   </h3>
 
   {% if image != blank %}
-    {{ image | image_url: width: 1100 | image_tag: class: 'pq-holiday__image', widths: '320, 480, 640, 810, 1100', sizes: '(min-width: 872px) 33vw, (min-width: 502px) 42vw, 90vw', loading: 'lazy', decoding: 'async', alt: name }}
+    {{ image | image_url: width: 1100 | image_tag: class: 'pq-holiday__image', widths: '320, 480, 640, 810, 1100', sizes: '(min-width: 872px) 33vw, min(90vw, 340px)', loading: 'lazy', fetchpriority: 'low', decoding: 'async', alt: name }}
   {% else %}
-    <img class="pq-holiday__image" src="{{ asset | asset_url }}" alt="{{ name | escape }}" width="1254" height="1254" loading="lazy" decoding="async">
+    {% assign small_asset = asset | replace: '.webp', '-680.webp' %}
+    <img class="pq-holiday__image"
+      src="{{ asset | asset_url }}"
+      srcset="{{ small_asset | asset_url }} 680w, {{ asset | asset_url }} 1254w"
+      sizes="(min-width: 872px) 33vw, min(90vw, 340px)"
+      alt="{{ name | escape }}" width="1254" height="1254" loading="lazy" fetchpriority="low" decoding="async">
   {% endif %}
 
   {% if price != blank %}

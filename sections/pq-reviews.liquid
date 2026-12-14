@@ -61,17 +61,16 @@
     container-type: inline-size;
   }
   .pq-home-reviews__track {
-    --pq-review-width: min(82cqw, 380px);
     display: flex;
     gap: 16px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding: 8px calc((100% - var(--pq-review-width)) / 2) 12px;
+    padding: 8px calc((100% - var(--pq-review-active-width)) / 2) 20px;
     margin: 0;
     list-style: none;
   }
   .pq-home-reviews__card {
-    flex: 0 0 var(--pq-review-width);
+    flex: 0 0 var(--pq-review-active-width);
     min-inline-size: 0;
     padding: .625rem .75rem .875rem;
     scroll-snap-align: center;
@@ -165,7 +164,7 @@
   @media (min-width: 750px) {
     .pq-home-reviews__track {
       margin-inline: 58px;
-      padding-inline: calc((100cqw - 116px - var(--pq-review-width)) / 2);
+      padding-inline: calc((100cqw - 116px - var(--pq-review-active-width)) / 2);
     }
     .pq-home-reviews__controls {
       position: absolute;

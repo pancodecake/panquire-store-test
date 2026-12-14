@@ -10,28 +10,59 @@
 {% endstyle %}
 
 {%- liquid
+  assign video = section.settings.video
   assign has_video = true
-  if section.settings.video == blank and section.settings.image != blank
+  if video == blank and section.settings.image != blank
     assign has_video = false
   endif
-  assign media_url = 'https://cdn.shopify.com/videos/c/vp/42c3fb95dacb444cbce43ba62f5be90c/42c3fb95dacb444cbce43ba62f5be90c'
+  assign campaign_video_id = '42c3fb95dacb444cbce43ba62f5be90c'
+  assign media_url = 'https://cdn.shopify.com/videos/c/vp/' | append: campaign_video_id | append: '/' | append: campaign_video_id
+  assign default_mobile_url = media_url | append: '.SD-480p-1.5Mbps-96301585.mp4'
+  assign default_desktop_url = media_url | append: '.HD-720p-4.5Mbps-96301585.mp4'
+  if video == blank
+    assign use_campaign_sources = true
+  else
+    assign sources = video.sources | where: 'format', 'mp4' | sort: 'height'
+    assign mobile_source = sources.first | default: video.sources.first
+    assign desktop_source = mobile_source
+    for source in sources
+      if source.height <= 480
+        assign mobile_source = source
+      endif
+      if source.height <= 720
+        assign desktop_source = source
+      endif
+    endfor
+    if desktop_source.url contains campaign_video_id
+      assign use_campaign_sources = true
+    endif
+  endif
   assign primary_link = section.settings.link | default: routes.all_products_collection_url
   assign secondary_link = section.settings.secondary_link | default: '/products/t-01'
 -%}
 
 <section class="pq pq-home-hero" aria-labelledby="HomeHero-{{ section.id }}">
   <pq-hero-video class="pq-home-hero__media">
-    {% if section.settings.video != blank %}
-      {{ section.settings.video | video_tag: class: 'pq-image', image_size: '1440x', loop: true, muted: true, playsinline: true, controls: false, preload: 'none' }}
-    {% elsif section.settings.image != blank %}
-      {{ section.settings.image | image_url: width: 1920 | image_tag: class: 'pq-image', widths: '480, 768, 1080, 1440, 1920', sizes: '100vw', alt: '', loading: 'eager', fetchpriority: 'high' }}
-    {% else %}
-      <video class="pq-image" poster="{{ 'panquire-hero-poster.webp' | asset_url }}" muted loop playsinline preload="none" aria-hidden="true">
-        <source src="{{ media_url }}.SD-480p-1.5Mbps-96301585.mp4" type="video/mp4" media="(max-width: 749px)">
-        <source src="{{ media_url }}.HD-720p-4.5Mbps-96301585.mp4" type="video/mp4">
+    {% if has_video %}
+      {% if video.preview_image != blank %}
+        {{ video.preview_image | image_url: width: 1440 | image_tag: class: 'pq-image', widths: '640, 960, 1440', sizes: '(max-width: 749px) 480px, 100vw', alt: '', loading: 'eager', fetchpriority: 'high' }}
+      {% else %}
+        <img class="pq-image" src="{{ 'panquire-hero-poster.webp' | asset_url }}" alt="" loading="eager" fetchpriority="high" width="1440" height="810">
+      {% endif %}
+      <video class="pq-image pq-home-hero__video" muted loop playsinline preload="none" aria-hidden="true">
+        {% if use_campaign_sources %}
+          <source src="{{ default_mobile_url }}" type="video/mp4" media="(max-width: 749px)">
+          <source src="{{ default_desktop_url }}" type="video/mp4">
+        {% else %}
+          {% if mobile_source.url != desktop_source.url %}
+            <source src="{{ mobile_source.url | escape }}" type="{{ mobile_source.mime_type }}" media="(max-width: 749px)">
+          {% endif %}
+          <source src="{{ desktop_source.url | escape }}" type="{{ desktop_source.mime_type }}">
+        {% endif %}
       </video>
+    {% else %}
+      {{ section.settings.image | image_url: width: 1920 | image_tag: class: 'pq-image', widths: '480, 768, 1080, 1440, 1920', sizes: '100vw', alt: '', loading: 'eager', fetchpriority: 'high' }}
     {% endif %}
-
   </pq-hero-video>
 
   <div class="pq-home-hero__copy">

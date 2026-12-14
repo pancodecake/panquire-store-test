@@ -1,33 +1,47 @@
 class PanquireHeroVideo extends HTMLElement {
-  connectedCallback() {
+  async connectedCallback() {
     const video = this.querySelector('video');
-    const button = this.querySelector('button');
-    if (!video) return;
+    const poster = this.querySelector('img');
+    if (!video || !poster) return;
 
+    this.listeners?.abort();
+    this.listeners = new AbortController();
+    const { signal } = this.listeners;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const play = () => video.play().catch(() => {});
-    const updateButton = () => {
-      if (!button) return;
-      button.toggleAttribute('data-playing', !video.paused);
-      button.setAttribute('aria-label', video.paused ? button.dataset.play : button.dataset.pause);
+    const connection = navigator.connection;
+    let inView = false;
+
+    const updatePlayback = () => {
+      const lowData = connection?.saveData || /^(slow-)?2g$/.test(connection?.effectiveType);
+      if (inView && !motion.matches && !lowData) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
     };
 
-    this.listeners = new AbortController();
-    const options = { signal: this.listeners.signal };
     video.muted = true;
-    video.addEventListener('play', updateButton, options);
-    video.addEventListener('pause', updateButton, options);
-    button?.addEventListener('click', () => {
-      if (video.paused) play();
-      else video.pause();
-    }, options);
+    video.addEventListener('playing', () => this.setAttribute('data-playing', ''), { signal });
     motion.addEventListener('change', () => {
-      if (motion.matches) video.pause();
-    }, options);
+      if (motion.matches) this.removeAttribute('data-playing');
+      updatePlayback();
+    }, { signal });
+    connection?.addEventListener('change', updatePlayback, { signal });
 
-    updateButton();
-    if (button) button.hidden = false;
-    if (!motion.matches) play();
+    // Let the high-priority poster paint before starting the video download.
+    await poster.decode().catch(() => {});
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    if (signal.aborted) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updatePlayback();
+    });
+    observer.observe(this);
+    signal.addEventListener('abort', () => {
+      observer.disconnect();
+      video.pause();
+    }, { once: true });
   }
 
   disconnectedCallback() {

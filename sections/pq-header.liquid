@@ -85,7 +85,7 @@
     <span class="pq-announcement__message">{% if section.settings.announcement == 'Panquire Electric Dirt Bike Holiday Sale is now LIVE' %}{{ 'panquire.holiday.announcement' | t | escape }}{% else %}{{ section.settings.announcement | escape }}{% endif %}</span>
   </div>{% endif %}
   <div class="pq-header-row pq-container">
-    <a class="pq-wordmark" href="{{ routes.root_url }}"><img class="pq-brand-emblem" src="{{ 'panquire-logo-transparent.svg' | asset_url }}" width="44" height="36" alt="{{ settings.pq_store_name | default: 'Panquire' | escape }}"></a>
+    <a class="pq-wordmark" href="{{ routes.root_url }}"><img class="pq-brand-emblem" src="{{ 'panquire-header-logo.webp' | asset_url }}" width="44" height="36" alt="{{ settings.pq_store_name | default: 'Panquire' | escape }}"></a>
     <nav class="pq-desktop-nav" aria-label="{{ 'panquire.main_navigation' | t }}">{{ navigation_left }}</nav>
     <div class="pq-header-actions">
       <nav class="pq-desktop-nav pq-desktop-nav--right" aria-label="Company and support">{{ navigation_right }}</nav>

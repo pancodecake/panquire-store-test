@@ -44,6 +44,16 @@ body:has(#MainContent > .pq-home-hero, #MainContent > .shopify-section:first-chi
   object-position: center;
 }
 
+.pq-home-hero__video {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.pq-home-hero__media[data-playing] .pq-home-hero__video {
+  visibility: visible;
+}
+
 .pq-home-hero__media::after {
   content: '';
   pointer-events: none;

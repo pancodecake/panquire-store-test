@@ -1,5 +1,21 @@
 class PanquireHomeReviews extends HTMLElement {
   connectedCallback() {
+    if (window.Shopify?.designMode) {
+      this.initialize();
+      return;
+    }
+
+    // Keep the native scroll layout until the carousel is close to the viewport.
+    this.observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) this.initialize();
+    }, { rootMargin: '600px 0px' });
+    this.observer.observe(this);
+    this.addEventListener('focusin', this.initialize, { once: true });
+  }
+
+  initialize = () => {
+    this.observer?.disconnect();
+    this.removeEventListener('focusin', this.initialize);
     const track = this.querySelector('.pq-home-reviews__track');
     const controls = this.querySelector('.pq-home-reviews__controls');
     const cards = track ? [...track.children] : [];
@@ -49,9 +65,11 @@ class PanquireHomeReviews extends HTMLElement {
       const index = cards.indexOf(event.target.closest('.pq-home-reviews__card'));
       if (index >= 0) show(index);
     }, options);
-  }
+  };
 
   disconnectedCallback() {
+    this.observer?.disconnect();
+    this.removeEventListener('focusin', this.initialize);
     this.events?.abort();
   }
 }
