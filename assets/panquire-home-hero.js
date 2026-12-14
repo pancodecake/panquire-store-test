@@ -2,11 +2,12 @@ class PanquireHeroVideo extends HTMLElement {
   connectedCallback() {
     const video = this.querySelector('video');
     const button = this.querySelector('button');
-    if (!video || !button) return;
+    if (!video) return;
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const play = () => video.play().catch(() => {});
     const updateButton = () => {
+      if (!button) return;
       button.toggleAttribute('data-playing', !video.paused);
       button.setAttribute('aria-label', video.paused ? button.dataset.play : button.dataset.pause);
     };
@@ -16,7 +17,7 @@ class PanquireHeroVideo extends HTMLElement {
     video.muted = true;
     video.addEventListener('play', updateButton, options);
     video.addEventListener('pause', updateButton, options);
-    button.addEventListener('click', () => {
+    button?.addEventListener('click', () => {
       if (video.paused) play();
       else video.pause();
     }, options);
@@ -25,7 +26,7 @@ class PanquireHeroVideo extends HTMLElement {
     }, options);
 
     updateButton();
-    button.hidden = false;
+    if (button) button.hidden = false;
     if (!motion.matches) play();
   }
 
