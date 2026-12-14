@@ -1,0 +1,10 @@
+{%- liquid
+  assign fallback_european_markets = 'AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE' | split: ','
+  assign comparison_currency = 'USD'
+  if regional_tables.euCountries contains localization.country.iso_code
+    assign comparison_currency = 'EUR'
+  elsif regional_tables == blank and fallback_european_markets contains localization.country.iso_code
+    assign comparison_currency = 'EUR'
+  endif
+  echo comparison_currency
+-%}

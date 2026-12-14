@@ -1,0 +1,79 @@
+{{ 'vs-competition.css' | asset_url | stylesheet_tag }}
+{{ 'pq-comparison-preview.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'vs-competition.js' | asset_url }}" defer></script>
+
+{% liquid
+  assign comparison_page = pages['compare']
+  assign product_handle = 't-01'
+  assign competitor_handle = 'light-bee-x-2026'
+  assign regional_tables = comparison_page.metafields.comparison.regional_tables.value
+  assign compare_url = '/pages/compare?panquire=' | append: product_handle | append: '&competitor=' | append: competitor_handle
+%}
+{% capture comparison_currency %}{% render 'pq-comparison-currency', regional_tables: regional_tables %}{% endcapture %}
+{% capture comparison_data %}
+  {% render 'pq-comparison-data', regional_tables: regional_tables, comparison_currency: comparison_currency, preview: true, product_handle: product_handle, competitor_handle: competitor_handle %}
+{% endcapture %}
+
+<pq-comparison class="pq pq-compare pq-comparison-preview" data-comparison-preview>
+  <script type="application/json" data-comparison-data>{{ comparison_data | replace: '<', '\u003c' }}</script>
+  <section class="pq-container" aria-labelledby="ComparisonPreview-{{ section.id }}">
+    <div class="pq-comparison-preview__top">
+      <header>
+        <p class="pq-comparison-preview__label">{{ section.settings.label | escape }}</p>
+        <h2 id="ComparisonPreview-{{ section.id }}" class="heading-gold">{{ section.settings.heading | escape | newline_to_br }}</h2>
+        <p class="pq-comparison-preview__description">{{ section.settings.description | escape }}</p>
+      </header>
+      <div class="pq-comparison-preview__bikes">
+        {% assign sides = 'panquire,competitor' | split: ',' %}
+        {% for side in sides %}
+          {% if forloop.last %}<div class="pq-comparison-preview__versus" aria-hidden="true">VS</div>{% endif %}
+          <figure class="pq-comparison-preview__bike" data-product="{{ side }}">
+            <div class="pq-comparison-preview__media">
+              <img data-image width="1000" height="700" sizes="(max-width: 899px) 42vw, 26vw" alt="" loading="lazy" decoding="async" hidden>
+              <p data-placeholder hidden>Image unavailable</p>
+            </div>
+            <figcaption data-name></figcaption>
+          </figure>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="pq-comparison-preview__analysis">
+      <div class="pq-compare__chart">
+        <svg data-radar viewBox="0 0 440 400" role="img" aria-label="Normalized bike performance scores. Exact values are in the specification table."></svg>
+        <div class="pq-compare__legend"><span data-legend="panquire"></span><span data-legend="competitor"></span></div>
+        <div class="pq-compare__metrics" aria-label="Highlight specifications" data-metrics></div>
+        <p class="pq-compare__chart-note" data-chart-note></p>
+      </div>
+      <div class="pq-comparison-preview__table">
+        <div class="pq-compare__table-title">
+          <h3 id="PreviewSpecs-{{ section.id }}" data-table-title>Spec Showdown</h3>
+          <button type="button" data-reset hidden>Clear highlight</button>
+        </div>
+        <div class="pq-compare__table-scroll" role="region" aria-labelledby="PreviewSpecs-{{ section.id }}" tabindex="0">
+          <table data-differences></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="pq-comparison-preview__footer">
+      <p>{{ section.settings.footer_text | escape }}</p>
+      <a class="pq-button pq-button--secondary" href="{% render 'pq-local-path', url: compare_url %}">{{ section.settings.button | escape }}</a>
+    </div>
+    <p class="visually-hidden" role="status" data-status></p>
+  </section>
+</pq-comparison>
+
+{% schema %}
+{
+  "name": "Comparison preview",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Section label", "default": "Comparison" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Compare Panquire\nwith industry leaders" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Compare the Panquire T-01 with the Sur-Ron Light Bee X. See how they stack up on power, battery capacity, weight, and more before you choose your next bike." },
+    { "type": "textarea", "id": "footer_text", "label": "Footer text", "default": "See the full specification list and explore more electric dirt bike comparisons." },
+    { "type": "text", "id": "button", "label": "Button text", "default": "Compare bikes" }
+  ],
+  "presets": [{ "name": "Comparison preview" }]
+}
+{% endschema %}

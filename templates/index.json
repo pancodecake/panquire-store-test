@@ -82,6 +82,10 @@
       "type": "pq-explore",
       "settings": {}
     },
+    "comparison_preview": {
+      "type": "pq-comparison-preview",
+      "settings": {}
+    },
     "product_list_fa6P9H": {
       "type": "product-list",
       "blocks": {
@@ -356,6 +360,7 @@
     "benefits",
     "holiday_sale",
     "bike_showcase",
+    "comparison_preview",
     "product_list_fa6P9H",
     "customer_reviews",
     "electricDirtBikeGuide"

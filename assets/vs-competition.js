@@ -121,13 +121,13 @@
     image.style.transform = 'translate(' + shiftX + 'px, ' + shiftY + 'px) scale(' + scale + ')';
   }
 
-  function setComparisonImage(image, source) {
+  function setComparisonImage(image, source, sizes = imageSizes) {
     const url = safeUrl(source?.src);
     const srcset = url && source.small && source.medium
       ? [`${safeUrl(source.small)} 400w`, `${safeUrl(source.medium)} 700w`, `${url} 1000w`].join(', ')
       : '';
     if (srcset) {
-      image.sizes = imageSizes;
+      image.sizes = sizes;
       if (image.srcset !== srcset) image.srcset = srcset;
     } else {
       image.removeAttribute('srcset');
@@ -551,12 +551,13 @@
       this.records = { panquire: this.config.products.map(normalize).filter((record) => record.ready !== false), competitor: this.config.competitors.map(normalize).filter((record) => record.ready !== false) };
       this.regionalModels = this.config.regionalTables?.models;
       if (this.regionalModels) {
-        this.records.panquire = Object.entries(this.regionalModels).map(([handle, pairs]) => ({
+        this.records.panquire = Object.entries(this.regionalModels).filter(([, pairs]) => pairs.length).map(([handle, pairs]) => ({
           ...this.records.panquire.find((record) => record.handle === handle),
           handle,
           name: pairs[0].bikes[0].name
         }));
       }
+      const preview = this.hasAttribute('data-comparison-preview');
       this.warmedImages = new Set();
       this.imageObserver = typeof ResizeObserver === 'function'
         ? new ResizeObserver((entries) => entries.forEach(({ target }) => balanceImage(target)))
@@ -564,7 +565,9 @@
       this.selects = {};
       for (const side of ['panquire', 'competitor']) {
         const root = this.querySelector(`[data-selector="${side}"]`);
-        this.selects[side] = new ComparisonSelect(root, this, () => this.handleSelection(side), signal);
+        this.selects[side] = preview
+          ? { value: this.config.defaults[side] }
+          : new ComparisonSelect(root, this, () => this.handleSelection(side), signal);
         const image = this.querySelector(`[data-product="${side}"] [data-image]`);
         image.addEventListener('load', () => balanceImage(image), { signal });
         this.imageObserver?.observe(image);
@@ -573,19 +576,43 @@
           this.querySelector(`[data-product="${side}"] [data-placeholder]`).hidden = false;
         }, { signal });
       }
+      this.addEventListener('click', (event) => {
+        const target = event.target.closest('[data-metric], [data-reset]');
+        if (!target) return;
+        const previousArea = this.area;
+        this.area = target.hasAttribute('data-reset') || this.area === target.dataset.metric ? null : target.dataset.metric;
+        if (preview) {
+          const metric = radarMetrics.find((item) => item.area === this.area);
+          const activeSpec = regionalRadarFields[metric?.key];
+          this.querySelector('[data-reset]').hidden = !metric;
+          this.querySelectorAll('[data-spec]').forEach((row) => row.classList.toggle('is-focused',
+            row.dataset.spec === (this.regionalModels ? activeSpec : metric?.key) ||
+            (!this.regionalModels && this.area === 'power' && row.dataset.spec === 'continuous_motor_power')));
+        } else this.renderTables();
+        this.updateMetricButtons();
+        if (preview && target.hasAttribute('data-reset')) {
+          this.querySelector('button[data-metric=' + previousArea + ']')?.focus();
+        }
+        this.querySelector('[data-status]').textContent = this.area ? `${this.area} specifications highlighted.` : 'Highlight cleared.';
+      }, { signal });
+      if (preview) {
+        this.render(false);
+        const chart = this.querySelector('[data-radar]');
+        if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          this.previewObserver = new IntersectionObserver(([entry], observer) => {
+            if (!entry.isIntersecting) return;
+            chart.classList.add('is-drawn');
+            observer.disconnect();
+          }, { threshold: .25 });
+          this.previewObserver.observe(chart);
+        }
+        return;
+      }
       document.addEventListener('pointerdown', (event) => {
         for (const select of Object.values(this.selects)) if (!select.root.contains(event.target)) select.close();
       }, { signal });
       document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') Object.values(this.selects).forEach((select) => select.close(true));
-      }, { signal });
-      this.addEventListener('click', (event) => {
-        const target = event.target.closest('[data-metric], [data-reset]');
-        if (!target) return;
-        this.area = target.hasAttribute('data-reset') || this.area === target.dataset.metric ? null : target.dataset.metric;
-        this.renderTables();
-        this.updateMetricButtons();
-        this.querySelector('[data-status]').textContent = this.area ? `${this.area} specifications highlighted.` : 'Highlight cleared.';
       }, { signal });
       this.querySelector('details').addEventListener('toggle', () => {
         if (this.querySelector('details').open) this.animateChange(this.querySelector('[data-full-specs]'));
@@ -597,6 +624,7 @@
     disconnectedCallback() {
       this.abort?.abort();
       this.imageObserver?.disconnect();
+      this.previewObserver?.disconnect();
       cancelAnimationFrame(this.radarFrame);
     }
 
@@ -689,11 +717,14 @@
         const product = this.querySelector(`[data-product="${side}"]`);
         const image = product.querySelector('[data-image]');
         const sourceImage = this.comparisonImage(side, this.selects[side].value, record);
-        const hasImage = setComparisonImage(image, sourceImage);
+        const imageSizesOverride = this.hasAttribute('data-comparison-preview') ? image.getAttribute('sizes') : undefined;
+        const hasImage = setComparisonImage(image, sourceImage, imageSizesOverride);
         image.alt = hasImage ? sourceImage.alt || record.name : '';
         image.hidden = !hasImage;
         product.querySelector('[data-placeholder]').hidden = hasImage;
         if (hasImage) balanceImage(image);
+        const name = product.querySelector('[data-name]');
+        if (name) name.textContent = record.name;
         const price = product.querySelector('[data-price]');
         if (price && pair) {
           price.textContent = record.regionalSpecs.price;
@@ -722,8 +753,10 @@
         }
         const legend = this.querySelector(`[data-legend="${side}"]`);
         if (legend) legend.textContent = record.name;
-        product.querySelector('[data-availability]').textContent = pair || this.hasSpecifications(record) ? '' : 'Specifications coming soon';
-        if (pair) product.querySelector('.pq-compare__pill').hidden = (!price || price.hidden) && (!source || source.hidden);
+        const availability = product.querySelector('[data-availability]');
+        if (availability) availability.textContent = pair || this.hasSpecifications(record) ? '' : 'Specifications coming soon';
+        const pill = product.querySelector('.pq-compare__pill');
+        if (pair && pill) pill.hidden = (!price || price.hidden) && (!source || source.hidden);
       }
       this.renderTables();
       this.renderRadar(animate);
@@ -759,9 +792,10 @@
         const records = [left, right].map((bike) => regionalTableRecord(bike, this.config.regionalCurrency));
         const showdown = regionalColumns(regionalShowdown, bikes).map(([key, label, comparisonMode]) => ({ key, label, comparisonMode }));
         const details = regionalColumns(regionalDetails, bikes).map(([key, label, group]) => ({ key, label, group }));
-        const fullTable = this.querySelector('[data-full-specs]');
-        const disclosure = fullTable.closest('details');
         this.fillTable(this.querySelector('[data-differences]'), showdown, true, records, activeSpec);
+        const fullTable = this.querySelector('[data-full-specs]');
+        if (!fullTable) return;
+        const disclosure = fullTable.closest('details');
         this.fillTable(fullTable, details, false, records, activeSpec);
         disclosure.hidden = !details.length;
         if (details.some((spec) => spec.key === activeSpec)) disclosure.open = true;
@@ -770,7 +804,8 @@
       const present = this.sharedSpecifications();
       const rows = showdownSpecs(present);
       this.fillTable(this.querySelector('[data-differences]'), rows, true);
-      this.fillTable(this.querySelector('[data-full-specs]'), present, false);
+      const fullTable = this.querySelector('[data-full-specs]');
+      if (fullTable) this.fillTable(fullTable, present, false);
     }
 
     fillTable(table, rows, margins, records = [this.selected.panquire, this.selected.competitor], activeSpec) {
@@ -859,7 +894,9 @@
       const previous = this.radarScores || target;
       this.radarScores = target;
       svg.replaceChildren(svgElement('title', {}, `${this.selected.panquire.name} vs ${this.selected.competitor.name}`));
-      svg.setAttribute('viewBox', metrics.length < 3 ? '0 0 440 230' : '0 0 440 400');
+      const chartHeight = metrics.length < 3 ? 230 : 400;
+      const preview = this.hasAttribute('data-comparison-preview');
+      svg.setAttribute('viewBox', preview && metrics.length >= 3 ? '0 18 440 330' : ["0 0 440", chartHeight].join(" "));
       if (metrics.length < 3) {
         if (!metrics.length) svg.append(svgElement('text', { x: 220, y: 115, 'text-anchor': 'middle', class: 'pq-compare__chart-empty' }, 'No shared numeric showdown data'));
         metrics.forEach((metric, index) => {
@@ -890,7 +927,7 @@
               const from = previous[side]?.[metric.area] ?? value;
               return point(index, from + (value - from) * progress, metrics.length);
             });
-            const nodes = [svgElement('polygon', { points: positions.map((position) => position.join(',')).join(' '), class: `pq-compare__radar-area pq-compare__radar-area--${side}` })];
+            const nodes = [svgElement('polygon', { points: positions.map((position) => position.join(',')).join(' '), class: `pq-compare__radar-area pq-compare__radar-area--${side}`, pathLength: 1 })];
             positions.forEach((position, index) => {
               const corner = svgElement('rect', {
                 x: position[0] - 6, y: position[1] - 6, width: 12, height: 12,

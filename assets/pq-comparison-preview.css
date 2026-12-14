@@ -1,0 +1,172 @@
+.pq-comparison-preview {
+  padding-block: clamp(32px, 4vw, 64px);
+}
+.pq-comparison-preview__top,
+.pq-comparison-preview__analysis,
+.pq-comparison-preview__footer {
+  display: grid;
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+}
+.pq-comparison-preview__top {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+}
+.pq-comparison-preview .pq-comparison-preview__label {
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-block-end: 16px;
+}
+.pq-comparison-preview h2.heading-gold {
+  font-size: clamp(28px, 3.3vw, 52px);
+  font-weight: 850;
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  text-wrap: initial;
+}
+.pq-comparison-preview__description,
+.pq-comparison-preview__footer p {
+  color: var(--pq-muted);
+  font-size: clamp(15px, 1.4vw, 20px);
+}
+.pq-comparison-preview .pq-comparison-preview__description { margin-block-start: 18px; }
+.pq-comparison-preview__bikes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(24px, 4vw, 60px) minmax(0, 1fr);
+  gap: clamp(5px, 1vw, 14px);
+}
+.pq-comparison-preview__bike,
+.pq-comparison-preview__table {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 18px;
+  background: var(--pq-surface);
+}
+.pq-comparison-preview__bike {
+  display: grid;
+  align-content: start;
+  overflow: hidden;
+  text-align: center;
+}
+.pq-comparison-preview__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 1.32;
+  padding: 4%;
+  background: radial-gradient(ellipse at 50% 86%, var(--pq-line), transparent 65%);
+}
+.pq-comparison-preview__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.pq-comparison-preview__media p { color: var(--pq-muted); }
+.pq-comparison-preview__bike figcaption {
+  padding: 0 8px 14px;
+  color: var(--pq-accent);
+  font-size: clamp(13px, 1.6vw, 24px);
+  line-height: 1.2;
+  font-weight: 800;
+}
+.pq-comparison-preview__bike[data-product="competitor"] figcaption {
+  color: color-mix(in srgb, var(--color-comparison-secondary) 83%, var(--pq-text));
+}
+.pq-comparison-preview__versus {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  place-items: center;
+  gap: 10px;
+  padding-block: 65% 40%;
+  font-size: clamp(14px, 2vw, 30px);
+  font-weight: 850;
+}
+.pq-comparison-preview__versus::before,
+.pq-comparison-preview__versus::after {
+  content: '';
+  width: 1px;
+  height: 100%;
+  background: var(--gradient-gold);
+}
+.pq-comparison-preview__analysis {
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1fr);
+  position: relative;
+  margin-block: 36px;
+  padding-block-start: 36px;
+  border-top: 1px solid var(--color-border-strong);
+}
+.pq-comparison-preview__analysis::before {
+  content: '';
+  position: absolute;
+  inset: -1px auto auto 5%;
+  width: 52px;
+  height: 2px;
+  background: var(--gradient-gold);
+}
+.pq-comparison-preview .pq-compare__chart { width: min(100%, 480px); margin-inline: auto; }
+.pq-comparison-preview .pq-compare__legend { margin-block-start: 0; }
+.pq-comparison-preview__table { overflow: hidden; padding: clamp(8px, 1.3vw, 20px); }
+.pq-comparison-preview .pq-compare__table-title { padding: 3px 6px 12px; }
+.pq-comparison-preview .pq-compare__table-title h3 { font-size: clamp(17px, 1.75vw, 26px); }
+.pq-comparison-preview .pq-compare__table-title button { min-height: 26px; }
+.pq-comparison-preview table { min-width: 0; font-size: clamp(12px, 1.1vw, 16px); }
+.pq-comparison-preview thead th { font-size: .9em; }
+.pq-comparison-preview tbody th { width: auto; }
+.pq-comparison-preview th, .pq-comparison-preview td { padding: 10px 8px; }
+.pq-comparison-preview tr > :is(:first-child, :last-child) { padding-inline: 8px; }
+.pq-comparison-preview tr.is-focused :is(th, td) {
+  box-shadow: inset 0 -1px var(--color-border-accent);
+}
+.pq-comparison-preview__footer {
+  grid-template-columns: 1fr auto;
+  padding-block-start: 26px;
+  border-top: 1px solid var(--color-border-strong);
+}
+.pq-comparison-preview .pq-comparison-preview__footer .pq-button {
+  border-color: var(--pq-accent);
+  background: transparent;
+  color: var(--color-gold-light) !important;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.pq-comparison-preview .pq-comparison-preview__footer .pq-button:hover {
+  background: var(--pq-surface);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pq-comparison-preview__bike { transition: transform var(--pq-motion-base) var(--pq-ease-out); }
+  .pq-comparison-preview__bike:hover { transform: translateY(-3px); }
+  .pq-comparison-preview__footer .pq-button:hover { transform: translateY(-2px); }
+  .pq-comparison-preview [data-spec] { transition: background-color var(--pq-motion-base) ease; }
+  .pq-comparison-preview .is-drawn .pq-compare__radar-area {
+    animation: pq-compare-preview-draw 650ms var(--pq-ease-out) both;
+  }
+  @keyframes pq-compare-preview-draw {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; fill-opacity: 1; }
+  }
+  @supports (animation-timeline: view()) {
+    .pq-comparison-preview__bikes {
+      animation: pq-compare-preview-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+    @keyframes pq-compare-preview-enter {
+      from { opacity: .5; transform: translateY(14px); }
+    }
+  }
+}
+@media (max-width: 899px) {
+  .pq-comparison-preview__top,
+  .pq-comparison-preview__analysis { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .pq-comparison-preview__footer { grid-template-columns: 1fr; justify-items: start; }
+  .pq-comparison-preview table { table-layout: fixed; font-size: 12px; }
+  .pq-comparison-preview tr > :is(th, td) { padding-inline: 5px; }
+  .pq-comparison-preview .pq-compare__delta { white-space: normal; padding-inline: 5px; }
+}
