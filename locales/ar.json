@@ -409,6 +409,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "قوة الذروة",
+      "speed": "السرعة القصوى",
+      "range": "النطاق البيئي",
+      "weight": "وزن الدراجة",
+      "load": "الحمل الأقصى",
+      "nfc-smart-key-fobs": "NFC مفتاح ذكي",
+      "m25-connector": "M25 موصل هجين مقاوم للماء",
+      "ignition-keys": "مفاتيح الإشعال الميكانيكية",
+      "battery-charger": "شاحن بطارية",
+      "charging-connector": "موصل الشحن",
+      "hex-key-set": "مجموعة أدوات مفتاح سداسية متري",
+      "battery": "بطارية ليثيوم أيون",
+      "battery_label": "بطارية",
+      "accessories": "الملحقات المتضمنة"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "انضم إلينا ، لأننا سنركب مسافة بعيدة",
       "facebook_opens_in_a_new_tab": "Facebook - يفتح في علامة تبويب جديدة",

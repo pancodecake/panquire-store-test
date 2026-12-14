@@ -395,6 +395,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "Konična moč",
+      "speed": "Največja hitrost",
+      "range": "Eko obseg",
+      "weight": "Teža kolesa",
+      "load": "Največja obremenitev",
+      "nfc-smart-key-fobs": "Pametni obeski za ključe NFC",
+      "m25-connector": "Vodoodporen hibridni konektor M25",
+      "ignition-keys": "Mehanski ključi za vžig",
+      "battery-charger": "Polnilec baterij",
+      "charging-connector": "Priključek za polnjenje",
+      "hex-key-set": "Komplet orodij za metrične šestrobne ključe",
+      "battery": "Litij-ionska baterija",
+      "battery_label": "Baterija",
+      "accessories": "Priloženi dodatki"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Pridruži se nam, saj se bomo peljali daleč",
       "facebook_opens_in_a_new_tab": "Facebook — odpre se v novem zavihku",

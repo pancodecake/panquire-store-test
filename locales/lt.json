@@ -395,6 +395,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "Didžiausia galia",
+      "speed": "Didžiausias greitis",
+      "range": "Ekologinis diapazonas",
+      "weight": "Dviračio svoris",
+      "load": "Maksimali apkrova",
+      "nfc-smart-key-fobs": "NFC išmanieji raktų pakabukai",
+      "m25-connector": "M25 vandeniui atspari hibridinė jungtis",
+      "ignition-keys": "Mechaniniai uždegimo rakteliai",
+      "battery-charger": "Akumuliatoriaus įkroviklis",
+      "charging-connector": "Įkrovimo jungtis",
+      "hex-key-set": "Metrinių šešiakampių raktų įrankių rinkinys",
+      "battery": "Ličio jonų baterija",
+      "battery_label": "Baterija",
+      "accessories": "Pridedami priedai"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Prisijunk prie mūsų, nes važiuosime toli",
       "facebook_opens_in_a_new_tab": "Facebook – atsidaro naujame skirtuke",

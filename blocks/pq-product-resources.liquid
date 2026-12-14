@@ -1,0 +1,60 @@
+{% liquid
+  assign model_handles = 't-01,t-02,t-03' | split: ','
+  assign product_handle = closest.product.handle
+  assign terms_url = pages.tos.url | default: shop.terms_of_service.url
+  assign warranty_url = block.settings.warranty_link
+  if warranty_url == blank and pages.tos.url != blank
+    assign warranty_url = pages.tos.url | append: '#warranty'
+  endif
+  assign shipping_url = block.settings.shipping_link | default: shop.shipping_policy.url
+  assign returns_url = block.settings.returns_link | default: shop.refund_policy.url
+%}
+<div class="pq-product-resources" {{ block.shopify_attributes }}>
+  {% if shop.enabled_payment_types.size > 0 %}
+    <div class="pq-product-resources__payments">
+      <span class="pq-product-resources__payment-label">{{ 'blocks.payment_methods' | t }}</span>
+      <ul class="pq-product-resources__payment-list" role="list">
+        {% for payment in shop.enabled_payment_types %}
+          <li>{{ payment | payment_type_svg_tag: class: 'pq-payment-methods__icon' }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+  {% if block.settings.show_accessories and model_handles contains product_handle %}
+    <details class="pq-product-resources__accessories">
+      <summary>{{ 'panquire.product_information.accessories' | t }}</summary>
+      <ul role="list">
+        {% assign accessories = 'nfc-smart-key-fobs,m25-connector,ignition-keys,battery-charger,charging-connector,hex-key-set,battery' | split: ',' %}
+        {% for accessory in accessories %}
+          {% assign image = 'pq-accessory-' | append: accessory | append: '.webp' %}
+          {% assign label = 'panquire.product_information.' | append: accessory %}
+          <li>
+            {{ image | asset_url | image_tag: width: 72, height: 72, alt: '', loading: 'lazy' }}
+            <span>{{ label | t }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endif %}
+  {% if shipping_url != blank or returns_url != blank or warranty_url != blank or terms_url != blank %}
+    <ul class="pq-product-resources__links" role="list">
+      {% if shipping_url != blank %}<li><a href="{% render 'pq-local-path', url: shipping_url %}">{{ 'panquire.storefront.shipping_policy' | t }}</a></li>{% endif %}
+      {% if returns_url != blank %}<li><a href="{% render 'pq-local-path', url: returns_url %}">{{ 'panquire.storefront.returns_refunds' | t }}</a></li>{% endif %}
+      {% if warranty_url != blank %}<li><a href="{% render 'pq-local-path', url: warranty_url %}">{{ 'panquire.storefront.warranty_policy' | t }}</a></li>{% endif %}
+      {% if terms_url != blank %}<li><a href="{% render 'pq-local-path', url: terms_url %}">{{ 'panquire.terms' | t }}</a></li>{% endif %}
+    </ul>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Purchase information",
+  "settings": [
+    { "type": "checkbox", "id": "show_accessories", "label": "Show Panquire model accessories", "default": true },
+    { "type": "url", "id": "shipping_link", "label": "Shipping policy override" },
+    { "type": "url", "id": "returns_link", "label": "Returns policy override" },
+    { "type": "url", "id": "warranty_link", "label": "Warranty policy" }
+  ],
+  "presets": [{ "name": "Purchase information" }]
+}
+{% endschema %}

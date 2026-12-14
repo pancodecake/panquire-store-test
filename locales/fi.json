@@ -381,6 +381,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "Huipputeho",
+      "speed": "Huippunopeus",
+      "range": "Eko valikoima",
+      "weight": "Pyörän paino",
+      "load": "Max kuormitus",
+      "nfc-smart-key-fobs": "NFC Älykkäät avaimenperät",
+      "m25-connector": "M25 vedenpitävä hybridiliitin",
+      "ignition-keys": "Mekaaniset virta-avaimet",
+      "battery-charger": "Akkulaturi",
+      "charging-connector": "Latausliitin",
+      "hex-key-set": "Metric kuusioavain työkalusarja",
+      "battery": "Lithium-Ion-akku",
+      "battery_label": "Akku",
+      "accessories": "Mukana tarvikkeet"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Liity joukkoomme, sillä ratsastamme pitkälle",
       "facebook_opens_in_a_new_tab": "Facebook — avautuu uuteen välilehteen",

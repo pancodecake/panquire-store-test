@@ -381,6 +381,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "kekuatan puncak",
+      "speed": "Kecepatan tertinggi",
+      "range": "Rentang Lingkungan",
+      "weight": "Berat sepeda",
+      "load": "beban maks",
+      "nfc-smart-key-fobs": "Fob Kunci Pintar NFC",
+      "m25-connector": "Konektor Hibrida Tahan Air M25",
+      "ignition-keys": "Kunci pengapian mekanis",
+      "battery-charger": "Pengisi baterai",
+      "charging-connector": "konektor pengisian",
+      "hex-key-set": "Set alat kunci hex metrik",
+      "battery": "Baterai lithium-ion",
+      "battery_label": "Baterai",
+      "accessories": "aksesoris yang disertakan"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "bergabunglah dengan kami, karena kami akan berkendara jauh",
       "facebook_opens_in_a_new_tab": "Facebook — Terbuka di tab baru",

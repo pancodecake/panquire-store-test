@@ -395,6 +395,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "שיא כוח",
+      "speed": "מהירות מרבית",
+      "range": "טווח אקו",
+      "weight": "משקל אופניים",
+      "load": "עומס מקסימלי",
+      "nfc-smart-key-fobs": "שלבי מפתח חכמים NFC",
+      "m25-connector": "מחבר היברידי עמיד למים M25",
+      "ignition-keys": "מפתחות הצתה מכניים",
+      "battery-charger": "מטען סוללה",
+      "charging-connector": "מחבר טעינה",
+      "hex-key-set": "סט כלים מטרי משושה",
+      "battery": "סוללת ליתיום-יון",
+      "battery_label": "סוללה",
+      "accessories": "אביזרים כלולים"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "הצטרפו אלינו, כי אנחנו נרכב רחוק",
       "facebook_opens_in_a_new_tab": "Facebook - נפתח בכרטיסייה חדשה",

@@ -388,6 +388,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "Peak power",
+      "speed": "Top speed",
+      "range": "Eco range",
+      "weight": "Bike weight",
+      "load": "Max load",
+      "nfc-smart-key-fobs": "NFC Smart Key Fobs",
+      "m25-connector": "M25 Waterproof Hybrid Connector",
+      "ignition-keys": "Mechanical Ignition Keys",
+      "battery-charger": "Battery Charger",
+      "charging-connector": "Charging Connector",
+      "hex-key-set": "Metric Hex-Key Tool Set",
+      "battery": "Lithium-Ion Battery",
+      "battery_label": "Battery",
+      "accessories": "Included Accessories"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Join us, because we will be riding far",
       "facebook_opens_in_a_new_tab": "Facebook — opens in a new tab",

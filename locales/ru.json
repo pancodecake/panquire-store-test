@@ -395,6 +395,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "Пиковая мощность",
+      "speed": "Максимальная скорость",
+      "range": "Эко-диапазон",
+      "weight": "Вес велосипеда",
+      "load": "Максимальная нагрузка",
+      "nfc-smart-key-fobs": "Смарт-брелки NFC",
+      "m25-connector": "M25 водонепроницаемый гибридный разъем",
+      "ignition-keys": "Механические ключи зажигания",
+      "battery-charger": "Зарядное устройство",
+      "charging-connector": "Разъем для зарядки",
+      "hex-key-set": "Метрический набор инструментов с шестигранной клавишей",
+      "battery": "Литий-ионная батарея",
+      "battery_label": "Аккумулятор",
+      "accessories": "В комплекте аксессуары"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Присоединяйтесь к нам, потому что мы будем ехать далеко",
       "facebook_opens_in_a_new_tab": "Facebook — открывается в новой вкладке",

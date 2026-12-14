@@ -381,6 +381,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "Spitzenleistung",
+      "speed": "Höchstgeschwindigkeit",
+      "range": "Öko-Bereich",
+      "weight": "Fahrradgewicht",
+      "load": "Maximale Last",
+      "nfc-smart-key-fobs": "NFC Intelligente Schlüsselanhänger",
+      "m25-connector": "Wasserdichter M25-Hybridstecker",
+      "ignition-keys": "Mechanische Zündschlüssel",
+      "battery-charger": "Akkuladegerät",
+      "charging-connector": "Ladeanschluss",
+      "hex-key-set": "metrischer Sechskantschlüssel-Werkzeugsatz",
+      "battery": "Lithium-Ionen-Akku",
+      "battery_label": "Batterie",
+      "accessories": "Mitgeliefertes Zubehör"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Mach mit, weil wir weit fahren werden",
       "facebook_opens_in_a_new_tab": "Facebook - wird in einem neuen Tab geöffnet",

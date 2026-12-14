@@ -1,0 +1,73 @@
+{% doc %}
+  Renders a compact overview of Panquire model specifications.
+  @param {product} product - Current Shopify product.
+{% enddoc %}
+{%- liquid
+  assign comparison = product.metafields.comparison
+  capture fallback
+    render 'pq-model-data', model: product.handle, field: 'rows'
+  endcapture
+  assign additional = product.metafields.panquire.specification_additions.value
+  assign rows = fallback | append: '<br />' | append: additional | newline_to_br | split: '<br />'
+  for row in rows
+    assign cells = row | strip | split: '|'
+    case cells[1]
+      when 'Battery voltage'
+        assign voltage = cells[2]
+      when 'Battery capacity'
+        assign capacity = cells[2]
+      when 'Peak motor power'
+        assign power = cells[2]
+      when 'Maximum speed'
+        assign speed = cells[2]
+      when 'Range — Eco mode'
+        assign range = cells[2]
+      when 'Net weight'
+        assign weight = cells[2]
+      when 'Bike weight'
+        assign weight = weight | default: cells[2]
+      when 'Max load'
+        assign load = cells[2]
+    endcase
+  endfor
+  assign voltage = comparison.battery_voltage_display.value | default: voltage
+  assign capacity = comparison.battery_capacity_display.value | default: capacity
+  assign battery = voltage
+  if capacity != blank
+    if battery != blank
+      assign battery = battery | append: ' / '
+    endif
+    assign battery = battery | append: capacity
+  endif
+  assign fields = 'battery,power,speed,range,weight,load' | split: ','
+-%}
+{% capture items %}
+  {% for field in fields %}
+    {% liquid
+      case field
+        when 'battery'
+          assign value = battery
+        when 'power'
+          assign value = comparison.peak_motor_power_display.value | default: power
+        when 'speed'
+          assign value = comparison.maximum_speed_display.value | default: speed
+        when 'range'
+          assign value = comparison.claimed_range_display.value | default: range
+        when 'weight'
+          assign value = comparison.net_weight_display.value | default: comparison.bike_weight_display.value | default: weight
+        when 'load'
+          assign value = comparison.maximum_load_display.value | default: load
+      endcase
+      assign label = 'panquire.product_information.' | append: field
+      if field == 'battery'
+        assign label = 'panquire.product_information.battery_label'
+      endif
+    %}
+    {% if value != blank %}
+      <div><dt>{{ label | t }}</dt><dd>{{ value | escape }}</dd></div>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% if items != blank %}
+  <dl class="pq-product-facts">{{ items }}</dl>
+{% endif %}

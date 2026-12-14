@@ -395,6 +395,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "moc szczytowa",
+      "speed": "Prędkość maksymalna",
+      "range": "Zakres eko",
+      "weight": "Waga roweru",
+      "load": "Maksymalne obciążenie",
+      "nfc-smart-key-fobs": "Inteligentne breloczki NFC",
+      "m25-connector": "Złącze hybrydowe M25",
+      "ignition-keys": "Mechaniczne klucze zapłonowe",
+      "battery-charger": "Ładowarka",
+      "charging-connector": "Złącze ładowania",
+      "hex-key-set": "Zestaw narzędzi Hex-Key metryczny",
+      "battery": "Bateria litowo-jonowa",
+      "battery_label": "Bateria",
+      "accessories": "Dołączone akcesoria"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Dołącz do nas, bo będziemy jechać daleko",
       "facebook_opens_in_a_new_tab": "Facebook — otwiera się w nowej karcie",

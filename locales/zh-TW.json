@@ -381,6 +381,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "峰值功率",
+      "speed": "最高時速",
+      "range": "生態系列",
+      "weight": "自行車重量",
+      "load": "最大負載",
+      "nfc-smart-key-fobs": "NFC 智慧鑰匙扣",
+      "m25-connector": "M25 防水混合連接器",
+      "ignition-keys": "機械點火鑰匙",
+      "battery-charger": "電池充電器",
+      "charging-connector": "充電介面",
+      "hex-key-set": "公制六角扳手工具組",
+      "battery": "鋰離子電池",
+      "battery_label": "電池",
+      "accessories": "隨附配件"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "加入我們，因為我們將馳騁遠方",
       "facebook_opens_in_a_new_tab": "Facebook — 在新分頁中開啟",

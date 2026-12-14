@@ -395,6 +395,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "Špičkový výkon",
+      "speed": "Nejvyšší rychlost",
+      "range": "Ekologická řada",
+      "weight": "Hmotnost kola",
+      "load": "Maximální zatížení",
+      "nfc-smart-key-fobs": "Chytré klíčenky NFC",
+      "m25-connector": "Vodotěsný hybridní konektor M25",
+      "ignition-keys": "Mechanické klíče zapalování",
+      "battery-charger": "Nabíječka baterií",
+      "charging-connector": "Nabíjecí konektor",
+      "hex-key-set": "Sada metrických šestihranných klíčů",
+      "battery": "Lithium-iontová baterie",
+      "battery_label": "Baterie",
+      "accessories": "Zahrnuté příslušenství"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Přidejte se k nám, protože pojedeme daleko",
       "facebook_opens_in_a_new_tab": "Facebook — otevře se na nové kartě",

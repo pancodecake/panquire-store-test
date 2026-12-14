@@ -381,6 +381,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "ピークパワー",
+      "speed": "最高速度",
+      "range": "エコレンジ",
+      "weight": "自転車の重量",
+      "load": "最大負荷",
+      "nfc-smart-key-fobs": "NFC スマート キー フォブ",
+      "m25-connector": "M25 防水ハイブリッド コネクタ",
+      "ignition-keys": "メカニカル イグニッション キー",
+      "battery-charger": "充電器",
+      "charging-connector": "充電コネクタ",
+      "hex-key-set": "メトリックの 16 進キー ツール セット",
+      "battery": "リチウムイオン電池",
+      "battery_label": "電池",
+      "accessories": "付属品"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "私たちは遠くに乗るので、私たちに参加してください",
       "facebook_opens_in_a_new_tab": "Facebook — 新しいタブで開きます",

@@ -381,6 +381,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "峰值功率",
+      "speed": "最高速度",
+      "range": "生态范围",
+      "weight": "自行车重量",
+      "load": "最大负载",
+      "nfc-smart-key-fobs": "NFC 智能钥匙扣",
+      "m25-connector": "M25 防水混合连接器",
+      "ignition-keys": "机械点火钥匙",
+      "battery-charger": "电池充电器",
+      "charging-connector": "充电连接器",
+      "hex-key-set": "公制十六进制工具集",
+      "battery": "锂离子电池",
+      "battery_label": "电池",
+      "accessories": "包括配件"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "加入我们，因为我们会骑得更远",
       "facebook_opens_in_a_new_tab": "Facebook — 在新标签中打开",

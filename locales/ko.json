@@ -381,6 +381,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "피크 전력",
+      "speed": "최고속도",
+      "range": "에코 범위",
+      "weight": "자전거 무게",
+      "load": "최대 부하",
+      "nfc-smart-key-fobs": "NFC 스마트 키 고리",
+      "m25-connector": "M25 방수 하이브리드 커넥터",
+      "ignition-keys": "기계식 점화 키",
+      "battery-charger": "배터리 충전기",
+      "charging-connector": "충전 커넥터",
+      "hex-key-set": "미터법 육각 키 도구 세트",
+      "battery": "리튬 이온 배터리",
+      "battery_label": "배터리",
+      "accessories": "포함된 액세서리"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "우리는 멀리 탈 것이기 때문에 우리와 함께하십시오",
       "facebook_opens_in_a_new_tab": "Facebook — 새 탭에서 열립니다",

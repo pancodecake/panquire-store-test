@@ -381,6 +381,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "Topkraft",
+      "speed": "Topfart",
+      "range": "Øko-sortiment",
+      "weight": "Cykelvægt",
+      "load": "Max belastning",
+      "nfc-smart-key-fobs": "NFC Smart nøgleringe",
+      "m25-connector": "M25 Vandtæt hybridstik",
+      "ignition-keys": "Mekaniske tændingsnøgler",
+      "battery-charger": "Batterioplader",
+      "charging-connector": "Opladningsstik",
+      "hex-key-set": "Metrisk sekskantnøgle værktøjssæt",
+      "battery": "Lithium-ion batteri",
+      "battery_label": "Batteri",
+      "accessories": "Inkluderet tilbehør"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Vær med, for vi kommer til at ride langt",
       "facebook_opens_in_a_new_tab": "Facebook — åbner i en ny fane",

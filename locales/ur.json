@@ -381,6 +381,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "زیادہ سے زیادہ طاقت",
+      "speed": "زیادہ سے زیادہ رفتار",
+      "range": "Eco موڈ کی رینج",
+      "weight": "بائیک کا وزن",
+      "load": "زیادہ سے زیادہ بوجھ",
+      "nfc-smart-key-fobs": "NFC اسمارٹ کی فوبس",
+      "m25-connector": "M25 واٹر پروف ہائبرڈ کنیکٹر",
+      "ignition-keys": "مکینیکل اگنیشن کیز",
+      "battery-charger": "بیٹری چارجر",
+      "charging-connector": "چارج کرنے والا کنیکٹر",
+      "hex-key-set": "میٹرک ہیکس کلیدی ٹول سیٹ",
+      "battery": "لتیم آئن بیٹری",
+      "battery_label": "بیٹری",
+      "accessories": "شامل لوازمات"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "ہمارے ساتھ شامل ہوں، کیونکہ ہم دور تک سوار ہوں گے۔",
       "facebook_opens_in_a_new_tab": "Facebook — ایک نئے ٹیب میں کھلتا ہے۔",

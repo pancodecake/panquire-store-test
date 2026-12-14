@@ -381,6 +381,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "Toppeffekt",
+      "speed": "Toppfart",
+      "range": "Øko-serie",
+      "weight": "Sykkelvekt",
+      "load": "Maks belastning",
+      "nfc-smart-key-fobs": "NFC Smart nøkkelbrikker",
+      "m25-connector": "M25 vanntett hybridkontakt",
+      "ignition-keys": "Mekaniske tenningsnøkler",
+      "battery-charger": "Batterilader",
+      "charging-connector": "Ladekontakt",
+      "hex-key-set": "Metrisk sekskantnøkkelverktøysett",
+      "battery": "Litium-ion batteri",
+      "battery_label": "Batteri",
+      "accessories": "Inkludert tilbehør"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Bli med oss, for vi skal sykle langt",
       "facebook_opens_in_a_new_tab": "Facebook — åpnes i en ny fane",

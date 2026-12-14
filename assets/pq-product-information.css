@@ -1,0 +1,111 @@
+.pq-product-information .product-details {
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+
+.pq-product-information .product-details h1 {
+  color: var(--color-heading-accent);
+  font-family: var(--pq-heading-font);
+  font-size: clamp(28px, 3.1vw, 50px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  text-wrap: pretty;
+}
+
+.pq-product-information .product-details product-price [ref="priceContainer"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pq-product-information .product-details product-price .price {
+  font-size: clamp(24px, 2.35vw, 36px);
+  font-weight: 800;
+}
+
+.pq-product-information .product-details .compare-at-price {
+  color: var(--color-text-secondary);
+}
+
+.pq-product-information :is(.pq-product-discount, .pq-product-availability) {
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: .2em .7em;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: .875rem;
+}
+
+.pq-product-information .pq-product-discount {
+  border-color: var(--color-border-accent);
+  color: var(--color-text-accent);
+}
+
+.pq-product-information .product-details .add-to-cart-button:not(:disabled) {
+  border-radius: 999px;
+  background: var(--gradient-gold);
+  color: var(--color-text-on-gold);
+}
+
+.pq-product-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: .65rem;
+  margin: 1rem 0 0;
+}
+
+.pq-product-facts > div {
+  min-width: 0;
+  padding: .65rem .85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.pq-product-facts dt { color: var(--color-text-secondary); font-size: .875rem; }
+.pq-product-facts dd { margin: .2rem 0 0; color: var(--color-text-primary); font-weight: 750; }
+
+.pq-product-resources {
+  display: grid;
+  gap: .85rem;
+  width: 100%;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.pq-product-resources__payments { display: grid; gap: .45rem; }
+.pq-product-resources__payment-label { font-size: .875rem; }
+.pq-product-resources__payment-list svg { display: block; width: 38px; height: auto; }
+
+.pq-product-resources__accessories {
+  padding-inline: .85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.pq-product-resources__accessories summary {
+  min-height: 44px;
+  padding-block: .65rem;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+.pq-product-resources :is(.pq-product-resources__accessories ul, .pq-product-resources__links, .pq-product-resources__payment-list) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pq-product-resources__accessories ul { padding-block-end: .85rem !important; }
+.pq-product-resources__accessories li { display: flex; align-items: center; gap: .5rem; flex: 1 1 9rem; }
+.pq-product-resources__accessories img { display: block; width: 52px; height: 52px; object-fit: contain; }
+.pq-product-resources__links a { color: inherit; text-underline-offset: .2em; }

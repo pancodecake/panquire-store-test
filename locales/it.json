@@ -388,6 +388,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "Potenza di picco",
+      "speed": "Velocità massima",
+      "range": "Gamma eco",
+      "weight": "Peso della bici",
+      "load": "Carico massimo",
+      "nfc-smart-key-fobs": "Fob chiave intelligenti NFC",
+      "m25-connector": "Connettore ibrido impermeabile M25",
+      "ignition-keys": "Chiavi di accensione meccaniche",
+      "battery-charger": "Caricabatterie",
+      "charging-connector": "Connettore di ricarica",
+      "hex-key-set": "Set di strumenti per chiavi esagonali metriche",
+      "battery": "Batteria agli ioni di litio",
+      "battery_label": "La batteria",
+      "accessories": "Accessori inclusi"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Unisciti a noi, perché andremo lontano",
       "facebook_opens_in_a_new_tab": "Facebook: si apre in una nuova scheda",

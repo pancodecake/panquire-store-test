@@ -388,6 +388,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "Putere de vârf",
+      "speed": "Viteza maxima",
+      "range": "Gama Eco",
+      "weight": "Greutatea bicicletei",
+      "load": "Sarcina maximă",
+      "nfc-smart-key-fobs": "chei inteligente NFC",
+      "m25-connector": "Conector hibrid rezistent la apă M25",
+      "ignition-keys": "Chei mecanice de contact",
+      "battery-charger": "Încărcător de baterie",
+      "charging-connector": "Conector de încărcare",
+      "hex-key-set": "Set de instrumente cu cheie hexagonală metrică",
+      "battery": "baterie litiu-ion",
+      "battery_label": "Baterie",
+      "accessories": "Accesorii incluse"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Alăturați-vă nouă, pentru că vom merge departe",
       "facebook_opens_in_a_new_tab": "Facebook — Se deschide într-o filă nouă",

@@ -381,6 +381,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "พลังสูงสุด",
+      "speed": "ความเร็วสูงสุด",
+      "range": "ช่วงอีโค",
+      "weight": "น้ำหนักจักรยาน",
+      "load": "โหลดสูงสุด",
+      "nfc-smart-key-fobs": "NFC พวงกุญแจอัจฉริยะ",
+      "m25-connector": "M25 ขั้วต่อไฮบริดกันน้ำ",
+      "ignition-keys": "กุญแจจุดระเบิดแบบกลไก",
+      "battery-charger": "เครื่องชาร์จแบตเตอรี่",
+      "charging-connector": "ขั้วต่อการชาร์จ",
+      "hex-key-set": "ชุดเครื่องมือประแจหกเหลี่ยมเมตริก",
+      "battery": "แบตเตอรี่ลิเธียมไอออน",
+      "battery_label": "แบตเตอรี่",
+      "accessories": "อุปกรณ์เสริมที่รวมอยู่"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "มาร่วมกับเราเพราะเราจะขี่ไปไกล",
       "facebook_opens_in_a_new_tab": "Facebook — เปิดในแท็บใหม่",

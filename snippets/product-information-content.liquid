@@ -11,6 +11,8 @@
   @param {string} product_details - Captured HTML for the product details block
   @param {string} additional_blocks - Captured HTML for additional section blocks
 
+  @param {boolean} [panquire_product_page] - Apply the primary product page presentation.
+
   @example
   {% capture media_gallery %}
     {% content_for 'block', type: '_product-media-gallery', id: 'media-gallery', closest.product: product %}
@@ -86,7 +88,7 @@
   class="section-background{% if settings.background_color != blank %} color-custom-{{ section_id }}{% endif %}"
 ></div>
 <div
-  class="product-information section section--{{ content_width }} spacing-style{% if settings.background_color != blank %} color-custom-{{ section_id }}{% endif %} relative"
+  class="product-information{% if panquire_product_page %} pq-product-information{% endif %} section section--{{ content_width }} spacing-style{% if settings.background_color != blank %} color-custom-{{ section_id }}{% endif %} relative"
   style="{% render 'spacing-style', settings: settings %} --gap: {{ settings.gap }}px;"
   data-testid="product-information"
 >
@@ -108,6 +110,9 @@
         data-testid="product-information-media"
       >
         {{ media_gallery }}
+        {% if panquire_product_page %}
+          {% render 'pq-product-facts', product: product %}
+        {% endif %}
       </div>
     {% endcapture %}
 

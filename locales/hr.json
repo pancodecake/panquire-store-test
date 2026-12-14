@@ -388,6 +388,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "Vršna snaga",
+      "speed": "Najveća brzina",
+      "range": "Eko asortiman",
+      "weight": "Težina bicikla",
+      "load": "Maksimalno opterećenje",
+      "nfc-smart-key-fobs": "NFC Pametni privjesci za ključeve",
+      "m25-connector": "M25 Vodootporni hibridni konektor",
+      "ignition-keys": "Mehanički ključevi za paljenje",
+      "battery-charger": "Punjač baterija",
+      "charging-connector": "Priključak za punjenje",
+      "hex-key-set": "Set alata za metrički šesterokutni ključ",
+      "battery": "Litij-ionska baterija",
+      "battery_label": "Baterija",
+      "accessories": "Uključeni dodaci"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Pridružite nam se, jer ćemo jahati daleko",
       "facebook_opens_in_a_new_tab": "Facebook — otvara se u novoj kartici",

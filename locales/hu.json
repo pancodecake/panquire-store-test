@@ -381,6 +381,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "Csúcsteljesítmény",
+      "speed": "Végsebesség",
+      "range": "Eco termékcsalád",
+      "weight": "Kerékpár súlya",
+      "load": "Max terhelés",
+      "nfc-smart-key-fobs": "NFC intelligens kulcstartók",
+      "m25-connector": "M25 vízálló hibrid csatlakozó",
+      "ignition-keys": "Mechanikus gyújtáskulcsok",
+      "battery-charger": "Akkumulátor töltő",
+      "charging-connector": "Töltő csatlakozó",
+      "hex-key-set": "Metrikus hatszögletű eszközkészlet",
+      "battery": "Lítium-ion akkumulátor",
+      "battery_label": "Akkumulátor",
+      "accessories": "Mellékelt Tartozékok"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Csatlakozz hozzánk, mert messze megyünk",
       "facebook_opens_in_a_new_tab": "Facebook — új lapon nyílik meg",

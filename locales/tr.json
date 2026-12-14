@@ -381,6 +381,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "en yüksek güç",
+      "speed": "Maksimum hız",
+      "range": "eko menzili",
+      "weight": "bisiklet ağırlığı",
+      "load": "Maksimum Yük",
+      "nfc-smart-key-fobs": "NFC akıllı anahtarlıklar",
+      "m25-connector": "M25 su geçirmez hibrit konnektör",
+      "ignition-keys": "Mekanik ateşleme tuşları",
+      "battery-charger": "akü şarj cihazı",
+      "charging-connector": "şarj konektörü",
+      "hex-key-set": "Metrik altıgen anahtarlı araç seti",
+      "battery": "Lityum iyon pil",
+      "battery_label": "Pil",
+      "accessories": "Dahil aksesuarlar"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Bize katılın, çünkü çok uzaklara bineceğiz",
       "facebook_opens_in_a_new_tab": "Facebook — Yeni bir sekmede açılır",

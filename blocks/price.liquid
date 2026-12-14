@@ -55,6 +55,7 @@
 >
   {% render 'price',
     show_unit_price: true,
+    show_purchase_status: block_settings.show_purchase_status,
     product_resource: product_resource,
     show_sale_price_first: block_settings.show_sale_price_first
   %}
@@ -97,6 +98,7 @@
   "name": "t:names.product_price",
   "tag": null,
   "settings": [
+    { "type": "checkbox", "id": "show_purchase_status", "label": "Show savings and availability", "default": false },
     {
       "type": "paragraph",
       "content": "t:content.resource_reference_product_price"

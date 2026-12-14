@@ -388,6 +388,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "puissance maximale",
+      "speed": "Vitesse de pointe",
+      "range": "Gamme éco",
+      "weight": "Poids du vélo",
+      "load": "Charge maximale",
+      "nfc-smart-key-fobs": "Porte-clés intelligents NFC",
+      "m25-connector": "Connecteur hybride étanche M25",
+      "ignition-keys": "Clés de contact mécaniques",
+      "battery-charger": "chargeur de batteries",
+      "charging-connector": "connecteur de charge",
+      "hex-key-set": "Jeu d'outils à clé hexagonale métrique",
+      "battery": "Batterie lithium-ion",
+      "battery_label": "Batterie",
+      "accessories": "Accessoires inclus"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Rejoignez-nous, car nous roulons loin",
       "facebook_opens_in_a_new_tab": "Facebook : s'ouvre dans un nouvel onglet",

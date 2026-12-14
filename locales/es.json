@@ -388,6 +388,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "potencia máxima",
+      "speed": "Velocidad máxima",
+      "range": "Rango ecológico",
+      "weight": "Peso de la bicicleta",
+      "load": "Carga máxima",
+      "nfc-smart-key-fobs": "Llaves inteligentes NFC",
+      "m25-connector": "Conector híbrido impermeable M25",
+      "ignition-keys": "Llaves de encendido mecánicos",
+      "battery-charger": "cargador de batería",
+      "charging-connector": "conector de carga",
+      "hex-key-set": "Conjunto de herramientas de llave hexagonal métrica",
+      "battery": "Batería de iones de litio",
+      "battery_label": "Batería",
+      "accessories": "Accesorios incluidos"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Únase a nosotros, porque estaremos cabalgando lejos",
       "facebook_opens_in_a_new_tab": "Facebook: abre en una nueva pestaña",

@@ -381,6 +381,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "Piekvermogen",
+      "speed": "grootste snelheid",
+      "range": "Eco-assortiment",
+      "weight": "fiets gewicht",
+      "load": "Max belasting",
+      "nfc-smart-key-fobs": "NFC slimme sleutelhangers",
+      "m25-connector": "M25 waterdichte hybride connector",
+      "ignition-keys": "Mechanische contactsleutels",
+      "battery-charger": "Oplader",
+      "charging-connector": "Oplaadconnector",
+      "hex-key-set": "Metrische Hex-Key Tool Set",
+      "battery": "lithium-ionbatterij",
+      "battery_label": "Batterij",
+      "accessories": "Inbegrepen accessoires"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "Doe mee, want we zullen ver rijden",
       "facebook_opens_in_a_new_tab": "Facebook — wordt geopend in een nieuw tabblad",

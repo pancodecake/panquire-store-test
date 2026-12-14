@@ -381,6 +381,22 @@
     }
   },
   "panquire": {
+    "product_information": {
+      "power": "toppeffekt",
+      "speed": "högsta hastighet",
+      "range": "ekoområde",
+      "weight": "cykelvikt",
+      "load": "Max belastning",
+      "nfc-smart-key-fobs": "NFC Smarta nyckelbrickor",
+      "m25-connector": "M25 vattentät hybridkontakt",
+      "ignition-keys": "mekaniska tändningsnycklar",
+      "battery-charger": "Batteriladdare",
+      "charging-connector": "laddningskontakt",
+      "hex-key-set": "Metrisk hex-nyckelverktygsuppsättning",
+      "battery": "litiumjonbatteri",
+      "battery_label": "Batteri",
+      "accessories": "medföljande tillbehör"
+    },
     "storefront": {
       "join_us_because_we_will_be_riding": "gå med oss, för vi kommer att rida långt",
       "facebook_opens_in_a_new_tab": "Facebook — Öppnas i en ny flik",

@@ -10,6 +10,7 @@
   @param {object} [selected_product] - The currently selected product.
   @param {boolean} [first_3d_model] - Indicates if this is the first 3D model.
   @param {boolean} [is_main_product_media] - Indicates if this is the main product image.
+  @param {string} [gallery_product_title] - Gives the primary gallery image an alt fallback.
   @param {string} [image_ref] - Optional ref attribute for the image element.
 
   @example
@@ -32,8 +33,16 @@
   {% liquid
     assign high_res_url = media.preview_image | image_url: width: 3840
     assign fetch_priority = 'auto'
+    assign image_alt = media.alt
+    assign image_loading = loading
     if is_main_product_media
       assign fetch_priority = 'high'
+      if gallery_product_title != blank
+        assign image_alt = image_alt | default: gallery_product_title
+        assign image_loading = loading | default: 'eager'
+      endif
+    elsif gallery_product_title != blank
+      assign image_loading = loading | default: 'lazy'
     endif
     assign focal_point_style = '--focal-point: ' | append: media.presentation.focal_point | append: ';'
   %}
@@ -42,9 +51,9 @@
     | image_url: width: 3840
     | image_tag:
       widths: widths,
-      alt: media.alt,
+      alt: image_alt,
       sizes: sizes,
-      loading: loading,
+      loading: image_loading,
       class: 'product-media__image',
       ref: ref_image_to_transition,
       data_max_resolution: high_res_url,
