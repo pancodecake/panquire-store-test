@@ -6,9 +6,6 @@
   assign block_settings = block.settings
   assign product_resource = closest.product
   assign selected_variant = product_resource.selected_or_first_available_variant
-  if request.page_type == 'product' and section.id contains '__main'
-    assign show_campaign_price = true
-  endif
 -%}
 
 {% liquid
@@ -59,7 +56,6 @@
   {% render 'price',
     show_unit_price: true,
     show_purchase_status: block_settings.show_purchase_status,
-    show_campaign_price: show_campaign_price,
     product_resource: product_resource,
     show_sale_price_first: block_settings.show_sale_price_first
   %}

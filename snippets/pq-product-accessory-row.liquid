@@ -8,7 +8,7 @@
   assign description_key = title_key | append: '_description'
 -%}
 <li class="pq-product-resources__item">
-  <img src="{{ image | asset_url }}" width="60" height="60" alt="" loading="lazy" decoding="async">
+  <img src="{% render 'pq-hosted-image-url', name: image, width: 144 %}" width="60" height="60" alt="" loading="lazy" decoding="async">
   <div>
     <strong>{{ title_key | t }}</strong>
     <p>{{ description_key | t }}</p>

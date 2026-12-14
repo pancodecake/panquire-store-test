@@ -1,0 +1,21 @@
+{% doc %}
+  Resolve a Shopify Files image, with a bundled theme image as fallback.
+  @param {string} name - Filename in Shopify Files.
+  @param {number} [width] - CDN image width.
+  @param {string} [fallback_asset] - Bundled filename if different from name.
+  @param {boolean} [as_json] - Emit a JSON string instead of an escaped HTML URL.
+{% enddoc %}
+{%- liquid
+  assign image = images[name]
+  if image != blank
+    assign image_width = width | default: image.width
+    assign url = image | image_url: width: image_width
+  else
+    assign url = fallback_asset | default: name | asset_url
+  endif
+  if as_json
+    echo url | json
+  else
+    echo url
+  endif
+-%}

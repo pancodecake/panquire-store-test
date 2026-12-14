@@ -26,7 +26,7 @@
                 {% if block.settings.image != blank %}
                   {{ block.settings.image | image_url: width: 760 | image_tag: class: 'pq-home-reviews__photo', widths: '320, 480, 640, 760', sizes: '(min-width: 750px) 364px, 76vw', loading: 'lazy' }}
                 {% else %}
-                  <img class="pq-home-reviews__photo" src="{{ block.settings.asset | asset_url }}" width="720" height="576" alt="" loading="lazy" decoding="async">
+                  <img class="pq-home-reviews__photo" src="{% render 'pq-hosted-image-url', name: block.settings.asset, width: 720 %}" width="720" height="576" alt="" loading="lazy" decoding="async">
                 {% endif %}
               </div>
             {% endif %}

@@ -1,0 +1,130 @@
+{%- liquid
+  assign model = product.handle | remove: '-'
+  assign merchant_faqs = product.metafields.panquire.faqs.value
+  assign translated_count = 0
+  if request.locale.iso_code == 'en' or merchant_faqs == blank
+    case model
+      when 't01'
+        assign translated_count = 8
+      when 't02'
+        assign translated_count = 7
+    endcase
+  endif
+
+  assign faq_count = translated_count
+  if faq_count == 0
+    assign faq_count = merchant_faqs.size | default: 0
+  endif
+
+  assign contact_url = pages.contact.url | default: '/pages/contact'
+  assign shipping_url = shop.shipping_policy.url | default: '/policies/shipping-policy'
+  assign compare_url = pages.compare.url | default: '/pages/compare'
+  assign terms_url = pages.terms.url | default: pages.tos.url | default: '/pages/terms'
+-%}
+
+{% if faq_count > 0 %}
+  <section class="pq-product-faq" aria-labelledby="ProductFaqHeading-{{ section.id }}">
+    <h2 id="ProductFaqHeading-{{ section.id }}" class="heading-gold">{{ 'panquire.product_page.faqs' | t }}</h2>
+
+    {% for index in (1..faq_count) %}
+      {% if translated_count > 0 %}
+        {%- liquid
+          assign key = 'panquire.storefront.faq_' | append: model | append: '_' | append: index
+          assign question = key | append: '_question' | t
+          assign answer = key | append: '_answer_html' | t: contact_url: contact_url, shipping_url: shipping_url, compare_url: compare_url, terms_url: terms_url
+        -%}
+      {% else %}
+        {%- liquid
+          assign offset = index | minus: 1
+          assign faq = merchant_faqs[offset]
+          assign question = faq.question
+          assign answer = faq.answer | escape
+        -%}
+        {% if question == 'Is this product in stock?' and request.locale.iso_code == 'en' %}
+          {% capture answer %}{{ 'panquire.storefront.check_the_availability_shown_next_to_the' | t | escape_once }}
+            <a href="{{ shipping_url | escape }}">{{ 'panquire.storefront.shipping_policy' | t | escape_once }}</a>
+            {{ 'panquire.storefront.for_dispatch_and_delivery_details' | t | escape_once }}{% endcapture %}
+        {% endif %}
+      {% endif %}
+
+      {% if question != blank and answer != blank %}
+        <details name="ProductFaq-{{ section.id }}">
+          <summary>
+            <h3>{{ question | escape_once }}</h3>
+            <span aria-hidden="true"></span>
+          </summary>
+          <p>{{ answer }}</p>
+        </details>
+      {% endif %}
+    {% endfor %}
+
+    {% if translated_count == 0 %}
+      <a class="pq-product-faq__support" href="{{ contact_url | escape }}">{{ 'panquire.product_page.support' | t }}</a>
+    {% endif %}
+  </section>
+{% endif %}
+
+{% stylesheet %}
+  .pq-product-faq {
+    width: min(var(--pq-content-max), calc(100% - 2 * var(--pq-content-gutter)));
+    margin-inline: auto;
+    padding-block: clamp(2rem, 6vw, 5rem);
+  }
+
+  .pq-product-faq h2 { margin-block: 0 1.5rem; }
+
+  .pq-product-faq details {
+    margin-block-end: .75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+  }
+
+  .pq-product-faq details[open] { border-color: var(--color-border-accent); }
+
+  .pq-product-faq summary {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: .9rem 1rem;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .pq-product-faq summary::-webkit-details-marker { display: none; }
+  .pq-product-faq summary:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 3px; }
+  .pq-product-faq h3 { margin: 0; color: var(--color-text-primary); font-size: 1rem; }
+
+  .pq-product-faq summary span {
+    flex: 0 0 8px;
+    height: 8px;
+    border-inline-end: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  .pq-product-faq details[open] summary span { transform: rotate(225deg); }
+
+  .pq-product-faq p {
+    max-width: 75ch;
+    margin: 0;
+    padding: 0 1rem 1rem;
+    color: var(--color-text-secondary);
+  }
+
+  .pq-product-faq p a, .pq-product-faq__support {
+    color: var(--color-text-accent);
+    text-decoration: underline;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Panquire product FAQ",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [],
+  "presets": [{ "name": "Panquire product FAQ" }]
+}
+{% endschema %}

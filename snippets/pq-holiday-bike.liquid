@@ -32,8 +32,8 @@
   {% else %}
     {% assign small_asset = asset | replace: '.webp', '-680.webp' %}
     <img class="pq-holiday__image"
-      src="{{ asset | asset_url }}"
-      srcset="{{ small_asset | asset_url }} 680w, {{ asset | asset_url }} 1254w"
+      src="{% render 'pq-hosted-image-url', name: asset %}"
+      srcset="{% render 'pq-hosted-image-url', name: asset, width: 680, fallback_asset: small_asset %} 680w, {{ asset | asset_url }} 1254w"
       sizes="(min-width: 872px) 33vw, min(90vw, 340px)"
       alt="{{ name | escape }}" width="1254" height="1254" loading="lazy" fetchpriority="low" decoding="async">
   {% endif %}

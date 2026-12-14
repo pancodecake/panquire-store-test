@@ -2,7 +2,6 @@
   Editorial buying context below the interactive model comparison.
   @param {string} section_id - ID used to associate the buying guide and its heading.
   @param {object} [regional_tables] - Comparison page data.
-  @param {string} [comparison_currency] - Currency code for the selected country.
 {% enddoc %}
 <section class="pq pq-buying-guide" aria-labelledby="CompareBuying-{{ section_id }}">
   <h2 class="pq-buying-guide__heading" id="CompareBuying-{{ section_id }}">{{ 'panquire.storefront.choosing_an_electric_dirt_bike_alternative' | t | escape_once }}</h2>
@@ -20,8 +19,8 @@
     {% assign comparison_labels = 'Weight,Peak Power,Top Speed,Battery,Max Load' | split: ',' %}
     {% assign first_bike = regional_tables.models['t-01'].first.bikes.first %}
     {% assign second_bike = regional_tables.models['t-02'].first.bikes.first %}
-    {% assign first_price = first_bike.prices[comparison_currency].amount %}
-    {% assign second_price = second_bike.prices[comparison_currency].amount %}
+    {% assign first_price = all_products['t-01'].selected_or_first_available_variant.price %}
+    {% assign second_price = all_products['t-02'].selected_or_first_available_variant.price %}
     <table class="pq-buying-guide__table">
       <caption>{{ 'panquire.storefront.t_01_and_t_02_manufacturer_stated' | t | escape_once }}</caption>
       <thead>
@@ -35,12 +34,10 @@
       </thead>
       <tbody>
         {% if first_price != blank and second_price != blank %}
-          {% assign symbol = '$' %}
-          {% if comparison_currency == 'EUR' %}{% assign symbol = '€' %}{% endif %}
           <tr>
             <th scope="row">{{ 'content.price_regular' | t }}</th>
-            <td>{{ symbol }}{{ first_price | times: 100 | money_without_currency | remove: '.00' }}</td>
-            <td>{{ symbol }}{{ second_price | times: 100 | money_without_currency | remove: '.00' }}</td>
+            <td>{{ first_price | money_with_currency }}</td>
+            <td>{{ second_price | money_with_currency }}</td>
           </tr>
         {% endif %}
         {% for key in comparison_columns %}

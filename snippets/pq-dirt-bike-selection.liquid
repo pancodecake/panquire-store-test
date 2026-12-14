@@ -8,7 +8,7 @@
     <caption>{{ 'panquire.storefront.t_01_and_t_02_manufacturer_stated' | t | escape_once }}</caption>
     <thead><tr><th scope="col">{{ 'panquire.storefront.compare' | t | escape_once }}</th><th scope="col"><a href="{{ first_model.url }}">T-01</a></th><th scope="col"><a href="{{ second_model.url }}">T-02</a></th></tr></thead>
     <tbody>
-      <tr><th scope="row">{{ 'panquire.storefront.current_bike_price' | t | escape_once }}</th><td>{% render 'pq-local-money', amount: first_model.price, product_handle: first_model.handle, with_currency: true %}</td><td>{% render 'pq-local-money', amount: second_model.price, product_handle: second_model.handle, with_currency: true %}</td></tr>
+      <tr><th scope="row">{{ 'panquire.storefront.current_bike_price' | t | escape_once }}</th><td>{% render 'pq-local-money', amount: first_model.price %}</td><td>{% render 'pq-local-money', amount: second_model.price %}</td></tr>
       {% assign spec_labels = 'Motor,Peak motor power,Maximum speed,Battery voltage,Battery capacity,Nominal battery energy,Range — Eco mode,Charger,Front tire,Rear tire' | split: ',' %}
       {% for label in spec_labels %}
         <tr><th scope="row">{{ label | escape }}</th><td>{% render 'pq-model-data', model: 't-01', field: label %}</td><td>{% render 'pq-model-data', model: 't-02', field: label %}</td></tr>

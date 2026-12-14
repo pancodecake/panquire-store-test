@@ -47,7 +47,7 @@
       {% if video.preview_image != blank %}
         {{ video.preview_image | image_url: width: 1440 | image_tag: class: 'pq-image', widths: '640, 960, 1440', sizes: '(max-width: 749px) 480px, 100vw', alt: '', loading: 'eager', fetchpriority: 'high' }}
       {% else %}
-        <img class="pq-image" src="{{ 'panquire-hero-poster.webp' | asset_url }}" alt="" loading="eager" fetchpriority="high" width="1440" height="810">
+        <img class="pq-image" src="{% render 'pq-hosted-image-url', name: 'panquire-hero-poster.webp' %}" alt="" loading="eager" fetchpriority="high" width="1440" height="810">
       {% endif %}
       <video class="pq-image pq-home-hero__video" muted loop playsinline preload="none" aria-hidden="true">
         {% if use_campaign_sources %}

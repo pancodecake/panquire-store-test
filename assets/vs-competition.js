@@ -196,14 +196,20 @@
     }]));
   }
 
-  function regularPrice(bike, currency, competitor) {
-    const listing = bike.prices[currency] ?? (currency === 'EUR' && competitor ? bike.prices.USD : null);
-    if (!Number.isFinite(listing?.amount) || listing.amount <= 0) return '';
+  function regionalOffer(bike, currency) {
+    const listingCurrency = !bike.prices[currency] && currency === 'EUR' ? 'USD' : currency;
+    const listing = bike.prices[listingCurrency];
+    if (!Number.isFinite(listing?.amount) || listing.amount <= 0) return { display: '', amount: null, currency: null };
     const price = new Intl.NumberFormat('en-US', {
-      style: 'currency', currency, minimumFractionDigits: 0, maximumFractionDigits: 2
+      style: 'currency', currency: listingCurrency, currencyDisplay: 'code',
+      minimumFractionDigits: 0, maximumFractionDigits: 2
     }).format(listing.amount);
     const display = listing.from ? 'From ' + price : price;
-    return listing.note ? display + ' (' + listing.note + ')' : display;
+    return {
+      amount: listing.amount,
+      currency: listingCurrency,
+      display: listing.note ? display + ' (' + listing.note + ')' : display
+    };
   }
 
   function regionalColumns(columns, bikes) {
@@ -213,12 +219,11 @@
     }));
   }
 
-  function regionalTableRecord(record, currency) {
+  function regionalTableRecord(record) {
     const displayed = record.regionalSpecs;
     const plotted = record.specs;
-    const price = displayed.price.match(/^[$€]([\d,]+(?:\.\d+)?)$/);
     const measurements = {
-      price: [price ? Number(price[1].replaceAll(',', '')) : null, currency],
+      price: [record.price.amount, record.price.currency],
       weight: [plotted.ready_to_ride_weight.value, 'kg'],
       peakPower: [plotted.peak_motor_power.value === null ? null : plotted.peak_motor_power.value / 1000, 'kW'],
       topSpeed: [plotted.maximum_speed.value, 'km/h'],
@@ -367,6 +372,7 @@
       sourceUrl: safeUrl(record.sourceUrl),
       specs: normalized,
       price: { amount: number(record.price?.amount), currency: record.price?.currency || null },
+      formattedPrice: record.formattedPrice || '',
       competitorHandles: Array.isArray(record.competitorHandles) ? record.competitorHandles : []
     };
   }
@@ -709,13 +715,15 @@
         if (pair) {
           const competitor = side === 'competitor';
           const bike = pair.bikes[Number(competitor)];
+          const offer = competitor ? regionalOffer(bike, currency) : { ...record.price, display: record.formattedPrice };
           record = {
             ...record,
+            price: offer,
             handle: this.selects[side].value,
             name: bike.name,
             sourceUrl: safeUrl(competitor ? bike.links[currency] : (this.config.productLinks?.[record.handle] || bike.links[currency])),
             specs: regionalRadarSpecs(bike.specs),
-            regionalSpecs: { ...bike.specs, name: bike.name, price: regularPrice(bike, currency, competitor) }
+            regionalSpecs: { ...bike.specs, name: bike.name, price: offer.display }
           };
         }
         this.selected[side] = record;
@@ -738,18 +746,14 @@
           price.textContent = record.regionalSpecs.price;
           price.hidden = !price.textContent;
         } else if (price) {
+          price.hidden = false;
           price.replaceChildren();
           if (record.price.amount === null || record.price.amount <= 0 || !record.price.currency) price.textContent = '—';
           else {
             let formatted;
             try { formatted = new Intl.NumberFormat('en-US', { style: 'currency', currency: record.price.currency, maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(record.price.amount); }
             catch { formatted = `${format(record.price.amount)} ${record.price.currency}`; }
-            const amount = element('span', formatted);
-            if (side === 'panquire' && record.price.currency === 'USD') {
-              amount.dataset.pqUsdCents = String(Math.round(record.price.amount * 100));
-              amount.dataset.pqProductHandle = record.handle;
-            }
-            price.append(element('small', 'from'), amount);
+            price.append(element('span', record.formattedPrice || formatted));
           }
         }
         const source = product.querySelector('[data-source]');
@@ -797,7 +801,7 @@
       if (left.regionalSpecs && right.regionalSpecs) {
         const bikes = [left.regionalSpecs, right.regionalSpecs];
         const activeSpec = regionalRadarFields[metric?.key];
-        const records = [left, right].map((bike) => regionalTableRecord(bike, this.config.regionalCurrency));
+        const records = [left, right].map((bike) => regionalTableRecord(bike));
         const showdown = regionalColumns(regionalShowdown, bikes).map(([key, label, comparisonMode]) => ({ key, label, comparisonMode }));
         const details = regionalColumns(regionalDetails, bikes).map(([key, label, group]) => ({ key, label, group }));
         this.fillTable(this.querySelector('[data-differences]'), showdown, true, records, activeSpec);

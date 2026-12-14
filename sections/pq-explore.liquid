@@ -15,23 +15,23 @@
     endif
     assign variant = bike.selected_or_first_available_variant
     assign price = variant.price
-    assign original = variant.compare_at_price | default: 0
-    if variant.available and original <= price
-      capture offer
-        render 'pq-black-friday-sale-cents', amount: price, product_handle: handle
-      endcapture
-      if offer != blank
-        assign price = offer | plus: 0
-      endif
-    endif
     assign model = handle | upcase
     assign prefix = handle | remove: '-'
     assign key = prefix | append: '_specs'
     assign specs = section.settings[key] | split: '|'
     assign base = 'pq-explore-' | append: prefix | append: '-'
-    assign small = base | append: '760.webp' | asset_url
-    assign large = base | append: '1440.webp' | asset_url
-    assign thumb = base | append: '320.webp' | asset_url
+    assign small_asset = base | append: '760.webp'
+    assign image = base | append: '1440.webp'
+    assign thumbnail = base | append: '320.webp'
+    capture small
+      render 'pq-hosted-image-url', name: image, width: 760, fallback_asset: small_asset
+    endcapture
+    capture large
+      render 'pq-hosted-image-url', name: image
+    endcapture
+    capture thumb
+      render 'pq-hosted-image-url', name: thumbnail
+    endcapture
     assign count = count | plus: 1
   %}
   {% capture url %}{% render 'pq-local-path', url: bike.url %}{% endcapture %}
@@ -39,7 +39,7 @@
     {{ cards }}
     <a href="{{ url }}" class="pq-explore__card" data-model="{{ model }}" {% if count == 1 %}data-active{% endif %}>
       <img src="{{ thumb }}" width="320" height="{% if handle == 't-02' %}240{% else %}213{% endif %}" loading="lazy" alt="">
-      <span>{{ price | money | escape }}<small>{{ model }}</small></span>
+      <span>{{ price | money_with_currency }}<small>{{ model }}</small></span>
     </a>
   {% endcapture %}
   {% capture slides %}

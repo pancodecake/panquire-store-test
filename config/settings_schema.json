@@ -2117,5 +2117,17 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "Panquire tracking",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "pq_google_ads_page_view",
+        "label": "Enable the legacy Google Ads page-view conversion",
+        "info": "Enable after confirming that Customer Events and apps do not send this conversion.",
+        "default": false
+      }
+    ]
   }
 ]

@@ -69,7 +69,7 @@
           {% if section.settings[key] != blank %}
             {{ section.settings[key] | image_url: width: 1600 | image_tag: widths: '500, 800, 1200, 1600', sizes: '(min-width: 750px) 510px, 90vw', loading: 'lazy' }}
           {% else %}
-            <img src="{{ image_files[forloop.index0] | asset_url }}" width="1600" height="1200" alt="{{ image_alts[forloop.index0] | escape }}" loading="lazy">
+            <img src="{% render 'pq-hosted-image-url', name: image_files[forloop.index0], width: 1200 %}" width="1600" height="1200" alt="{{ image_alts[forloop.index0] | escape }}" loading="lazy">
           {% endif %}
         {% endfor %}
       </div>

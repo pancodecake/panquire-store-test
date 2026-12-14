@@ -335,6 +335,10 @@
         "padding-block-end": 0
       }
     },
+    "panquire_product_faq": {
+      "type": "pq-product-faq",
+      "settings": {}
+    },
     "product_recommendations_qggXJq": {
       "type": "product-recommendations",
       "blocks": {
@@ -480,6 +484,7 @@
   },
   "order": [
     "main",
+    "panquire_product_faq",
     "product_recommendations_qggXJq"
   ]
 }
