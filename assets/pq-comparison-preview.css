@@ -69,6 +69,15 @@
   min-height: 0;
   object-fit: contain;
 }
+/* Override inline canvas sizing for these fixed profiles, including CDN images.
+   Match the T-01 silhouette using the Light Bee's visible 557px span
+   and 85px left / 96px top padding within its 760 x 507 canvas. */
+.pq-comparison-preview__media img[src*="pq-comparison-t01-"] {
+  transform: none !important;
+}
+.pq-comparison-preview__media img[src*="pq-showdown-light-bee-x.webp"] {
+  transform: translate(2.96%, -1.1%) scale(1.42) !important;
+}
 .pq-comparison-preview__media p { color: var(--pq-muted); }
 .pq-comparison-preview__bike figcaption {
   align-self: start;
