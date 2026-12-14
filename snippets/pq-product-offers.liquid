@@ -1,0 +1,42 @@
+{% doc %}
+  Keeps the product's structured offers in step with the campaign price shown in the purchase panel.
+  @param {product} product - Current Shopify product.
+{% enddoc %}
+{%- assign active_variant = product.selected_or_first_available_variant -%}
+{%- capture sale -%}
+  {%- render 'pq-product-campaign-price', variant: active_variant, product_handle: product.handle -%}
+{%- endcapture -%}
+{%- if sale == blank -%}
+  {{ product | structured_data }}
+{%- else -%}
+  {%- assign canonical_product_url = canonical_url | split: '?' | first -%}
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": {{ canonical_product_url | append: '#product' | json }},
+    "url": {{ canonical_product_url | json }},
+    "name": {{ product.title | json }},
+    "description": {{ product.description | strip_html | strip | json }},
+    {% if product.featured_image %}
+      "image": {{ product.featured_image | image_url: width: 1600 | prepend: 'https:' | json }},
+    {% endif %}
+    {% if product.vendor != blank %}
+      "brand": { "@type": "Brand", "name": {{ product.vendor | json }} },
+    {% endif %}
+    "offers": [
+      {%- for variant in product.variants -%}
+        {%- capture variant_sale -%}
+          {%- render 'pq-product-campaign-price', variant: variant, product_handle: product.handle -%}
+        {%- endcapture -%}
+        {
+          "@type": "Offer",
+          "url": {{ canonical_product_url | append: '?variant=' | append: variant.id | json }},
+          {% if variant.sku != blank %}"sku": {{ variant.sku | json }},{% endif %}
+          "priceCurrency": {{ cart.currency.iso_code | json }},
+          "price": {{ variant_sale | default: variant.price | divided_by: 100.0 | json }},
+          "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}"
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+{%- endif -%}

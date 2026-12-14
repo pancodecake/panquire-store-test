@@ -1,7 +1,7 @@
 {{ 'pq-product-information.css' | asset_url | stylesheet_tag }}
 
 <script type="application/ld+json">
-  {{ closest.product | structured_data }}
+  {% render 'pq-product-offers', product: closest.product %}
 </script>
 
 {% capture media_gallery %}
@@ -118,7 +118,7 @@
         class="sticky-add-to-cart__price"
         data-testid="sticky-price-display"
       >
-        {% render 'price', product_resource: product, show_sale_price_first: true %}
+        {% render 'price', product_resource: product, show_sale_price_first: true, show_campaign_price: true %}
       </div>
 
       <button
