@@ -21,29 +21,38 @@
     </div>
   {% endif %}
   {% if block.settings.show_accessories and model_handles contains product_handle %}
-    <details class="pq-product-resources__accessories">
-      <summary>{{ 'panquire.product_information.accessories' | t }}</summary>
-      <ul role="list">
-        {% assign accessories = 'nfc-smart-key-fobs,m25-connector,ignition-keys,battery-charger,charging-connector,hex-key-set,battery' | split: ',' %}
-        {% for accessory in accessories %}
-          {% assign image = 'pq-accessory-' | append: accessory | append: '.webp' %}
-          {% assign label = 'panquire.product_information.' | append: accessory %}
-          <li>
-            <img src="{{ image | asset_url }}" width="52" height="52" alt="" loading="lazy" decoding="async">
-            <span>{{ label | t }}</span>
-          </li>
-        {% endfor %}
-      </ul>
+    {% assign accessories = 'nfc-smart-key-fobs,m25-connector,ignition-keys,battery-charger,charging-connector,hex-key-set,battery' | split: ',' %}
+    <details class="pq-product-resources__accessories" open>
+      <summary>
+        {{ 'panquire.product_information.accessories' | t }}
+        <span class="pq-product-resources__chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="pq-product-resources__accessory-box">
+        <ul role="list">
+          {% for accessory in accessories limit: 4 %}
+            {% render 'pq-product-accessory-row', accessory: accessory %}
+          {% endfor %}
+        </ul>
+        <details class="pq-product-resources__more">
+          <summary>
+            <span class="pq-product-resources__show-more">{{ 'panquire.product_information.show_more' | t }}</span>
+            <span class="pq-product-resources__show-less">{{ 'actions.show_less' | t }}</span>
+          </summary>
+          <ul role="list">
+            {% for accessory in accessories offset: 4 %}
+              {% render 'pq-product-accessory-row', accessory: accessory %}
+            {% endfor %}
+          </ul>
+        </details>
+      </div>
     </details>
   {% endif %}
-  {% if shipping_url != blank or returns_url != blank or warranty_url != blank or terms_url != blank %}
-    <ul class="pq-product-resources__links" role="list">
-      {% if shipping_url != blank %}<li><a href="{% render 'pq-local-path', url: shipping_url %}">{{ 'panquire.storefront.shipping_policy' | t }}</a></li>{% endif %}
-      {% if returns_url != blank %}<li><a href="{% render 'pq-local-path', url: returns_url %}">{{ 'panquire.storefront.returns_refunds' | t }}</a></li>{% endif %}
-      {% if warranty_url != blank %}<li><a href="{% render 'pq-local-path', url: warranty_url %}">{{ 'panquire.storefront.warranty_policy' | t }}</a></li>{% endif %}
-      {% if terms_url != blank %}<li><a href="{% render 'pq-local-path', url: terms_url %}">{{ 'panquire.terms' | t }}</a></li>{% endif %}
-    </ul>
-  {% endif %}
+  {% render 'pq-product-policy-panels',
+    shipping_url: shipping_url,
+    returns_url: returns_url,
+    warranty_url: warranty_url,
+    terms_url: terms_url
+  %}
 </div>
 
 {% schema %}

@@ -1,0 +1,17 @@
+{% doc %}
+  Renders a row in the included accessories disclosure.
+  @param {string} accessory - Theme accessory asset and locale key.
+{% enddoc %}
+{%- liquid
+  assign image = 'pq-accessory-' | append: accessory | append: '.webp'
+  assign title_key = 'panquire.product_information.' | append: accessory
+  assign description_key = title_key | append: '_description'
+-%}
+<li class="pq-product-resources__item">
+  <img src="{{ image | asset_url }}" width="60" height="60" alt="" loading="lazy" decoding="async">
+  <div>
+    <strong>{{ title_key | t }}</strong>
+    <p>{{ description_key | t }}</p>
+  </div>
+  <span class="pq-product-resources__free">{{ 'panquire.product_information.free' | t }}</span>
+</li>

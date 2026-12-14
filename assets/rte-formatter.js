@@ -1,25 +1,13 @@
-import { Component } from '@theme/component';
-
-/**
- * A custom element that formats rte content for easier styling
- */
-class RTEFormatter extends Component {
+/** Gives each rich text table its own horizontal scroll area. */
+class RTEFormatter extends HTMLElement {
   connectedCallback() {
-    super.connectedCallback();
-    this.querySelectorAll('table').forEach(this.#formatTable);
-  }
+    for (const table of this.querySelectorAll('table')) {
+      if (table.closest('rte-formatter') !== this || table.parentElement?.classList.contains('rte-table-wrapper')) continue;
 
-  /**
-   * Formats a table for easier styling
-   * @param {HTMLTableElement} table
-   */
-  #formatTable(table) {
-    const wrapper = document.createElement('div');
-    wrapper.classList.add('rte-table-wrapper');
-    const parent = table.parentNode;
-    if (parent) {
-      parent.insertBefore(wrapper, table);
-      wrapper.appendChild(table);
+      const wrapper = document.createElement('div');
+      wrapper.className = 'rte-table-wrapper';
+      table.before(wrapper);
+      wrapper.append(table);
     }
   }
 }

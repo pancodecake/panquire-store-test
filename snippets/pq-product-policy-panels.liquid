@@ -1,0 +1,37 @@
+{% doc %}
+  Renders the policy accordions from the Panquire purchase panel.
+  @param {string} [shipping_url] - Localized shipping policy destination.
+  @param {string} [returns_url] - Localized returns policy destination.
+  @param {string} [warranty_url] - Localized warranty policy destination.
+  @param {string} [terms_url] - Localized terms destination.
+{% enddoc %}
+{% assign policies = 'shipping,price,warranty,legal' | split: ',' %}
+<div class="pq-product-resources__policies">
+  {% for policy in policies %}
+    {% assign heading_key = 'panquire.product_information.' | append: policy | append: '_heading' %}
+    {% assign body_key = 'panquire.product_information.' | append: policy | append: '_html' %}
+    {% assign icon = 'pq-purchase-' | append: policy | append: '.svg' %}
+    <details class="pq-product-resources__policy">
+      <summary>
+        <span class="pq-product-resources__icon" aria-hidden="true">{{ icon | inline_asset_content }}</span>
+        {{ heading_key | t }}
+        <span class="pq-product-resources__chevron" aria-hidden="true"></span>
+      </summary>
+      <rte-formatter class="rte pq-product-resources__body">
+        {{ body_key | t }}
+        {% if policy == 'shipping' %}
+          {% if shipping_url != blank %}
+            <p><a href="{% render 'pq-local-path', url: shipping_url %}">{{ 'panquire.storefront.shipping_policy' | t }}</a></p>
+          {% endif %}
+          {% if returns_url != blank %}
+            <p><a href="{% render 'pq-local-path', url: returns_url %}">{{ 'panquire.storefront.returns_refunds' | t }}</a></p>
+          {% endif %}
+        {% elsif policy == 'warranty' and warranty_url != blank %}
+          <p><a href="{% render 'pq-local-path', url: warranty_url %}">{{ 'panquire.storefront.warranty_policy' | t }}</a></p>
+        {% elsif policy == 'legal' and terms_url != blank %}
+          <p><a href="{% render 'pq-local-path', url: terms_url %}">{{ 'panquire.terms' | t }}</a></p>
+        {% endif %}
+      </rte-formatter>
+    </details>
+  {% endfor %}
+</div>
