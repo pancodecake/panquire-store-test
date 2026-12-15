@@ -9,6 +9,7 @@
  */
 {
   "sections": {
+    "panquire_t01_features": { "type": "pq-t01-feature-grid", "settings": {} },
     "main": {
       "type": "product-information",
       "blocks": {
@@ -329,6 +330,7 @@
   },
   "order": [
     "main",
+    "panquire_t01_features",
     "panquire_t01_ride_stories"
   ]
 }
