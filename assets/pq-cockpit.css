@@ -43,15 +43,19 @@ pq-cockpit .lcd-right::before {
   background-position:center bottom;
   mask-image:linear-gradient(to left,black 70%,transparent);
 }
-pq-cockpit .lcd-hint {
-  position:absolute; bottom:0; left:var(--axis); translate:-50% 0;
+pq-cockpit :is(.lcd-gear-hint,.lcd-throttle-hint) {
   white-space:nowrap; color:#bcc0c6; font:500 clamp(12px,1cqw,16px)/1.4 var(--pq-body-font);
 }
-pq-cockpit .lcd-hint b {
+pq-cockpit .lcd-gear-hint {
+  position:absolute; top:calc(100% + 15px); left:50%; translate:-50% 0;
+}
+pq-cockpit .lcd-throttle-hint {
+  position:absolute; top:calc(100% + 15px); left:50%; translate:-50% 0;
+}
+pq-cockpit :is(.lcd-gear-hint,.lcd-throttle-hint) b {
   display:block; font-size:1.17em; color:var(--gold); font-variant-numeric:tabular-nums;
 }
 pq-cockpit .lcd-left { --axis:62.5% }
-pq-cockpit .lcd-right { --axis:69% }
 pq-cockpit.pq button {
   position:relative; background:transparent; border:none; padding:0; cursor:pointer;
   user-select:none; touch-action:none; -webkit-touch-callout:none; color:var(--gold);
@@ -74,10 +78,12 @@ pq-cockpit button svg {
 }
 pq-cockpit [data-gear="-1"] svg { rotate:180deg }
 pq-cockpit.pq [aria-disabled="true"] { color:#848484; cursor:default }
+pq-cockpit .lcd-throttle {
+  /* Cover the softened grip in the background artwork. */
+  position:absolute; top:51.6%; translate:0 -50%; width:61%; right:.8%;
+}
 pq-cockpit.pq [data-drive] {
-  /* Match the visible collar and tip to the handlebar artwork. */
-  position:absolute; top:51.6%; translate:0 -50%; width:59.2%; right:1.8%;
-  aspect-ratio:2.15;
+  display:block; width:100%; aspect-ratio:2;
   cursor:grab; filter:drop-shadow(0 0 1px #c8d0d454);
 }
 pq-cockpit [data-drive]::after { content:""; position:absolute; inset:-14px 0 }
@@ -104,10 +110,10 @@ pq-cockpit li svg { display:block; width:32px; height:32px; margin:0 auto 12px; 
   pq-cockpit .lcd-hand::before { width:103%; left:auto; right:0 }
   pq-cockpit .lcd-right::before { left:0; right:auto }
   pq-cockpit .lcd-left { --axis:61.375% }
-  pq-cockpit .lcd-right { --axis:65% }
   pq-cockpit .lcd-rocker { width:max(11.33%,31px); top:42.6% }
-  pq-cockpit.pq [data-drive] { width:60.98%; right:-1.15%; top:42.9% }
-  pq-cockpit .lcd-hand .lcd-hint { left:50%; font-size:clamp(12px,2.4cqw,16px); bottom:-4% }
+  pq-cockpit .lcd-throttle { width:62.83%; right:-2.2%; top:42.9% }
+  pq-cockpit :is(.lcd-gear-hint,.lcd-throttle-hint) { font-size:clamp(12px,2.4cqw,16px) }
+  pq-cockpit .lcd-throttle-hint { width:100%; white-space:normal }
   pq-cockpit .lcd-stage { padding-bottom:7cqw }
   pq-cockpit ul { grid-template-columns:repeat(3,1fr); row-gap:26px }
   pq-cockpit li:nth-child(4) { border:none }

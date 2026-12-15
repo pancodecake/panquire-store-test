@@ -152,8 +152,8 @@ if (!customElements.get('pq-cockpit')) {
       const controller = this.controller = new AbortController();
       const on = (target,type,fn) => target.addEventListener(type,fn,{signal:controller.signal});
       const paintGrip = gripRenderer(drive);
-      const percent = this.querySelector('.lcd-right b');
-      const gearLabel = this.querySelector('.lcd-left b');
+      const percent = this.querySelector('.lcd-throttle-hint b');
+      const gearLabel = this.querySelector('.lcd-gear-hint b');
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
       let pointer, origin, travel, last, announced, twist = 0, keyboard = false;
       const showGrip = () => {
