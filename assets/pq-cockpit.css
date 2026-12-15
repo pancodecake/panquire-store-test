@@ -15,10 +15,22 @@ pq-cockpit.pq h2 {
   background:linear-gradient(#ffedbf,#dea758 66%,#ffe6ac); background-clip:text; color:transparent;
 }
 pq-cockpit.pq p { color:#c1c6ce; font-size:clamp(15px,1.25vw,19px); max-width:65ch; margin:auto }
-pq-cockpit .lcd-stage { position:relative; max-width:1600px; margin:24px auto; container-type:inline-size }
-pq-cockpit .lcd-screen { position:relative; width:39%; margin:auto; top:6cqw; z-index:1 }
-pq-cockpit .lcd-stage { height:min(30cqw,480px) }
+pq-cockpit .lcd-stage {
+  --lcd-center:48.5%;
+  position:relative; isolation:isolate; max-width:1600px; margin:24px auto;
+  height:min(27cqw,432px); container-type:inline-size;
+}
+pq-cockpit .lcd-screen {
+  position:relative; width:36%; left:var(--lcd-center); top:4.2cqw;
+  translate:-50% 0; z-index:1;
+}
 pq-cockpit img { display:block; width:100%; height:auto; border-radius:4% / 11% }
+pq-cockpit img.lcd-assembly {
+  position:absolute; top:3.5cqw; left:var(--lcd-center); translate:-50% 0; width:64%;
+  border-radius:0; opacity:.3; filter:blur(1.3px); pointer-events:none;
+  /* Blend the assembly into the existing grips at each end. */
+  mask-image:linear-gradient(90deg,transparent 10%,black 32% 68%,transparent 90%);
+}
 pq-cockpit .lcd-screen :is(canvas,.lcd-lines) { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
 pq-cockpit .lcd-lines { overflow:visible; fill:white; font:550 32px var(--pq-body-font) }
 pq-cockpit polyline, pq-cockpit circle { stroke:white; stroke-width:1.8; fill:none }
@@ -27,12 +39,12 @@ pq-cockpit circle + circle { fill:white; stroke:none }
 pq-cockpit .lcd-lines-2 { display:none }
 
 pq-cockpit .lcd-hand {
-  position:absolute; top:8cqw; width:31%; height:auto; aspect-ratio:31/20;
+  position:absolute; top:3.7cqw; width:27%; height:auto; aspect-ratio:31/20;
   display:grid; align-content:end; justify-items:center;
   --gold:#efc47e;
 }
-pq-cockpit .lcd-left { left:0 }
-pq-cockpit .lcd-right { right:0 }
+pq-cockpit .lcd-left { left:4.2% }
+pq-cockpit .lcd-right { right:3.35%; top:3cqw; width:29.5% }
 pq-cockpit .lcd-hand::before {
   content:""; position:absolute; inset:0 0 auto; aspect-ratio:2;
   background:var(--lcd-bars) center top / 100% auto no-repeat;
@@ -101,12 +113,16 @@ pq-cockpit li { padding:0 10%; border-inline-start:1px solid #383838; font-size:
 pq-cockpit li:first-child { border:none }
 pq-cockpit li svg { display:block; width:32px; height:32px; margin:0 auto 12px; fill:none; stroke:#e7ba70; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round }
 @container (width < 980px) {
-  pq-cockpit .lcd-stage { height:auto; display:flex; flex-wrap:wrap; justify-content:center; gap:10cqw; padding:21cqw 0 4px }
-  pq-cockpit .lcd-screen { width:100%; top:0; margin-bottom:6cqw }
+  pq-cockpit .lcd-stage {
+    --lcd-center:50%;
+    height:auto; display:flex; flex-wrap:wrap; justify-content:center;
+    row-gap:14cqw; padding:21cqw 0 7cqw;
+  }
+  pq-cockpit .lcd-screen { width:100%; left:0; top:0; translate:none; margin-bottom:6cqw }
+  pq-cockpit img.lcd-assembly { top:43.8cqw; width:92%; opacity:.24 }
   pq-cockpit .lcd-lines-1 { display:none }
   pq-cockpit .lcd-lines-2 { display:block; font-size:31px; stroke-width:2 }
-  pq-cockpit .lcd-stage { column-gap:0; row-gap:14cqw }
-  pq-cockpit .lcd-hand { position:relative; top:auto; width:50%; aspect-ratio:1.25 }
+  pq-cockpit .lcd-hand { position:relative; inset:auto; width:50%; aspect-ratio:1.25 }
   pq-cockpit .lcd-hand::before { width:103%; left:auto; right:0 }
   pq-cockpit .lcd-right::before { left:0; right:auto }
   pq-cockpit .lcd-left { --axis:61.375% }
@@ -114,7 +130,6 @@ pq-cockpit li svg { display:block; width:32px; height:32px; margin:0 auto 12px; 
   pq-cockpit .lcd-throttle { width:62.83%; right:-2.2%; top:42.9% }
   pq-cockpit :is(.lcd-gear-hint,.lcd-throttle-hint) { font-size:clamp(12px,2.4cqw,16px) }
   pq-cockpit .lcd-throttle-hint { width:100%; white-space:normal }
-  pq-cockpit .lcd-stage { padding-bottom:7cqw }
   pq-cockpit ul { grid-template-columns:repeat(3,1fr); row-gap:26px }
   pq-cockpit li:nth-child(4) { border:none }
   pq-cockpit li { padding:0 5% }
