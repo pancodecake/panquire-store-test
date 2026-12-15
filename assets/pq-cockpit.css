@@ -28,8 +28,11 @@ pq-cockpit img { display:block; width:100%; height:auto; border-radius:4% / 11% 
 pq-cockpit img.lcd-assembly {
   position:absolute; top:3.5cqw; left:var(--lcd-center); translate:-50% 0; width:64%;
   border-radius:0; opacity:.3; filter:blur(1.3px); pointer-events:none;
-  /* Blend the assembly into the existing grips at each end. */
-  mask-image:linear-gradient(90deg,transparent 10%,black 32% 68%,transparent 90%);
+  scale:1 1.16; transform-origin:center top;
+  /* Soften the sides into the grips and fade out the extended lower edge. */
+  mask-image:linear-gradient(90deg,transparent 10%,black 32% 68%,transparent 90%),
+    linear-gradient(black 82%,transparent);
+  mask-composite:intersect;
 }
 pq-cockpit .lcd-screen :is(canvas,.lcd-lines) { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
 pq-cockpit .lcd-lines { overflow:visible; fill:white; font:550 32px var(--pq-body-font) }
