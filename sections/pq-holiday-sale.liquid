@@ -22,6 +22,15 @@
       assign original = variant.compare_at_price | default: 0
       assign discount = 0
       if variant.available
+        unless original > price
+          capture campaign_price
+            render 'pq-black-friday-sale-cents', amount: price, product_handle: product.handle
+          endcapture
+          if campaign_price != blank
+            assign original = price
+            assign price = campaign_price | plus: 0
+          endif
+        endunless
         if original > price
           assign discount = original | minus: price | times: 100.0 | divided_by: original | round
         endif
