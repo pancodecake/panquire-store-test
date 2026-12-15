@@ -97,6 +97,48 @@ if (!customElements.get('pq-cockpit')) {
     };
   }
 
+  // Inverse orthographic projection of the rubber sleeve. Keep the collar,
+  // silhouette and lighting fixed while grooves roll around the shaft.
+  function gripRenderer(drive) {
+    const image = drive.querySelector('img');
+    const canvas = drive.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    const ends = ctx.createLinearGradient(0,0,900,0);
+    ends.addColorStop(0, 'black');
+    ends.addColorStop(.243, 'black');
+    ends.addColorStop(.28, 'transparent');
+    ends.addColorStop(.91, 'transparent');
+    ends.addColorStop(.97, 'black');
+    const light = ctx.createLinearGradient(0, 90, 0, 222);
+    light.addColorStop(0, '#ffffff16');
+    light.addColorStop(.55, '#ffffff00');
+    light.addColorStop(1, '#00000066');
+    let previous;
+    return twist => {
+      if (!image.naturalWidth || previous === twist) return;
+      previous = twist;
+      ctx.clearRect(0,0,900,300);
+      if (!twist) return;
+      ctx.drawImage(image,0,0);
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-atop';
+      const angle = twist * Math.PI / 3;
+      for (let y = 90; y < 222; y++) {
+        const latitude = Math.asin((y + .5 - 156) / 66) - angle;
+        const row = 156 + 64 * Math.sin(latitude);
+        ctx.drawImage(image,218,row,656,1,218,y,656,1);
+      }
+      ctx.globalAlpha = twist;
+      ctx.fillStyle = light;
+      ctx.fillRect(218,90,656,132);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = ends;
+      ctx.fillRect(0,0,900,300);
+      ctx.restore();
+    };
+  }
+
   customElements.define('pq-cockpit', class extends HTMLElement {
     connectedCallback() {
       this.disconnectedCallback();
@@ -106,10 +148,20 @@ if (!customElements.get('pq-cockpit')) {
       const selectors = this.querySelectorAll('[data-gear]');
       const output = this.querySelector('output');
       const draw = instrument(this.querySelector('canvas'), spec.peak);
-      const state = {gear:1, speed:0, power:0, charge:.25, distance:11.1};
+      const state = {gear:1, throttle:0, speed:0, power:0, charge:.25, distance:11.1};
       const controller = this.controller = new AbortController();
       const on = (target,type,fn) => target.addEventListener(type,fn,{signal:controller.signal});
-      let held = false, pointer, last, announced;
+      const paintGrip = gripRenderer(drive);
+      const percent = this.querySelector('.lcd-right b');
+      const gearLabel = this.querySelector('.lcd-left b');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let pointer, origin, travel, last, announced, twist = 0, keyboard = false;
+      const showGrip = () => {
+        paintGrip(twist);
+        const label = Math.round(state.throttle * 100) + '% throttle';
+        if (percent.textContent !== label) percent.textContent = label;
+      };
+      on(drive.querySelector('img'),'load',showGrip);
       const render = () => {
         draw(state);
         const now = performance.now();
@@ -121,13 +173,13 @@ if (!customElements.get('pq-cockpit')) {
       function step(dt) {
         const [limit, fraction, launch] = levels[state.gear-1];
         const v = state.speed;
-        const cap = spec.speed * limit;
+        const cap = spec.speed * limit * state.throttle;
         // Illustrative 150 kg combined mass, rolling resistance and aerodynamic drag.
         const drag = .65 + .00095*v*v;
         const available = Math.min(spec.peak*fraction, spec.rated + (spec.peak-spec.rated)*Math.min(1,v/10));
-        const demand = Math.max(0, Math.min(launch, (cap-v)*1.25));
-        const driving = held && state.charge > 0 && v <= cap;
-        const force = driving ? Math.min(150*(demand+drag),available/Math.max(v,1)) : 0;
+        const demand = Math.max(0, Math.min(launch * state.throttle, (cap-v)*1.25));
+        const driving = state.throttle > 0 && state.charge > 0 && v <= cap;
+        const force = driving ? Math.min(150*(demand+drag),available * state.throttle / Math.max(v,1)) : 0;
         const target = force * Math.max(v,1);
         state.power += (target-state.power)*(-Math.expm1(-dt*9));
         if (!target && state.power < 20) state.power = 0;
@@ -138,32 +190,48 @@ if (!customElements.get('pq-cockpit')) {
       const frame = time => {
         let elapsed = Math.max(0, Math.min(.25,(time-last)/1000));
         last = time;
+        if (pointer === undefined && !keyboard && twist) {
+          // Critically damped return, with drive cut immediately on release.
+          const t = (time - returnTime) * .026;
+          twist = reduced.matches || t > 8 ? 0 : releasedAt * (1 + t) * Math.exp(-t);
+        }
         while (elapsed > 0) {
           const dt = Math.min(elapsed,1/60);
           step(dt);
           elapsed -= dt;
         }
+        showGrip();
         render();
-        this.frame = (held && state.charge) || state.speed || state.power ? requestAnimationFrame(frame) : 0;
+        this.frame = twist || state.speed || state.power ? requestAnimationFrame(frame) : 0;
       };
-      const start = () => {
-        held = true;
-        drive.toggleAttribute('data-held',true);
+      let returnTime, releasedAt;
+      const input = value => {
+        state.throttle = twist = Math.max(0, Math.min(1,value));
         if (!this.frame) {
           last = performance.now();
           this.frame = requestAnimationFrame(frame);
         }
       };
       const release = () => {
+        if (pointer === undefined && !keyboard) return;
         pointer = undefined;
-        held = false;
+        keyboard = false;
+        state.throttle = 0;
+        returnTime = performance.now();
+        releasedAt = twist;
         drive.removeAttribute('data-held');
       };
       on(drive,'pointerdown',event=>{
-        if (event.button !== 0 || held) return;
+        if (event.button !== 0 || pointer !== undefined || keyboard) return;
         pointer = event.pointerId;
+        travel = Math.min(135, Math.max(74,drive.clientWidth * .48));
+        origin = event.clientY - twist * travel;
         drive.setPointerCapture(pointer);
-        start();
+        drive.toggleAttribute('data-held',true);
+        input(twist);
+      });
+      on(drive,'pointermove',event=>{
+        if (event.pointerId === pointer) input((event.clientY-origin)/travel);
       });
       for (const type of ['pointerup','pointercancel','lostpointercapture']) {
         on(drive,type,event=>{ if (event.pointerId === pointer) release(); });
@@ -172,15 +240,19 @@ if (!customElements.get('pq-cockpit')) {
       on(drive,'keydown',event=>{
         if ([' ','Enter'].includes(event.key)) {
           event.preventDefault();
-          if (!event.repeat && !held) start();
+          if (event.repeat || pointer !== undefined) return;
+          keyboard = true;
+          drive.toggleAttribute('data-held',true);
+          input(1);
         }
       });
-      on(window,'keyup',event=>{ if (pointer === undefined && [' ','Enter'].includes(event.key)) release(); });
-      on(drive,'blur',()=>{ if (pointer === undefined) release(); });
+      on(window,'keyup',event=>{ if (keyboard && [' ','Enter'].includes(event.key)) release(); });
+      on(drive,'blur',()=>{ if (keyboard) release(); });
       on(window,'blur',release);
       on(document,'visibilitychange',release);
       const shift = delta => {
         state.gear = Math.max(1, Math.min(levels.length, state.gear + delta));
+        gearLabel.textContent = 'Gear ' + state.gear;
         for (const key of selectors) {
           const next = state.gear + Number(key.dataset.gear);
           key.setAttribute('aria-disabled', String(next < 1 || next > levels.length));

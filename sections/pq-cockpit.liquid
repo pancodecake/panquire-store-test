@@ -43,14 +43,14 @@
             </button>
           {% endfor %}
         </div>
-        <span class="lcd-hint">Tap to change gear</span>
+        <span class="lcd-hint"><b>Gear 1</b>Tap to shift</span>
       </div>
       <div class="lcd-hand lcd-right" hidden>
-        <button type="button" data-drive aria-label="Hold to accelerate">
+        <button type="button" data-drive aria-label="Drag down to accelerate, or hold Space">
           <img src="{{ 'pq-throttle.webp' | asset_url }}" width="900" height="300" loading="lazy" alt="" draggable="false">
-          <svg viewBox="0 0 24 42" aria-hidden="true"><path d="M4 3C20 4 22 30 7 38m0-10-1 11 11-2"/></svg>
+          <canvas width="900" height="300" aria-hidden="true"></canvas>
         </button>
-        <span class="lcd-hint">Hold to accelerate</span>
+        <span class="lcd-hint"><b>0% throttle</b>Drag down to accelerate</span>
       </div>
     </div>
     <p class="lcd-note">Illustrative T-01 simulation. Gear limits and acceleration are estimates.</p>
