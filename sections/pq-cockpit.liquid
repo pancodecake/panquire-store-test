@@ -15,15 +15,16 @@
         alt=""
       >
       <div class="lcd-screen">
-        <img src="{{ 'pq-t01-lcd.png' | asset_url }}" width="2081" height="755" loading="lazy" alt="T-01 full-color LCD dashboard">
-        <canvas width="2081" height="755" aria-hidden="true"></canvas>
+        <img class="lcd-faceplate" src="{{ 'pq-t01-faceplate.webp' | asset_url }}" width="2042" height="770" loading="lazy" alt="T-01 full-color LCD dashboard">
+        <img class="lcd-ready" src="{{ 'pq-t01-faceplate.webp' | asset_url }}" width="2042" height="770" loading="lazy" alt="">
+        <canvas width="2042" height="770" aria-hidden="true"></canvas>
         {% for layout in (1..2) %}
           {% if layout == 1 %}
-            {% assign lines = '164,152 130,152 -10,12 -390,12|444,71 476,71 599,-52 833,-52|746,154 780,154 922,12 1250,12|365,204 320,204 98,426 -130,426|621,205 660,205 881,426 1242,426|450,279 490,279 716,505 916,505' %}
+            {% assign lines = '190,169 152,169 -5,12 -390,12|522,93 552,93 697,-52 885,-52|716,169 750,169 907,12 1250,12|373,220 328,220 122,426 -130,426|591,225 630,225 831,426 1242,426|455,282 495,282 718,505 916,505' %}
           {% else %}
-            {% assign lines = '164,152 128,152 340,-60 0,-60|444,71 490,71 280,-139 552,-139|746,154 780,154 566,-60 900,-60|410,204 380,204 207,377 0,377|570,216 590,216 751,377 900,377|450,279 475,279 300,454 540,454' %}
+            {% assign lines = '190,169 147,169 376,-60 0,-60|522,93 540,93 755,-122 900,-122|716,169 747,169 862,54 862,-42 900,-42|389,225 359,225 207,377 0,377|592,226 621,226 772,377 900,377|455,282 472,282 300,454 540,454' %}
           {% endif %}
-          <svg class="lcd-lines lcd-lines-{{ layout }}" viewBox="0 0 900 326.526" aria-hidden="true">
+          <svg class="lcd-lines lcd-lines-{{ layout }}" viewBox="0 0 900 339.37" aria-hidden="true">
             {% assign paths = lines | split: '|' %}
             {% for points in paths %}
               {% assign start = points | split: ' ' | first | split: ',' %}

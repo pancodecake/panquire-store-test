@@ -16,7 +16,7 @@ if (!customElements.get('pq-cockpit')) {
     };
   }
 
-  // Coordinates in the original 2081 × 755 artwork.
+  // Coordinates in the 2042 × 770 faceplate artwork.
   const digits = ['abcdef','bc','abged','abgcd','fgbc','afgcd','afgecd','abc','abcdefg','abcdfg'];
   const bars = {
     a:'M5 1H95L80 16H20Z', g:'M4 65L18 57H82L96 65L82 73H18Z',
@@ -24,18 +24,33 @@ if (!customElements.get('pq-cockpit')) {
     d:'M5 129H95L80 114H20Z', e:'M2 127V70L17 76V112Z', f:'M2 3V60L17 54V18Z'
   };
   const glyphs = digits.map(keys => new Path2D([...keys].map(key => bars[key]).join(' ')));
+  const speedWell = new Path2D('M770 195H1240L1201 347L1188 440H744L754 338L775 280H762Z');
+  const inactiveMarks = [
+    [189,117,180,62], [190,199,82,81], [190,540,125,102],
+    [591,119,73,67], [668,118,247,67], [1169,118,215,68],
+    [1664,117,187,64], [1764,199,82,50], [1769,503,80,80],
+    [688,221,75,53], [615,272,66,57], [592,345,121,43],
+    [1251,225,81,47], [1240,282,82,69], [1199,356,129,82],
+    [941,440,151,36], [675,408,65,55], [652,475,178,48],
+    [529,583,58,54], [679,570,174,66], [1236,564,127,82],
+    [1447,579,63,62], [1547,619,128,34], [1684,587,174,66]
+  ];
 
   function instrument(canvas, peak) {
     const ctx = canvas.getContext('2d');
     const previous = {};
-    function field(key, value, rect, paint) {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = 'rgba(0,0,0,.26)';
+    for (const rect of inactiveMarks) ctx.fillRect(...rect);
+    function field(key, value, rect, paint, outline) {
       if (previous[key] === value) return;
       previous[key] = value;
-      ctx.clearRect(...rect);
       ctx.save();
       ctx.beginPath();
       ctx.rect(...rect);
       ctx.clip();
+      if (outline) ctx.clip(outline);
+      ctx.clearRect(...rect);
       ctx.fillStyle = 'black';
       ctx.fillRect(...rect);
       ctx.fillStyle = '#fafcff';
@@ -67,31 +82,49 @@ if (!customElements.get('pq-cockpit')) {
       const kw = (power / 1000).toFixed(1);
       const pct = Math.ceil(charge * 100);
       const odo = distance.toFixed(1);
-      field('gear',gear,[388,298,122,109],()=>write(String(gear),gear === 1 ? 370 : 399,306,77,90,0,.24));
-      field('speed',kmh,[775,125,453,294],()=>write(String(kmh).padStart(2,'0'),810,175,181,228,18,.23));
-      ctx.fillStyle = 'black';
-      ctx.fillRect(1228,150,50,153);
-      field('power',kw,[1540,310,176,81],()=>write(kw.padStart(4,'0'),1550,329,43,54,3));
-      field('pct',pct,[1260,430,132,76],()=>write(String(pct).padStart(2,'0'),1282,446,46,53,8));
-      field('odo',odo,[828,536,434,109],()=>write(odo.padStart(7,'0'),854,548,59,76,7,0));
-      field('bar',pct,[850,451,364,34],()=>{
-        ctx.beginPath();
-        ctx.roundRect(850,462,363*pct/100,20,6);
-        ctx.fill();
+      field('gear',gear,[420,325,118,111],()=>write(String(gear),gear === 1 ? 413 : 435,336,63,87,0,.23));
+      field('speed',kmh,[743,195,500,245],()=>{
+        const speed = String(kmh).padStart(2,'0');
+        if (speed.length > 2) write(speed[0],760,215,45,213,0,.22);
+        write(speed.slice(-2),812,215,173,213,13,.21);
+      },speedWell);
+      field('power',kw,[1478,349,149,65],()=>write(kw.padStart(4,'0'),1488,356,36,52,4,.2));
+      field('pct',pct,[1199,456,145,67],()=>{
+        const value = String(pct).padStart(2,'0');
+        write(value,1330-value.length*42,470,36,47,6);
+      });
+      field('odo',odo,[856,556,378,90],()=>write(odo.padStart(7,'0'),865,570,51,66,6,0));
+      field('bar',pct,[847,478,336,29],()=>{
+        for (let segment = 0; segment < 5; segment++) {
+          const x = 852 + segment * 66.4;
+          const fill = Math.max(0,Math.min(1,pct / 20 - segment));
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = '#263752';
+          ctx.beginPath();
+          ctx.roundRect(x,485,62,19,4);
+          ctx.fill();
+          if (fill > 0) {
+            ctx.save();
+            ctx.clip();
+            ctx.fillStyle = '#fafcff';
+            ctx.fillRect(x,485,62 * fill,19);
+            ctx.restore();
+          }
+        }
       });
       const lit = Math.round(power / peak * 8);
       if (lit === previous.lit) return;
       previous.lit = lit;
       ctx.save();
       ctx.beginPath();
-      ctx.arc(1629,356,196,0,Math.PI*2);
-      ctx.arc(1629,356,107,0,Math.PI*2,true);
+      ctx.arc(1552,383,162,0,Math.PI*2);
+      ctx.arc(1552,383,108,0,Math.PI*2,true);
       ctx.clip();
-      ctx.clearRect(1430,155,400,400);
+      ctx.clearRect(1389,220,326,326);
       ctx.fillStyle = 'rgba(0,0,0,.78)';
       ctx.beginPath();
-      ctx.arc(1629,356,198,(163-lit*36.5)*Math.PI/180,-129*Math.PI/180,true);
-      ctx.lineTo(1629,356);
+      ctx.arc(1552,383,164,(163-lit*36.5)*Math.PI/180,-129*Math.PI/180,true);
+      ctx.lineTo(1552,383);
       ctx.fill();
       ctx.restore();
     };
