@@ -1,0 +1,76 @@
+{% if product.handle == 't-01' %}
+  {% capture specs %}{% render 'pq-model-data', model: product.handle, field: 'rows' %}{% endcapture %}
+  {{ 'pq-cockpit.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'pq-cockpit.js' | asset_url }}" defer></script>
+  <pq-cockpit class="pq" data-specs="{{ specs | strip | escape | newline_to_br | replace: '<br />', ';' }}">
+    <div class="lcd-kicker">Intelligent cockpit</div>
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <p>{{ section.settings.description | escape }}</p>
+    <div class="lcd-stage">
+      <div class="lcd-screen">
+        <img src="{{ 'pq-t01-lcd.png' | asset_url }}" width="2081" height="755" loading="lazy" alt="T-01 full-color LCD dashboard">
+        <canvas width="2081" height="755" aria-hidden="true"></canvas>
+        {% for layout in (1..2) %}
+          {% if layout == 1 %}
+            {% assign lines = '164,152 130,152 30,52 -242,52|444,71 476,71 582,-35 765,-35|746,154 780,154 882,52 1140,52|365,204 320,204 185,339 -245,339|621,205 660,205 794,339 1160,339|450,279 490,279 609,398 755,398' %}
+          {% else %}
+            {% assign lines = '164,152 128,152 340,-60 0,-60|444,71 490,71 280,-139 552,-139|746,154 780,154 566,-60 900,-60|410,204 380,204 207,377 0,377|570,216 590,216 751,377 900,377|450,279 475,279 300,454 540,454' %}
+          {% endif %}
+          <svg class="lcd-lines lcd-lines-{{ layout }}" viewBox="0 0 900 326.526" aria-hidden="true">
+            {% assign paths = lines | split: '|' %}
+            {% for points in paths %}
+              {% assign start = points | split: ' ' | first | split: ',' %}
+              {% assign end = points | split: ' ' | last | split: ',' %}
+              <polyline points="{{ points }}"/>
+              <circle cx="{{ start[0] }}" cy="{{ start[1] }}" r="6"/>
+              <circle cx="{{ start[0] }}" cy="{{ start[1] }}" r="2"/>
+              {% assign key = 'label' | append: forloop.index %}
+              {% if layout == 2 %}
+                {% if forloop.index == 4 or forloop.index == 5 %}
+                  {% assign key = 'short' | append: forloop.index %}
+                {% endif %}
+              {% endif %}
+              <text x="{{ end[0] }}" y="{{ end[1] | minus: 12 }}" text-anchor="{% if forloop.index == 1 or forloop.index == 4 %}start{% else %}end{% endif %}">{{ section.settings[key] | escape }}</text>
+            {% endfor %}
+          </svg>
+        {% endfor %}
+      </div>
+      <button hidden type="button" data-gear>Change<br>gear</button>
+      <button hidden type="button" data-drive>Hold to<br>accelerate</button>
+    </div>
+    <p class="lcd-note">Illustrative T-01 simulation. Gear limits and acceleration are estimates.</p>
+    <output class="visually-hidden"></output>
+    <ul>
+      {% assign icons = 'M2 4h20v13H2z M12 17v4m-5 0h10|M12 2C9 7 4 11 4 15a8 8 0 0 0 16 0C20 11 15 7 12 2Z|M2 6h20M2 12h20M2 18h20M7 4v4m10 2v4M9 16v4|M12 2 1 21h22ZM12 9v5m0 3v1|M5 6l14 12-7 5V1l7 5L5 18|M1 7l11-5 11 5-11 5ZM1 12l11 5 11-5M1 17l11 5 11-5' | split: '|' %}
+      {% for icon in icons %}
+        {% assign key = 'feature' | append: forloop.index %}
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icon }}"/></svg>{{ section.settings[key] | escape }}</li>
+      {% endfor %}
+    </ul>
+  </pq-cockpit>
+{% endif %}
+{% schema %}
+{
+  "name":"T-01 LCD cockpit",
+  "presets":[{"name":"T-01 LCD cockpit"}],
+  "enabled_on":{"templates":["product"]},
+  "settings":[
+    {"type":"text","id":"short4","label":"Mobile gauge","default":"Battery bar"},
+    {"type":"text","id":"short5","label":"Mobile percentage","default":"Charge"},
+    {"type":"text","id":"label1","label":"Callout 1","default":"Gear / riding mode"},
+    {"type":"text","id":"label2","label":"Callout 2","default":"Current speed"},
+    {"type":"text","id":"label3","label":"Callout 3","default":"Power output"},
+    {"type":"text","id":"label4","label":"Callout 4","default":"Battery level"},
+    {"type":"text","id":"label5","label":"Callout 5","default":"Battery state of charge"},
+    {"type":"text","id":"label6","label":"Callout 6","default":"Odometer"},
+    {"type":"text","id":"feature1","label":"Feature 1","default":"Large full-color LCD display"},
+    {"type":"text","id":"feature2","label":"Feature 2","default":"Water resistance"},
+    {"type":"text","id":"feature3","label":"Feature 3","default":"Riding mode control"},
+    {"type":"text","id":"feature4","label":"Feature 4","default":"System monitoring and alerts"},
+    {"type":"text","id":"feature5","label":"Feature 5","default":"Bluetooth and app connectivity"},
+    {"type":"text","id":"feature6","label":"Feature 6","default":"Advanced diagnostics"},
+    {"type":"text","id":"heading","label":"Heading","default":"Every detail. At a glance."},
+    {"type":"text","id":"description","label":"Description","default":"A full-color LCD dashboard designed to keep essential riding information clearly in view."}
+  ]
+}
+{% endschema %}

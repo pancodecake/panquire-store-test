@@ -1,0 +1,54 @@
+pq-cockpit.pq {
+  display:block; background:#070809; color:white; text-align:center;
+  padding:clamp(36px,5vw,88px) 3%; container-type:inline-size; overflow:clip;
+}
+pq-cockpit .lcd-kicker {
+  display:flex; align-items:center; justify-content:center; gap:1em;
+  font:bold clamp(11px,1.1vw,16px) var(--pq-body-font); letter-spacing:.29em; text-transform:uppercase;
+}
+pq-cockpit .lcd-kicker::before, pq-cockpit .lcd-kicker::after {
+  content:""; width:5em; height:1px; background:#dbaf68;
+}
+pq-cockpit.pq h2 {
+  margin:12px auto; text-transform:uppercase; font-size:clamp(32px,4vw,68px);
+  letter-spacing:-.045em; line-height:1.03; font-weight:850;
+  background:linear-gradient(#ffedbf,#dea758 66%,#ffe6ac); background-clip:text; color:transparent;
+}
+pq-cockpit.pq p { color:#c1c6ce; font-size:clamp(15px,1.25vw,19px); max-width:65ch; margin:auto }
+pq-cockpit .lcd-stage { position:relative; max-width:1600px; margin:24px auto; container-type:inline-size }
+pq-cockpit .lcd-screen { position:relative; width:56.25%; margin:auto; top:7cqw }
+pq-cockpit .lcd-stage { height:min(34cqw,544px) }
+pq-cockpit img { display:block; width:100%; height:auto; border-radius:4% / 11% }
+pq-cockpit :is(canvas,.lcd-lines) { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+pq-cockpit .lcd-lines { overflow:visible; fill:white; font:550 23px var(--pq-body-font) }
+pq-cockpit polyline, pq-cockpit circle { stroke:white; stroke-width:1.8; fill:none }
+pq-cockpit circle { fill:#090909 }
+pq-cockpit circle + circle { fill:white; stroke:none }
+pq-cockpit .lcd-lines-2 { display:none }
+pq-cockpit.pq button {
+  position:absolute; top:50%; translate:0 -50%; width:9%; aspect-ratio:1; padding:0;
+  border-radius:50%; border:0; background:#fafafa; color:#101114;
+  font:800 1cqw/1.2 var(--pq-body-font); text-transform:uppercase;
+  box-shadow:0 4px #aaa,inset 0 -3px 5px #0002; transition:transform .16s,box-shadow .16s;
+  touch-action:none; user-select:none; -webkit-touch-callout:none;
+}
+pq-cockpit [data-gear] { left:5% }
+pq-cockpit [data-drive] { right:5% }
+pq-cockpit.pq button:is(:active,[data-held]) { transform:translateY(3px); box-shadow:inset 0 6px 14px #0004 }
+pq-cockpit.pq button:focus-visible { outline:3px solid #edbf77; outline-offset:6px }
+pq-cockpit.pq .lcd-note { font-size:14px; color:#abb0ba }
+pq-cockpit ul { display:grid; grid-template-columns:repeat(6,1fr); list-style:none; margin:40px auto 0; padding:0; max-width:1600px }
+pq-cockpit li { padding:0 10%; border-inline-start:1px solid #383838; font-size:clamp(14px,1.2vw,18px); line-height:1.3; font-weight:600; text-wrap:balance }
+pq-cockpit li:first-child { border:none }
+pq-cockpit li svg { display:block; width:32px; height:32px; margin:0 auto 12px; fill:none; stroke:#e7ba70; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round }
+@container (width < 980px) {
+  pq-cockpit .lcd-stage { height:auto; display:flex; flex-wrap:wrap; justify-content:center; gap:10cqw; padding:21cqw 0 4px }
+  pq-cockpit .lcd-screen { width:100%; top:0; margin-bottom:6cqw }
+  pq-cockpit .lcd-lines-1 { display:none }
+  pq-cockpit .lcd-lines-2 { display:block; font-size:31px; stroke-width:2 }
+  pq-cockpit.pq button { position:static; translate:none; width:clamp(98px,22cqw,130px); font-size:clamp(11px,2.4cqw,14px) }
+  pq-cockpit ul { grid-template-columns:repeat(3,1fr); row-gap:26px }
+  pq-cockpit li:nth-child(4) { border:none }
+  pq-cockpit li { padding:0 5% }
+}
+@media (prefers-reduced-motion:reduce) { pq-cockpit.pq button { transition:none } }
