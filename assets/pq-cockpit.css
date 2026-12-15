@@ -76,10 +76,12 @@ pq-cockpit [data-gear="-1"] svg { rotate:180deg }
 pq-cockpit.pq [aria-disabled="true"] { color:#848484; cursor:default }
 pq-cockpit.pq [data-drive] {
   /* Match the visible collar and tip to the handlebar artwork. */
-  position:absolute; top:51.4%; translate:0 -50%; width:58%; right:1.85%;
+  position:absolute; top:51.6%; translate:0 -50%; width:59.2%; right:1.8%;
+  aspect-ratio:2.15;
   cursor:grab; filter:drop-shadow(0 0 1px #c8d0d454);
 }
 pq-cockpit [data-drive]::after { content:""; position:absolute; inset:-14px 0 }
+pq-cockpit [data-drive] img { height:100%; border-radius:0 }
 pq-cockpit [data-drive] canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
 pq-cockpit.pq [data-drive][data-held] { cursor:grabbing; filter:drop-shadow(0 0 1.5px #c8d0d480) }
 pq-cockpit.pq [data-gear][aria-disabled="false"]:active { transform:translateY(2px) scale(.93); transition-duration:.06s }
@@ -104,7 +106,7 @@ pq-cockpit li svg { display:block; width:32px; height:32px; margin:0 auto 12px; 
   pq-cockpit .lcd-left { --axis:61.375% }
   pq-cockpit .lcd-right { --axis:65% }
   pq-cockpit .lcd-rocker { width:max(11.33%,31px); top:42.6% }
-  pq-cockpit.pq [data-drive] { width:59.74%; right:-1.1%; top:42.7% }
+  pq-cockpit.pq [data-drive] { width:60.98%; right:-1.15%; top:42.9% }
   pq-cockpit .lcd-hand .lcd-hint { left:50%; font-size:clamp(12px,2.4cqw,16px); bottom:-4% }
   pq-cockpit .lcd-stage { padding-bottom:7cqw }
   pq-cockpit ul { grid-template-columns:repeat(3,1fr); row-gap:26px }
