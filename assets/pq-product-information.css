@@ -50,7 +50,7 @@
   color: var(--color-text-on-gold);
 }
 
-.pq-product-information .media-gallery--panquire .media-fit-contain :is(img, .deferred-media__poster-image) {
+.pq-product-information .media-gallery--panquire .product-media img {
   background-color: transparent;
   object-fit: contain;
 }
