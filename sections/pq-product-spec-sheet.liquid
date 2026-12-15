@@ -1,0 +1,115 @@
+{%- liquid
+  assign base_rows = product.metafields.custom.panquire_specifications.value
+  if base_rows == blank
+    capture base_rows
+      render 'pq-model-data', model: product.handle, field: 'rows', model_product: product
+    endcapture
+  endif
+  assign additions = product.metafields.panquire.specification_additions.value
+  assign rows = base_rows | append: '<br />' | append: additions | newline_to_br | split: '<br />'
+  assign shown_labels = '|'
+-%}
+{%- capture specs -%}
+  {%- for row in rows -%}
+    {%- liquid
+      assign cells = row | split: '|'
+      assign label = cells[1] | strip
+      assign value = cells[2] | strip
+      assign normalized_label = label | downcase
+      assign label_key = normalized_label | prepend: '|' | append: '|'
+    -%}
+    {%- if label != blank and value != blank -%}
+      {%- unless shown_labels contains label_key -%}
+        <div class="pq-product-spec-sheet__row">
+          <dt>{{ label | escape }}</dt>
+          <dd><bdi>{{ value | escape }}</bdi></dd>
+        </div>
+        {%- assign shown_labels = shown_labels | append: normalized_label | append: '|' -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{% if specs != blank %}
+  <section class="pq-product-spec-sheet" aria-labelledby="ProductSpecsHeading-{{ section.id }}">
+    <h2 id="ProductSpecsHeading-{{ section.id }}" class="heading-gold">
+      {% if section.settings.heading != blank %}
+        {{ section.settings.heading | escape }}
+      {% else %}
+        {{ product.title | escape }} &mdash; {{ 'panquire.storefront.complete_specifications' | t }}
+      {% endif %}
+    </h2>
+    {% if section.settings.description != blank %}
+      <div class="pq-product-spec-sheet__intro rte">{{ section.settings.description }}</div>
+    {% endif %}
+    <dl class="pq-product-spec-sheet__values">{{ specs }}</dl>
+  </section>
+{% endif %}
+
+{% stylesheet %}
+  .pq-product-spec-sheet {
+    width: min(var(--pq-content-max), calc(100% - 2 * var(--pq-content-gutter)));
+    margin-inline: auto;
+    padding-block: clamp(2rem, 6vw, 4.5rem);
+  }
+
+  .pq-product-spec-sheet h2 {
+    margin: 0;
+    font-size: clamp(1.65rem, 3.3vw, 2.75rem);
+    text-wrap: balance;
+  }
+
+  .pq-product-spec-sheet__intro {
+    margin-block-start: .6rem;
+    color: var(--color-text-secondary);
+  }
+
+  .pq-product-spec-sheet__values {
+    display: grid;
+    margin-block: clamp(1.25rem, 3vw, 2.25rem) 0;
+    color: var(--color-text-primary);
+  }
+
+  .pq-product-spec-sheet__row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: .75rem;
+    align-items: baseline;
+    padding-block: .85rem;
+    border-block-end: 1px solid var(--color-border);
+    font-size: .875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .pq-product-spec-sheet__row dt {
+    color: var(--color-text-secondary);
+  }
+
+  .pq-product-spec-sheet__row dd {
+    margin: 0;
+    text-align: end;
+    font-family: ui-monospace, Consolas, monospace;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 750px) {
+    .pq-product-spec-sheet__values {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Panquire spec sheet",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave blank to use the product name." },
+    { "type": "richtext", "id": "description", "label": "Introduction" }
+  ],
+  "presets": [{ "name": "Panquire spec sheet" }]
+}
+{% endschema %}

@@ -1,42 +1,73 @@
-{% if product.handle == 't-01' and section.blocks.size > 0 %}
+{% if product.handle == section.settings.model and section.blocks.size > 0 %}
   {{ 'pq-t01-ride-stories.css' | asset_url | stylesheet_tag }}
 
-  <div class="pq-ride-stories">
+  <div class="pq-ride-stories pq-ride-stories--{{ section.settings.model }}">
     {% for block in section.blocks %}
       {% liquid
-        case block.settings.scene
-          when 'control'
-            assign photo = 'pq-t01-control.jpg'
-            assign photo_width = 1440
-            assign photo_height = 810
-          when 'range'
-            assign photo = 'pq-t01-range.jpg'
-            assign photo_width = 1124
-            assign photo_height = 1399
-          else
-            assign photo = 'pq-t01-trail.jpg'
-            assign photo_width = 1440
-            assign photo_height = 810
-        endcase
+        assign photo_large = nil
+        assign layout_index = forloop.index0 | modulo: 2
+        if section.settings.model == 't-02'
+          assign photo_width = 720
+          assign photo_large_width = 900
+          case block.settings.scene
+            when 'control'
+              assign photo = 'pq-t02-power-720.webp'
+              assign photo_large = 'pq-t02-power-900.webp'
+              assign photo_height = 406
+            when 'range'
+              assign photo = 'pq-t02-range-720.webp'
+              assign photo_large = 'pq-t02-range-900.webp'
+              assign photo_height = 406
+            else
+              assign photo = 'pq-t02-chassis-720.webp'
+              assign photo_large = 'pq-t02-chassis-1050.webp'
+              assign photo_large_width = 1050
+              assign photo_height = 405
+          endcase
+        else
+          case block.settings.scene
+            when 'control'
+              assign photo = 'pq-t01-control.jpg'
+              assign photo_width = 1440
+              assign photo_height = 810
+            when 'range'
+              assign photo = 'pq-t01-range.jpg'
+              assign photo_width = 1124
+              assign photo_height = 1399
+            else
+              assign photo = 'pq-t01-trail.jpg'
+              assign photo_width = 1440
+              assign photo_height = 810
+          endcase
+        endif
       %}
       <section
-        class="pq-ride-story pq-ride-story--{{ block.settings.scene }}{% cycle '', ' pq-ride-story--reverse' %}"
-        aria-labelledby="RideStory-{{ block.id }}"
+        class="pq-ride-story pq-ride-story--{{ block.settings.scene }}{% if layout_index == 1 %} pq-ride-story--reverse{% endif %}"
+        aria-labelledby="RideStory-{{ section.id }}-{{ block.id }}"
         {{ block.shopify_attributes }}
       >
         <div class="pq-ride-story__media">
           {% if block.settings.image != blank %}
+            {% assign image_alt = block.settings.image.alt | default: block.settings.image_alt %}
             {{
               block.settings.image
               | image_url: width: 1440
-              | image_tag: widths: '480, 720, 960, 1440', sizes: '(min-width: 1000px) 660px, 100vw', loading: 'lazy'
+              | image_tag:
+                widths: '480, 720, 960, 1440',
+                sizes: '(min-width: 1020px) 666px, (min-width: 750px) 68vw, calc(100vw - 32px)',
+                alt: image_alt,
+                loading: 'lazy'
             }}
           {% else %}
             <img
               src="{{ photo | asset_url }}"
               width="{{ photo_width }}"
               height="{{ photo_height }}"
-              alt=""
+              alt="{{ block.settings.image_alt | escape }}"
+              {% if photo_large %}
+                srcset="{{ photo | asset_url }} {{ photo_width }}w, {{ photo_large | asset_url }} {{ photo_large_width }}w"
+                sizes="(min-width: 1020px) 666px, (min-width: 750px) 68vw, calc(100vw - 32px)"
+              {% endif %}
               loading="lazy"
               decoding="async"
             >
@@ -44,8 +75,11 @@
         </div>
         <div class="pq-ride-story__copy">
           <p class="pq-ride-story__eyebrow">{{ block.settings.eyebrow | escape }}</p>
-          <h2 id="RideStory-{{ block.id }}">{{ block.settings.heading | escape | newline_to_br }}</h2>
+          <h2 id="RideStory-{{ section.id }}-{{ block.id }}">{{ block.settings.heading | escape | newline_to_br }}</h2>
           <p class="pq-ride-story__body">{{ block.settings.description | escape }}</p>
+          {% if block.settings.details != blank %}
+            <div class="pq-ride-story__body rte">{{ block.settings.details }}</div>
+          {% endif %}
         </div>
       </section>
     {% endfor %}
@@ -54,8 +88,21 @@
 
 {% schema %}
 {
-  "name": "T-01 ride stories",
+  "name": "Panquire ride stories",
   "max_blocks": 3,
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    {
+      "type": "select",
+      "id": "model",
+      "label": "Product model",
+      "default": "t-01",
+      "options": [
+        { "value": "t-01", "label": "T-01" },
+        { "value": "t-02", "label": "T-02" }
+      ]
+    }
+  ],
   "blocks": [
     {
       "type": "story",
@@ -67,15 +114,17 @@
           "label": "Default photo",
           "default": "trail",
           "options": [
-            { "value": "trail", "label": "Forest trail" },
-            { "value": "control", "label": "Dirt jump" },
-            { "value": "range", "label": "Wooded slope" }
+            { "value": "trail", "label": "Trail or cornering" },
+            { "value": "control", "label": "Handlebar control" },
+            { "value": "range", "label": "Range and terrain" }
           ]
         },
         { "type": "image_picker", "id": "image", "label": "Custom photo" },
+        { "type": "text", "id": "image_alt", "label": "Photo alternative text" },
         { "type": "text", "id": "eyebrow", "label": "Label" },
         { "type": "textarea", "id": "heading", "label": "Heading" },
-        { "type": "textarea", "id": "description", "label": "Description" }
+        { "type": "textarea", "id": "description", "label": "Description" },
+        { "type": "richtext", "id": "details", "label": "Additional details" }
       ]
     }
   ]

@@ -50,6 +50,21 @@
   color: var(--color-text-on-gold);
 }
 
+.pq-product-information .media-gallery--panquire .media-fit-contain :is(img, .deferred-media__poster-image) {
+  background-color: transparent;
+  object-fit: contain;
+}
+
+.pq-product-information .media-gallery--panquire .slideshow-controls__thumbnail {
+  min-inline-size: 64px;
+}
+
+@media (max-width: 749px) {
+  .pq-product-information .media-gallery--panquire .slideshow-controls__thumbnails-container {
+    overflow: auto hidden;
+  }
+}
+
 .pq-product-facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));

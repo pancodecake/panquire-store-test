@@ -35,9 +35,19 @@
   --story-image-focus: 50% 49%;
 }
 
+.pq-ride-stories--t-02 .pq-ride-story {
+  --story-image-width: 68%;
+  --story-image-focus: 67% center;
+}
+
+.pq-ride-stories--t-02 .pq-ride-story--range {
+  --story-image-focus: center 44%;
+}
+
 .pq-ride-story__media {
   position: absolute;
-  inset: 0 0 0 auto;
+  inset-block: 0;
+  inset-inline: auto 0;
   z-index: -1;
   inline-size: var(--story-image-width);
 }
@@ -54,6 +64,10 @@
   object-position: var(--story-image-focus);
 }
 
+.pq-ride-stories--t-02 .pq-ride-story__media img {
+  filter: contrast(1.06) saturate(1.08);
+}
+
 .pq-ride-story__media::after {
   position: absolute;
   inset: 0;
@@ -65,7 +79,8 @@
 
 .pq-ride-story__copy {
   inline-size: 52%;
-  padding: 36px 0 36px clamp(28px, 6.5vw, 76px);
+  padding-block: 36px;
+  padding-inline-start: clamp(28px, 6.5vw, 76px);
 }
 
 .pq-ride-story--reverse .pq-ride-story__copy {
@@ -99,12 +114,20 @@
   text-transform: uppercase;
 }
 
+.pq-ride-story__body a {
+  color: var(--color-text-accent);
+  text-underline-offset: .2em;
+}
+
 .pq-ride-story__body {
   max-inline-size: 47ch;
   margin: 17px 0 0;
   color: var(--color-text-secondary);
   font: 400 13px/1.5 var(--pq-body-font);
 }
+
+[dir='rtl'] .pq-ride-story { --story-fade-direction: to left; }
+[dir='rtl'] .pq-ride-story--reverse { --story-fade-direction: to right; }
 
 @media (max-width: 749px) {
   .pq-ride-stories {

@@ -16,16 +16,17 @@
           "type": "_product-media-gallery",
           "static": true,
           "settings": {
+            "panquire_gallery": true,
             "media_presentation": "carousel",
             "media_columns": "two",
             "image_gap": 4,
             "large_first_image": false,
             "slideshow_controls_style": "thumbnails",
-            "slideshow_mobile_controls_style": "dots",
+            "slideshow_mobile_controls_style": "thumbnails",
             "thumbnail_position": "bottom",
-            "thumbnail_width": 64,
-            "thumbnail_radius": 8,
-            "aspect_ratio": "adapt",
+            "thumbnail_width": 72,
+            "thumbnail_radius": 0,
+            "aspect_ratio": "1",
             "constrain_to_viewport": true,
             "media_fit": "contain",
             "media_radius": 0,
@@ -324,11 +325,66 @@
         "control",
         "range"
       ],
+      "settings": { "model": "t-01" }
+    },
+    "panquire_t02_ride_stories": {
+      "type": "pq-t01-ride-stories",
+      "blocks": {
+        "power": {
+          "type": "story",
+          "settings": {
+            "scene": "control",
+            "eyebrow": "T-02 / 01",
+            "image_alt": "Panquire T-02 electric dirt bike being ridden off road",
+            "heading": "Choose your power at the handlebar",
+            "description": "On a tight trail, you can select low power from the handlebar and switch to medium or high as the terrain opens up. There’s no clutch to work when you slow for a turn. The 72V system feeds a mid-mounted motor rated for 6 kW continuous and 13 kW peak. Those figures describe the motor’s output. Traction, rider weight and the terrain all affect how the bike accelerates."
+          }
+        },
+        "range": {
+          "type": "story",
+          "settings": {
+            "scene": "range",
+            "eyebrow": "T-02 / 02",
+            "image_alt": "Panquire T-02 electric dirt bike on a trail",
+            "heading": "Plan your range around the route",
+            "description": "At 72V and 41Ah, the removable battery has 2.952 kWh of nominal energy. Use the stated Eco range as a starting point for a trail loop, with charge in reserve for the ride back. Long climbs, soft ground, cold weather and higher speeds can all shorten the distance. Back home, you can remove the pack and charge it with the supplied 18A charger."
+          }
+        },
+        "chassis": {
+          "type": "story",
+          "settings": {
+            "scene": "trail",
+            "eyebrow": "T-02 / 03",
+            "image_alt": "Panquire T-02 rider turning on loose ground",
+            "heading": "Set the chassis up for the way you ride",
+            "description": "The 60 kg T-02 uses an aluminum alloy frame, a 19-inch front wheel and a 17-inch rear wheel. The larger front wheel helps roll over roots and ruts. You can adjust rear shock compression, rebound and preload, and set the brake lever reach to suit your hands.",
+            "details": "<p>When comparing a high-performance electric dirt bike, check the parts you’ll use and maintain every ride: suspension, brakes, tires and chain. Follow the owner’s manual for routine care and <a href=\"/pages/contact\">ask Panquire about compatible replacement parts</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "power",
+        "range",
+        "chassis"
+      ],
+      "settings": {
+        "model": "t-02"
+      }
+    },
+    "panquire_product_spec_sheet": {
+      "type": "pq-product-spec-sheet",
+      "settings": {}
+    },
+    "panquire_product_faq": {
+      "type": "pq-product-faq",
       "settings": {}
     }
   },
   "order": [
     "main",
-    "panquire_t01_ride_stories"
+    "panquire_t01_ride_stories",
+    "panquire_t02_ride_stories",
+    "panquire_product_spec_sheet",
+    "panquire_product_faq"
   ]
 }

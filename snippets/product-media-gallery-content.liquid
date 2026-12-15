@@ -26,13 +26,19 @@
 {%- endif -%}
 {%- liquid
   assign selected_product = closest.product
+  assign curated_media = nil
+  if block_settings.panquire_gallery and selected_product.handle != 't-03'
+    assign curated_media = selected_product.metafields.panquire.gallery_media.value
+  endif
+  assign gallery_media = curated_media | default: selected_product.media
   assign selected_variant_media = selected_product.selected_or_first_available_variant.featured_media
-
-  if block_settings.hide_variants and selected_variant_media == blank
-    assign selected_variant_media = selected_product.featured_media
+  if curated_media != blank and selected_variant_media
+    assign selected_variant_media = gallery_media | where: 'id', selected_variant_media.id | first
+  elsif curated_media == blank and block_settings.hide_variants
+    assign selected_variant_media = selected_variant_media | default: selected_product.featured_media
   endif
 
-  assign first_3d_model = selected_product.media | where: 'media_type', 'model' | first
+  assign first_3d_model = gallery_media | where: 'media_type', 'model' | first
 
   if block_settings.hide_variants
     assign variant_images = selected_product.images | where: 'attached_to_variant?', true | map: 'src'
@@ -68,13 +74,13 @@
 
   assign slideshow_controls_style = block_settings.slideshow_controls_style
   # Use a counter instead of dots when there are many images to avoid cropping/overflow.
-  if slideshow_controls_style == 'dots' and selected_product.media.size > 15
+  if slideshow_controls_style == 'dots' and gallery_media.size > 15
     assign slideshow_controls_style = 'counter'
   endif
 
   assign render_slideshow_arrows = false
 
-  if selected_product.media.size <= 1
+  if gallery_media.size <= 1
     assign slideshow_class = 'product-media-gallery__slideshow--single-media slideshow--single-media'
   else
     assign slideshow_class = ''
@@ -122,24 +128,22 @@
     endif
   endif
 
-  assign sorted_media = '' | split: ','
+  assign sorted_media = gallery_media
   if selected_variant_media
-    assign sorted_media = sorted_media | concat: selected_product.media | where: 'id', selected_variant_media.id
+    assign sorted_media = gallery_media | where: 'id', selected_variant_media.id
 
-    for media in selected_product.media
+    for media in gallery_media
       if block_settings.hide_variants and variant_images contains media.src and sorted_media.size > 0
         continue
       endif
 
       if media.id != selected_variant_media.id
-        assign found_media = selected_product.media | where: 'id', media.id
+        assign found_media = gallery_media | where: 'id', media.id
         assign sorted_media = sorted_media | concat: found_media
       endif
     endfor
-  elsif block_settings.hide_variants
+  elsif block_settings.hide_variants and curated_media == blank
     assign sorted_media = '' | split: ','
-  else
-    assign sorted_media = selected_product.media
   endif
   assign has_image_drop = sorted_media | has: 'media_type', 'image'
 
@@ -396,7 +400,7 @@
   <media-gallery
     class="
       spacing-style
-      sticky-content
+      {% if block_settings.panquire_gallery %}media-gallery--panquire{% else %}sticky-content{% endif %}
       {% if media_presentation == 'grid' %}
         media-gallery--{{ block_settings.media_columns }}-column
         {% if block_settings.media_columns == "two" and block_settings.large_first_image%}media-gallery--large-first-image{% endif %}
