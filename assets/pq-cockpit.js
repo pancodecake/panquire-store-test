@@ -82,7 +82,30 @@ if (!customElements.get('pq-cockpit')) {
       const kw = (power / 1000).toFixed(1);
       const pct = Math.ceil(charge * 100);
       const odo = distance.toFixed(1);
-      field('gear',gear,[420,325,118,111],()=>write(String(gear),gear === 1 ? 413 : 435,336,63,87,0,.23));
+      if (previous.gear !== gear) {
+        field('gear',gear,[420,325,118,111],()=>write(String(gear),gear === 1 ? 413 : 435,336,63,87,0,.23));
+
+        // The artwork shows all gear segments at once. Leave only the
+        // selected level lit, following the gaps between the painted segments.
+        const x = 477;
+        const y = 380;
+        const radius = 170;
+        const litEnd = [90,197,309][gear-1];
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x,y,radius,0,Math.PI*2);
+        ctx.arc(x,y,116,0,Math.PI*2,true);
+        ctx.clip();
+        ctx.clearRect(x-radius,y-radius,2*radius,2*radius);
+        if (gear < 3) {
+          ctx.fillStyle = 'rgba(0,0,0,.78)';
+          ctx.beginPath();
+          ctx.arc(x,y,radius+1,litEnd*Math.PI/180,309*Math.PI/180);
+          ctx.lineTo(x,y);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
       field('speed',kmh,[743,195,500,245],()=>{
         const speed = String(kmh).padStart(2,'0');
         if (speed.length > 2) write(speed[0],760,215,45,213,0,.22);
