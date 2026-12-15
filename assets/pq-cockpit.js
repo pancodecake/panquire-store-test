@@ -103,7 +103,7 @@ if (!customElements.get('pq-cockpit')) {
       const spec = specifications(this.dataset.specs);
       if (!Object.values(spec).every(n => Number.isFinite(n) && n > 0)) return;
       const drive = this.querySelector('[data-drive]');
-      const selector = this.querySelector('[data-gear]');
+      const selectors = this.querySelectorAll('[data-gear]');
       const output = this.querySelector('output');
       const draw = instrument(this.querySelector('canvas'), spec.peak);
       const state = {gear:1, speed:0, power:0, charge:.25, distance:11.1};
@@ -179,21 +179,36 @@ if (!customElements.get('pq-cockpit')) {
       on(drive,'blur',()=>{ if (pointer === undefined) release(); });
       on(window,'blur',release);
       on(document,'visibilitychange',release);
-      const shift = () => {
-        state.gear = state.gear % levels.length + 1;
+      const shift = delta => {
+        state.gear = Math.max(1, Math.min(levels.length, state.gear + delta));
+        for (const key of selectors) {
+          const next = state.gear + Number(key.dataset.gear);
+          key.setAttribute('aria-disabled', String(next < 1 || next > levels.length));
+        }
         announced = 0;
         render();
       };
-      // Secondary touches don't produce a click while the first finger holds the throttle.
-      on(selector,'pointerup',event=>{
-        if (event.pointerType === 'touch' && !event.isPrimary &&
-            selector.contains(document.elementFromPoint(event.clientX,event.clientY))) shift();
+      for (const selector of selectors) {
+        const change = () => shift(Number(selector.dataset.gear));
+        // A second finger can shift while the first holds the throttle.
+        on(selector,'pointerup',event=>{
+          if (event.pointerType === 'touch' && !event.isPrimary &&
+              selector.contains(document.elementFromPoint(event.clientX,event.clientY))) change();
+        });
+        on(selector,'click',change);
+      }
+      on(this,'keydown',event=>{
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+          event.preventDefault();
+          if (!event.repeat) shift(event.key === 'ArrowUp' ? 1 : -1);
+        } else if (event.key.toLowerCase() === 'g' && !event.repeat) {
+          shift(state.gear === levels.length ? 1 - levels.length : 1);
+        }
       });
-      on(selector,'click',shift);
-      on(this,'keydown',event=>{ if (event.key.toLowerCase()==='g' && !event.repeat && !event.ctrlKey && !event.metaKey) shift(); });
-      selector.setAttribute('aria-keyshortcuts','G');
-      drive.hidden = selector.hidden = false;
-      render();
+      for (const hand of this.querySelectorAll('.lcd-hand')) hand.hidden = false;
+      release();
+      shift(0);
     }
     disconnectedCallback() {
       this.controller?.abort();

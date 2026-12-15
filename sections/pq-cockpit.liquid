@@ -5,13 +5,13 @@
     <div class="lcd-kicker">Intelligent cockpit</div>
     <h2>{{ section.settings.heading | escape }}</h2>
     <p>{{ section.settings.description | escape }}</p>
-    <div class="lcd-stage">
+    <div class="lcd-stage" style="--lcd-bars:url('{{ 'pq-bars.webp' | asset_url }}')">
       <div class="lcd-screen">
         <img src="{{ 'pq-t01-lcd.png' | asset_url }}" width="2081" height="755" loading="lazy" alt="T-01 full-color LCD dashboard">
         <canvas width="2081" height="755" aria-hidden="true"></canvas>
         {% for layout in (1..2) %}
           {% if layout == 1 %}
-            {% assign lines = '164,152 130,152 30,52 -242,52|444,71 476,71 582,-35 765,-35|746,154 780,154 882,52 1140,52|365,204 320,204 185,339 -245,339|621,205 660,205 794,339 1160,339|450,279 490,279 609,398 755,398' %}
+            {% assign lines = '164,152 130,152 -10,12 -390,12|444,71 476,71 599,-52 833,-52|746,154 780,154 922,12 1250,12|365,204 320,204 98,426 -130,426|621,205 660,205 881,426 1242,426|450,279 490,279 716,505 916,505' %}
           {% else %}
             {% assign lines = '164,152 128,152 340,-60 0,-60|444,71 490,71 280,-139 552,-139|746,154 780,154 566,-60 900,-60|410,204 380,204 207,377 0,377|570,216 590,216 751,377 900,377|450,279 475,279 300,454 540,454' %}
           {% endif %}
@@ -34,8 +34,24 @@
           </svg>
         {% endfor %}
       </div>
-      <button hidden type="button" data-gear>Change<br>gear</button>
-      <button hidden type="button" data-drive>Hold to<br>accelerate</button>
+      <div class="lcd-hand lcd-left" hidden>
+        <div class="lcd-rocker" role="group" aria-label="Change gear">
+          {% for direction in (1..2) %}
+            <button type="button" {% if direction == 1 %}data-gear="1" aria-label="Gear up" aria-keyshortcuts="ArrowUp"{% else %}data-gear="-1" aria-label="Gear down" aria-keyshortcuts="ArrowDown"{% endif %}>
+              <span><img src="{{ 'pq-gear-keys.webp' | asset_url }}" width="540" height="270" loading="lazy" alt="" draggable="false"></span>
+              <svg viewBox="0 0 32 12" aria-hidden="true"><path d="M2 10 16 2 30 10"/></svg>
+            </button>
+          {% endfor %}
+        </div>
+        <span class="lcd-hint">Tap to change gear</span>
+      </div>
+      <div class="lcd-hand lcd-right" hidden>
+        <button type="button" data-drive aria-label="Hold to accelerate">
+          <img src="{{ 'pq-throttle.webp' | asset_url }}" width="900" height="300" loading="lazy" alt="" draggable="false">
+          <svg viewBox="0 0 24 42" aria-hidden="true"><path d="M4 3C20 4 22 30 7 38m0-10-1 11 11-2"/></svg>
+        </button>
+        <span class="lcd-hint">Hold to accelerate</span>
+      </div>
     </div>
     <p class="lcd-note">Illustrative T-01 simulation. Gear limits and acceleration are estimates.</p>
     <output class="visually-hidden"></output>
