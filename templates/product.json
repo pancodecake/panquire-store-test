@@ -373,7 +373,6 @@
       ],
       "settings": {}
     },
-    "cockpit": { "type": "pq-cockpit", "settings": {} },
     "panquire_product_faq": {
       "type": "pq-product-faq",
       "settings": {}
@@ -524,7 +523,6 @@
   "order": [
     "main",
     "panquire_t01_ride_stories",
-    "cockpit",
     "panquire_product_faq",
     "product_recommendations_qggXJq"
   ]

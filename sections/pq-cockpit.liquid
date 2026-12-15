@@ -1,5 +1,4 @@
-{% if product.handle == 't-01' %}
-  {% capture specs %}{% render 'pq-model-data', model: product.handle, field: 'rows' %}{% endcapture %}
+  {% capture specs %}{% render 'pq-model-data', model: 't-01', field: 'rows' %}{% endcapture %}
   {{ 'pq-cockpit.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'pq-cockpit.js' | asset_url }}" defer></script>
   <pq-cockpit class="pq" data-specs="{{ specs | strip | escape | newline_to_br | replace: '<br />', ';' }}">
@@ -48,12 +47,11 @@
       {% endfor %}
     </ul>
   </pq-cockpit>
-{% endif %}
 {% schema %}
 {
   "name":"T-01 LCD cockpit",
   "presets":[{"name":"T-01 LCD cockpit"}],
-  "enabled_on":{"templates":["product"]},
+  "enabled_on":{"templates":["index", "product"]},
   "settings":[
     {"type":"text","id":"short4","label":"Mobile gauge","default":"Battery bar"},
     {"type":"text","id":"short5","label":"Mobile percentage","default":"Charge"},

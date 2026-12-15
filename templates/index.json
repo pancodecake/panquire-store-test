@@ -338,6 +338,7 @@
         "next": "Next review"
       }
     },
+    "cockpit": { "type": "pq-cockpit", "settings": {} },
     "electricDirtBikeGuide": {
       "type": "pq-electric-dirt-bike-guide",
       "settings": {
@@ -362,6 +363,7 @@
     "bike_showcase",
     "comparison_preview",
     "product_list_fa6P9H",
+    "cockpit",
     "customer_reviews",
     "electricDirtBikeGuide"
   ]
