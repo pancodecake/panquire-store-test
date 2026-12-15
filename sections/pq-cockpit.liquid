@@ -6,14 +6,6 @@
     <h2>{{ section.settings.heading | escape }}</h2>
     <p>{{ section.settings.description | escape }}</p>
     <div class="lcd-stage" style="--lcd-bars:url('{{ 'pq-bars.webp' | asset_url }}')">
-      <img
-        class="lcd-assembly"
-        src="{{ 'pq-cockpit-assembly.webp' | asset_url }}"
-        width="1602"
-        height="534"
-        loading="lazy"
-        alt=""
-      >
       <div class="lcd-screen">
         <img class="lcd-faceplate" src="{{ 'pq-t01-faceplate.webp' | asset_url }}" width="2042" height="770" loading="lazy" alt="T-01 full-color LCD dashboard">
         <img class="lcd-ready" src="{{ 'pq-t01-faceplate.webp' | asset_url }}" width="2042" height="770" loading="lazy" alt="">
@@ -22,7 +14,7 @@
           {% if layout == 1 %}
             {% assign lines = '190,169 152,169 -5,12 -390,12|522,93 552,93 697,-52 885,-52|716,169 750,169 907,12 1250,12|373,220 328,220 122,426 -130,426|591,225 630,225 831,426 1242,426|455,282 495,282 718,505 916,505' %}
           {% else %}
-            {% assign lines = '190,169 147,169 376,-60 0,-60|522,93 540,93 755,-122 900,-122|716,169 747,169 862,54 862,-42 900,-42|389,225 359,225 207,377 0,377|592,226 621,226 772,377 900,377|455,282 472,282 300,454 540,454' %}
+            {% assign lines = '190,169 147,169 376,-60 -108,-60|522,93 540,93 755,-122 1008,-122|716,169 747,169 862,54 862,-42 1008,-42|389,225 359,225 207,377 -108,377|592,226 621,226 772,377 1008,377|455,282 472,282 300,454 540,454' %}
           {% endif %}
           <svg class="lcd-lines lcd-lines-{{ layout }}" viewBox="0 0 900 339.37" aria-hidden="true">
             {% assign paths = lines | split: '|' %}
@@ -51,8 +43,8 @@
               <svg viewBox="0 0 32 12" aria-hidden="true"><path d="M2 10 16 2 30 10"/></svg>
             </button>
           {% endfor %}
-          <span class="lcd-gear-hint"><b>Gear 1</b>Tap to shift</span>
         </div>
+        <span class="lcd-gear-hint"><b>Gear 1</b>Tap to shift</span>
       </div>
       <div class="lcd-hand lcd-right" hidden>
         <div class="lcd-throttle">
@@ -60,8 +52,8 @@
             <img src="{{ 'pq-throttle.webp' | asset_url }}" width="900" height="300" loading="lazy" alt="" draggable="false">
             <canvas width="900" height="300" aria-hidden="true"></canvas>
           </button>
-          <span class="lcd-throttle-hint"><b>0% throttle</b>Drag down to accelerate</span>
         </div>
+        <span class="lcd-throttle-hint"><b>0% throttle</b>Drag down to accelerate</span>
       </div>
     </div>
     <p class="lcd-note">Illustrative T-01 simulation. Gear limits and acceleration are estimates.</p>

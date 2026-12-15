@@ -17,6 +17,7 @@ pq-cockpit.pq h2 {
 pq-cockpit.pq p { color:#c1c6ce; font-size:clamp(15px,1.25vw,19px); max-width:65ch; margin:auto }
 pq-cockpit .lcd-stage {
   --lcd-center:48.5%;
+  --lcd-caption-line:calc(17.3cqw + 15px);
   position:relative; isolation:isolate; max-width:1600px; margin:24px auto;
   height:min(27cqw,432px); container-type:inline-size;
 }
@@ -26,20 +27,11 @@ pq-cockpit .lcd-screen {
 }
 pq-cockpit img { display:block; width:100%; height:auto; border-radius:4% / 11% }
 pq-cockpit img.lcd-faceplate {
-  border-radius:0; clip-path:inset(1.55% .69% 1.8% round 4.2% / 11%);
+  border-radius:0; clip-path:inset(6.3% 3% 7.2% round 2.25% / 7%);
 }
 pq-cockpit img.lcd-ready {
   position:absolute; inset:0; clip-path:inset(16.4% 43.2% 77.7% 45.5%);
   filter:brightness(2.85) saturate(1.18); pointer-events:none;
-}
-pq-cockpit img.lcd-assembly {
-  position:absolute; top:3.5cqw; left:var(--lcd-center); translate:-50% 0; width:64%;
-  border-radius:0; opacity:.3; filter:blur(1.3px); pointer-events:none;
-  scale:1 1.16; transform-origin:center top;
-  /* Soften the sides into the grips and fade out the extended lower edge. */
-  mask-image:linear-gradient(90deg,transparent 10%,black 32% 68%,transparent 90%),
-    linear-gradient(black 82%,transparent);
-  mask-composite:intersect;
 }
 pq-cockpit .lcd-screen :is(canvas,.lcd-lines) { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
 pq-cockpit .lcd-lines { overflow:visible; fill:white; font:550 32px var(--pq-body-font) }
@@ -49,12 +41,12 @@ pq-cockpit circle + circle { fill:white; stroke:none }
 pq-cockpit .lcd-lines-2 { display:none }
 
 pq-cockpit .lcd-hand {
-  position:absolute; top:3.7cqw; width:27%; height:auto; aspect-ratio:31/20;
-  display:grid; align-content:end; justify-items:center;
+  --hand-top:3.7cqw;
+  position:absolute; top:var(--hand-top); width:27%; aspect-ratio:31/20;
   --gold:#efc47e;
 }
 pq-cockpit .lcd-left { left:4.2% }
-pq-cockpit .lcd-right { right:3.35%; top:3cqw; width:29.5% }
+pq-cockpit .lcd-right { --hand-top:3cqw; right:3.35%; width:29.5% }
 pq-cockpit .lcd-hand::before {
   content:""; position:absolute; inset:0 0 auto; aspect-ratio:2;
   background:var(--lcd-bars) center top / 100% auto no-repeat;
@@ -66,14 +58,12 @@ pq-cockpit .lcd-right::before {
   mask-image:linear-gradient(to left,black 70%,transparent);
 }
 pq-cockpit :is(.lcd-gear-hint,.lcd-throttle-hint) {
+  position:absolute; top:calc(var(--lcd-caption-line) - var(--hand-top));
+  translate:-50% 0;
   white-space:nowrap; color:#bcc0c6; font:500 clamp(12px,1cqw,16px)/1.4 var(--pq-body-font);
 }
-pq-cockpit .lcd-gear-hint {
-  position:absolute; top:calc(100% + 15px); left:50%; translate:-50% 0;
-}
-pq-cockpit .lcd-throttle-hint {
-  position:absolute; top:calc(100% + 15px); left:50%; translate:-50% 0;
-}
+pq-cockpit .lcd-gear-hint { left:var(--axis) }
+pq-cockpit .lcd-throttle-hint { left:68.7% }
 pq-cockpit :is(.lcd-gear-hint,.lcd-throttle-hint) b {
   display:block; font-size:1.17em; color:var(--gold); font-variant-numeric:tabular-nums;
 }
@@ -125,21 +115,25 @@ pq-cockpit li svg { display:block; width:32px; height:32px; margin:0 auto 12px; 
 @container (width < 980px) {
   pq-cockpit .lcd-stage {
     --lcd-center:50%;
+    --lcd-caption-line:calc(22cqw + 15px);
     height:auto; display:flex; flex-wrap:wrap; justify-content:center;
-    row-gap:14cqw; padding:21cqw 0 7cqw;
+    row-gap:10cqw; padding:15cqw 0 0;
   }
-  pq-cockpit .lcd-screen { width:100%; left:0; top:0; translate:none; margin-bottom:6cqw }
-  pq-cockpit img.lcd-assembly { top:43.8cqw; width:92%; opacity:.24 }
+  pq-cockpit .lcd-screen { width:70%; left:0; top:0; translate:none; margin-inline:15% }
   pq-cockpit .lcd-lines-1 { display:none }
-  pq-cockpit .lcd-lines-2 { display:block; font-size:31px; stroke-width:2 }
-  pq-cockpit .lcd-hand { position:relative; inset:auto; width:50%; aspect-ratio:1.25 }
+  pq-cockpit .lcd-lines-2 { display:block; font-size:43px; stroke-width:2 }
+  pq-cockpit .lcd-hand {
+    --hand-top:0px;
+    position:relative; inset:auto; width:43%; height:calc(var(--lcd-caption-line) + 4.6rem);
+    aspect-ratio:auto;
+  }
   pq-cockpit .lcd-hand::before { width:103%; left:auto; right:0 }
   pq-cockpit .lcd-right::before { left:0; right:auto }
   pq-cockpit .lcd-left { --axis:61.375% }
-  pq-cockpit .lcd-rocker { width:max(11.33%,31px); top:42.6% }
-  pq-cockpit .lcd-throttle { width:62.83%; right:-2.2%; top:42.9% }
+  pq-cockpit .lcd-rocker { width:max(11.33%,31px); top:14.8cqw }
+  pq-cockpit .lcd-throttle { width:62.83%; right:-2.2%; top:14.1cqw }
   pq-cockpit :is(.lcd-gear-hint,.lcd-throttle-hint) { font-size:clamp(12px,2.4cqw,16px) }
-  pq-cockpit .lcd-throttle-hint { width:100%; white-space:normal }
+  pq-cockpit .lcd-throttle-hint { left:70.8%; width:min(100%,15ch); white-space:normal }
   pq-cockpit ul { grid-template-columns:repeat(3,1fr); row-gap:26px }
   pq-cockpit li:nth-child(4) { border:none }
   pq-cockpit li { padding:0 5% }
