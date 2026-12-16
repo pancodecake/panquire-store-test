@@ -1,11 +1,11 @@
 
 
 {% if request.page_type == 'product' and block.id contains 'panquire_product_type' %}
-  {% capture category %}{% render 'pq-model-data', model: closest.product.handle, model_product: closest.product, field: 'Type' %}{% endcapture %}
-  {% capture speed %}{% render 'pq-model-data', model: closest.product.handle, model_product: closest.product, field: 'Maximum speed' %}{% endcapture %}
+  {% capture category %}{% render 'pq-model-data', model: product.handle, model_product: product, field: 'Type' %}{% endcapture %}
+  {% capture speed %}{% render 'pq-model-data', model: product.handle, model_product: product, field: 'Maximum speed' %}{% endcapture %}
   {% assign category = category | strip %}
   {% assign speed = speed | strip %}
-  {% capture summary %}<p>{{ category | default: closest.product.type }}{% if speed != blank %} · {{ speed }}{% endif %}</p>{% endcapture %}
+  {% capture summary %}<p>{{ category | default: product.type }}{% if speed != blank %} · {{ speed }}{% endif %}</p>{% endcapture %}
   {% render 'text', block: block, fallback_text: summary %}
 {% else %}
   {% render 'text', block: block %}
