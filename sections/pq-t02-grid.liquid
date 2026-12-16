@@ -1,0 +1,143 @@
+{% if product.handle == 't-02' and section.blocks.size > 0 %}
+  {{ 'pq-t02-grid.css' | asset_url | stylesheet_tag }}
+  <section class="pq-t02-grid" aria-labelledby="features-{{ section.id }}">
+    <h2 id="features-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    <div class="pq-t02-grid__tiles">
+      {% for block in section.blocks %}
+        {% liquid
+          assign part = block.settings.part
+          assign photo = 'pq-t02-grid-' | append: part | append: '.webp' | asset_url
+          assign sizes = '(min-width: 1000px) 28vw, (min-width: 700px) 50vw, 100vw'
+          case part
+            when 'motor'
+              assign photo_width = 1440
+              assign photo_height = 965
+            when 'controls'
+              assign photo_width = 900
+              assign photo_height = 603
+            when 'shock'
+              assign photo_width = 900
+              assign photo_height = 672
+            when 'battery'
+              assign photo_width = 960
+              assign photo_height = 644
+            when 'brakes'
+              assign photo_width = 900
+              assign photo_height = 603
+            when 'chain'
+              assign photo_width = 1152
+              assign photo_height = 772
+            when 'fork'
+              assign photo_width = 720
+              assign photo_height = 964
+          endcase
+          if part == 'motor' or part == 'chain'
+            assign sizes = '(min-width: 1000px) 58vw, 100vw'
+          elsif part == 'fork'
+            assign sizes = '(min-width: 1000px) 42vw, 100vw'
+          endif
+        %}
+        <article class="pq-t02-grid__tile pq-t02-grid__tile--{{ part }}" {{ block.shopify_attributes }}>
+          <img
+            src="{{ photo }}"
+            srcset="{{ photo }}&amp;width=420 420w, {{ photo }}&amp;width=680 680w, {{ photo }} {{ photo_width }}w"
+            sizes="{{ sizes }}"
+            width="{{ photo_width }}"
+            height="{{ photo_height }}"
+            alt="{{ block.settings.alt | escape }}"
+            loading="lazy"
+          >
+          <div class="pq-t02-grid__copy">
+            <h3>{{ block.settings.title | escape }}</h3>
+            <strong>{{ block.settings.spec | escape }}</strong>
+            <span>{{ block.settings.label | escape }}</span>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "T-02 Features",
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "max_blocks": 7,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "T-02 Features"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select",
+          "id": "part",
+          "label": "Component",
+          "options": [
+            {
+              "value": "motor",
+              "label": "Mid-drive motor"
+            },
+            {
+              "value": "controls",
+              "label": "Handlebar controls"
+            },
+            {
+              "value": "shock",
+              "label": "Hydraulic suspension"
+            },
+            {
+              "value": "battery",
+              "label": "Removable lithium battery"
+            },
+            {
+              "value": "brakes",
+              "label": "Hydraulic disc brakes"
+            },
+            {
+              "value": "chain",
+              "label": "Chain drive"
+            },
+            {
+              "value": "fork",
+              "label": "Front suspension"
+            }
+          ],
+          "default": "motor"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature"
+        },
+        {
+          "type": "text",
+          "id": "spec",
+          "label": "Specification"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Supporting text"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image description"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

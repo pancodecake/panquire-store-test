@@ -284,6 +284,91 @@
       "type": "pq-buying-guide",
       "settings": {}
     },
+    "t02_grid": {
+      "type": "pq-t02-grid",
+      "blocks": {
+        "motor": {
+          "type": "feature",
+          "settings": {
+            "part": "motor",
+            "title": "Mid-drive motor",
+            "spec": "13,000 W",
+            "label": "Peak power · 6,000 W rated",
+            "alt": "T-02 motor housing mounted low in the frame"
+          }
+        },
+        "controls": {
+          "type": "feature",
+          "settings": {
+            "part": "controls",
+            "title": "Handlebar controls",
+            "spec": "3 power modes",
+            "label": "Low, medium and high",
+            "alt": "Power selector beside the handlebar grip"
+          }
+        },
+        "shock": {
+          "type": "feature",
+          "settings": {
+            "part": "shock",
+            "title": "Hydraulic suspension",
+            "spec": "Adjustable rear shock",
+            "label": "Compression, rebound and preload",
+            "alt": "Rear shock and spring beneath the seat frame"
+          }
+        },
+        "battery": {
+          "type": "feature",
+          "settings": {
+            "part": "battery",
+            "title": "Removable lithium battery",
+            "spec": "72 V / 41 Ah",
+            "label": "2.952 kWh nominal energy",
+            "alt": "Panquire battery pack inside the aluminum frame"
+          }
+        },
+        "brakes": {
+          "type": "feature",
+          "settings": {
+            "part": "brakes",
+            "title": "Hydraulic disc brakes",
+            "spec": "Dual pistons",
+            "label": "3.0 mm brake discs",
+            "alt": "Front brake caliper and perforated disc"
+          }
+        },
+        "chain": {
+          "type": "feature",
+          "settings": {
+            "part": "chain",
+            "title": "Chain drive",
+            "spec": "428H",
+            "label": "Drive chain",
+            "alt": "Rear sprocket and chain on the T-02 swingarm"
+          }
+        },
+        "fork": {
+          "type": "feature",
+          "settings": {
+            "part": "fork",
+            "title": "Front suspension",
+            "spec": "19″",
+            "label": "Front wheel",
+            "alt": "Front fork, fender and knobby tire below the Panquire plate"
+          }
+        }
+      },
+      "block_order": [
+        "motor",
+        "controls",
+        "shock",
+        "battery",
+        "brakes",
+        "chain",
+        "fork"
+      ],
+      "settings": {}
+    },
     "t01_grid": {
       "type": "pq-t01-grid",
       "blocks": {
@@ -436,6 +521,7 @@
   "order": [
     "main",
     "panquire_buying_guide",
+    "t02_grid",
     "t01_grid",
     "panquire_t01_ride_stories",
     "panquire_t02_ride_stories",
