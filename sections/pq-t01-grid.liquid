@@ -1,0 +1,256 @@
+{% if product.handle == 't-01' %}
+  {{ 'pq-t01-grid.css' | asset_url | stylesheet_tag }}
+  <section class="pq-grid" aria-labelledby="grid-{{ section.id }}">
+    <h2 id="grid-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    <div class="pq-grid__tiles">
+      {% for block in section.blocks %}
+        {% liquid
+          assign part = block.type
+          assign photo = 'pq-t01-grid-' | append: part | append: '.webp'
+          case part
+            when 'frame'
+              assign photo_width = 854
+              assign photo_height = 332
+            when 'controls'
+              assign photo_width = 782
+              assign photo_height = 275
+            when 'brakes'
+              assign photo_width = 541
+              assign photo_height = 237
+            when 'motor'
+              assign photo_width = 621
+              assign photo_height = 628
+            when 'chain'
+              assign photo_width = 460
+              assign photo_height = 317
+            when 'battery'
+              assign photo_width = 542
+              assign photo_height = 323
+            when 'chassis'
+              assign photo_width = 460
+              assign photo_height = 301
+          endcase
+          assign sizes = '(min-width: 1100px) 34vw, (min-width: 700px) 50vw, 100vw'
+          case part
+            when 'frame', 'controls'
+              assign sizes = '(min-width: 700px) 52vw, 100vw'
+            when 'motor'
+              assign sizes = '(min-width: 1100px) 39vw, (min-width: 700px) 50vw, 100vw'
+          endcase
+        %}
+        <div class="pq-grid__tile pq-grid__tile--{{ part }}" {{ block.shopify_attributes }}>
+          <img
+            src="{{ photo | asset_url }}"
+            srcset="{{ photo | asset_img_url: '360x' }} 360w, {{ photo | asset_url }} {{ photo_width }}w"
+            sizes="{{ sizes }}"
+            width="{{ photo_width }}"
+            height="{{ photo_height }}"
+            loading="lazy"
+            alt=""
+          >
+          <div class="pq-grid__copy">
+            <h3>{{ block.settings.title | escape }}</h3>
+            <strong>{{ block.settings.spec | escape }}</strong>
+            <span>{{ block.settings.label | escape }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "My Feature Grid",
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "My Feature Grid"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "frame",
+      "name": "Frame",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature",
+          "default": "High-strength frame with hydraulic suspension"
+        },
+        {
+          "type": "text",
+          "id": "spec",
+          "label": "Specification",
+          "default": "150 kg"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Supporting text",
+          "default": "Maximum load capacity"
+        }
+      ]
+    },
+    {
+      "type": "controls",
+      "name": "Controls",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature",
+          "default": "Three-mode speed controller"
+        },
+        {
+          "type": "text",
+          "id": "spec",
+          "label": "Specification",
+          "default": "80 km/h"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Supporting text",
+          "default": "Top speed"
+        }
+      ]
+    },
+    {
+      "type": "brakes",
+      "name": "Brakes",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature",
+          "default": "Hydraulic Dual Brakes"
+        },
+        {
+          "type": "text",
+          "id": "spec",
+          "label": "Specification",
+          "default": "Dual-pistons"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Supporting text",
+          "default": "19″ front / 17″ rear Wheels"
+        }
+      ]
+    },
+    {
+      "type": "motor",
+      "name": "Motor",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature",
+          "default": "Air-cooled mid-drive motor"
+        },
+        {
+          "type": "text",
+          "id": "spec",
+          "label": "Specification",
+          "default": "9,500 W"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Supporting text",
+          "default": "Peak power"
+        }
+      ]
+    },
+    {
+      "type": "chain",
+      "name": "Chain",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature",
+          "default": "Chain drive with a steel sprocket"
+        },
+        {
+          "type": "text",
+          "id": "spec",
+          "label": "Specification",
+          "default": "270 Nm"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Supporting text",
+          "default": "Maximum torque"
+        }
+      ]
+    },
+    {
+      "type": "battery",
+      "name": "Battery",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature",
+          "default": "Removable Lithium-ion Pack"
+        },
+        {
+          "type": "text",
+          "id": "spec",
+          "label": "Specification",
+          "default": "60 V / 31.2 Ah"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Supporting text",
+          "default": "Battery voltage and capacity"
+        }
+      ]
+    },
+    {
+      "type": "chassis",
+      "name": "Chassis",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature",
+          "default": "Lightweight aluminum chassis"
+        },
+        {
+          "type": "text",
+          "id": "spec",
+          "label": "Specification",
+          "default": "55 kg"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Supporting text",
+          "default": "Bike weight"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

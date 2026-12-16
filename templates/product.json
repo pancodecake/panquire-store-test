@@ -309,6 +309,49 @@
       "type": "pq-buying-guide",
       "settings": {}
     },
+    "t01_grid": {
+      "type": "pq-t01-grid",
+      "blocks": {
+        "frame": {
+          "type": "frame",
+          "settings": {}
+        },
+        "controls": {
+          "type": "controls",
+          "settings": {}
+        },
+        "brakes": {
+          "type": "brakes",
+          "settings": {}
+        },
+        "motor": {
+          "type": "motor",
+          "settings": {}
+        },
+        "chain": {
+          "type": "chain",
+          "settings": {}
+        },
+        "battery": {
+          "type": "battery",
+          "settings": {}
+        },
+        "chassis": {
+          "type": "chassis",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "frame",
+        "controls",
+        "brakes",
+        "motor",
+        "chain",
+        "battery",
+        "chassis"
+      ],
+      "settings": {}
+    },
     "panquire_t01_ride_stories": {
       "type": "pq-t01-ride-stories",
       "blocks": {
@@ -416,6 +459,7 @@
   "order": [
     "main",
     "panquire_buying_guide",
+    "t01_grid",
     "panquire_t01_ride_stories",
     "panquire_t02_ride_stories",
     "panquire_product_spec_sheet",
