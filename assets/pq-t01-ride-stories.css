@@ -129,6 +129,45 @@
 [dir='rtl'] .pq-ride-story { --story-fade-direction: to left; }
 [dir='rtl'] .pq-ride-story--reverse { --story-fade-direction: to right; }
 
+/* Scale the desktop composition with the wider story container. */
+@media (min-width: 750px) {
+  .pq-ride-stories {
+    inline-size: min(calc(100% - 40px), 1280px);
+    container-type: inline-size;
+    gap: clamp(28px, 5.31cqw, 68px);
+    margin-block: clamp(36px, 6.53cqw, 84px);
+  }
+
+  .pq-ride-story {
+    min-block-size: clamp(310px, 34.7cqw, 444px);
+    border-radius: clamp(20px, 3.27cqw, 42px);
+  }
+
+  .pq-ride-story__copy {
+    padding-block: clamp(36px, 3.67cqw, 47px);
+    padding-inline-start: clamp(28px, 7.76cqw, 99px);
+  }
+
+  .pq-ride-story--reverse .pq-ride-story__copy {
+    padding-inline-end: clamp(24px, 4.9cqw, 63px);
+  }
+
+  .pq-ride-story__eyebrow {
+    gap: clamp(14px, 1.43cqw, 18px);
+    margin-block-end: clamp(18px, 2.35cqw, 30px);
+    font-size: clamp(10px, 1.02cqw, 13px);
+  }
+
+  .pq-ride-story__eyebrow::after { inline-size: clamp(36px, 3.67cqw, 47px); }
+
+  .pq-ride-story__copy h2 { font-size: clamp(23px, 3.06cqw, 39px); }
+
+  .pq-ride-story__body {
+    margin-block-start: clamp(17px, 1.73cqw, 22px);
+    font-size: clamp(13px, 1.33cqw, 17px);
+  }
+}
+
 @media (max-width: 749px) {
   .pq-ride-stories {
     inline-size: calc(100% - 32px);
