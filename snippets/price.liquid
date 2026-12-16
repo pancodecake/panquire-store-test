@@ -65,7 +65,6 @@
       assign compare_at_price = price
       assign price = campaign_price | plus: 0
       assign show_compare_price = true
-      assign campaign_offer = true
     endif
   endif
 
@@ -106,7 +105,6 @@
       {% assign holiday_original = compare_at_price %}
     {% endif %}
     {% render 'pq-holiday-prices', price: price, original: holiday_original, discount: savings %}
-    {% if campaign_offer %}<small class="pq-product-offer-note">With holiday discount</small>{% endif %}
   {% elsif has_volume_pricing %}
     {% comment %} Volume pricing display {% endcomment %}
     {% if show_compare_price %}

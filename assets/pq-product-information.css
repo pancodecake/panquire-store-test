@@ -203,11 +203,12 @@
 
 .pq-product-resources .pq-product-resources__payment-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
-  gap: .5rem;
-  padding: .75rem;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  width: min(100%, 393px);
+  padding: 9px 11px;
   border: 1px solid var(--color-border-strong);
-  border-radius: 8px;
+  border-radius: 5px;
   background: var(--color-surface);
 }
 
@@ -313,15 +314,3 @@
   text-transform: uppercase;
 }
 
-.pq-product-information .pq-product-offer-note {
-  color: var(--color-text-secondary);
-}
-
-.pq-product-resources .pq-product-resources__payment-list {
-  display: flex;
-  gap: .375rem;
-  padding: .55rem .65rem;
-  border-radius: 5px;
-}
-
-.pq-product-resources__payment-list li { flex: 1 1 0; max-width: 48px; min-width: 0; }
