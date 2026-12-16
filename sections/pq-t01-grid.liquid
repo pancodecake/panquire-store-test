@@ -41,7 +41,7 @@
         <div class="pq-grid__tile pq-grid__tile--{{ part }}" {{ block.shopify_attributes }}>
           <img
             src="{{ photo | asset_url }}"
-            srcset="{{ photo | asset_img_url: '360x' }} 360w, {{ photo | asset_url }} {{ photo_width }}w"
+            srcset="{{ photo | asset_url }}&amp;width=360 360w, {{ photo | asset_url }} {{ photo_width }}w"
             sizes="{{ sizes }}"
             width="{{ photo_width }}"
             height="{{ photo_height }}"
