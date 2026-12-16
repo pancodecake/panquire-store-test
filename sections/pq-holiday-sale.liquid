@@ -74,6 +74,8 @@
 {% stylesheet %}
   .pq-holiday {
     display: grid;
+    position: relative;
+    z-index: 1;
     isolation: isolate;
     container-type: inline-size;
     padding: 4px var(--pq-content-gutter) 0;
@@ -110,7 +112,6 @@
     margin-block-start: calc(var(--pq-holiday-frame-width) * 5 / 14 * .5773);
     height: calc(100cqw * 5 / 14 * .4227);
     border-radius: 0 0 14px 14px;
-    overflow: hidden;
     background: var(--color-surface);
   }
 
@@ -122,11 +123,12 @@
   }
 
   .pq-holiday__stripes {
-    inset: 0 auto 4px calc((100% - var(--pq-holiday-frame-width)) / 2 - 3%);
+    inset: 0 auto calc(-1 * clamp(220px, 28vw, 440px)) calc((100% - var(--pq-holiday-frame-width)) / 2 - 3% + (100cqw * 5 / 14 * .4227 - 4px) * .6494);
     width: 9.2%;
     transform: skewX(-33deg);
-    transform-origin: left bottom;
+    transform-origin: left top;
     background: repeating-linear-gradient(90deg, var(--pq-bg) 0 13%, transparent 13% 28%);
+    mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
   }
 
   .pq-holiday__copy {
