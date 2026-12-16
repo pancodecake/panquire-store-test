@@ -57,6 +57,9 @@
           {{ settings.offer | escape }}
           {% if highest_discount > 0 %}<span>{% if lowest_discount == highest_discount %}−{{ highest_discount }}%{% else %}Up to {{ highest_discount }}% off{% endif %}</span>{% endif %}
         </p>
+         <p class="pq-holiday__description">
+          {% if settings.description != blank %}{{ settings.description | escape | newline_to_br }}<br>{% endif %}
+        </p>
         <a class="pq-button pq-holiday__explore" href="{{ explore_url | escape }}">
           {{ settings.explore_label | escape }} <span aria-hidden="true">→</span>
         </a>
