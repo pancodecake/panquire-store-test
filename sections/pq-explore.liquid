@@ -13,8 +13,6 @@
     if bike == blank
       continue
     endif
-    assign variant = bike.selected_or_first_available_variant
-    assign price = variant.price
     assign model = handle | upcase
     assign prefix = handle | remove: '-'
     assign key = prefix | append: '_specs'
@@ -38,8 +36,8 @@
   {% capture cards %}
     {{ cards }}
     <a href="{{ url }}" class="pq-explore__card" data-model="{{ model }}" {% if count == 1 %}data-active{% endif %}>
+      <span class="pq-explore__card-label">{{ model }}</span>
       <img src="{{ thumb }}" width="320" height="{% if handle == 't-02' %}240{% else %}213{% endif %}" loading="lazy" alt="">
-      <span>{{ price | money_with_currency }}<small>{{ model }}</small></span>
     </a>
   {% endcapture %}
   {% capture slides %}
