@@ -79,7 +79,6 @@
 }
 
 .pq-product-guide__lead {
-  max-inline-size: 76ch;
   font-size: clamp(14px, 1.35vw, 17px);
 }
 
