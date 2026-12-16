@@ -183,6 +183,7 @@
                 }
               },
               "block_order": [
+                "panquire_product_type",
                 "text_xrnftG",
                 "panquire_reviews",
                 "price_tVjtKg"
