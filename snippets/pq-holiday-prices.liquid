@@ -54,9 +54,11 @@
     color: var(--color-text-primary);
     border-radius: 3cqw;
     overflow: hidden;
+    transform: skewX(22deg);
     background: color-mix(in srgb, var(--color-text-primary) 40%, var(--color-surface));
   }
 
+  .pq-holiday__original::before,
   .pq-holiday__current::before {
     content: '';
     position: absolute;
@@ -64,7 +66,16 @@
   }
 
 
-  .pq-holiday__original s { text-decoration: line-through; }
+  .pq-holiday__original::after {
+    content: '';
+    position: absolute;
+    inset: 50% -12cqw auto;
+    height: 1.45cqw;
+    background: var(--color-background);
+    transform: translateY(-50%) skewX(-22deg) rotate(6deg);
+  }
+
+  .pq-holiday__original s { display: block; transform: skewX(-22deg); text-decoration: none; }
 
   .pq-holiday__current {
     min-height: 14.8cqw;
@@ -80,6 +91,7 @@
     inset: 0;
     border-radius: 3cqw;
     background: linear-gradient(110deg, var(--color-gold), color-mix(in srgb, var(--color-gold) 65%, var(--color-gold-light)), var(--color-gold));
+    transform: skewX(-22deg);
   }
 
   .pq-holiday__current--discounted {
