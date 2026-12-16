@@ -2,8 +2,9 @@
   {{ 'pq-t01-grid.css' | asset_url | stylesheet_tag }}
   <section class="pq-grid" aria-labelledby="grid-{{ section.id }}">
     <h2 id="grid-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
-    {% if section.settings.subtitle != blank %}
-      <p class="pq-grid__subtitle">{{ section.settings.subtitle | escape }}</p>
+    {% assign grid_subtitle = section.settings.subtitle | default: 'What is T-01 made off and what makes it unque' %}
+    {% if grid_subtitle != blank %}
+      <p class="pq-grid__subtitle">{{ grid_subtitle | escape }}</p>
     {% endif %}
     <div class="pq-grid__tiles">
       {% for block in section.blocks %}
