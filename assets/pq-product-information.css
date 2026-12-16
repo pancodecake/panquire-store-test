@@ -92,22 +92,18 @@
   background: var(--color-secondary-button-hover-background);
 }
 
-.pq-product-information .product-details .add-to-cart-button {
+.pq-product-information .product-details .add-to-cart-button:not(:disabled) {
   padding-inline: .75rem;
-  font-weight: 750;
+  border: 1px solid var(--pq-accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-gold-light);
+  font: 800 1rem/1.2 var(--pq-body-font);
   text-transform: uppercase;
 }
 
-.pq-product-information .product-details .add-to-cart-button:not(:disabled) {
-  border: 1px solid var(--color-gold);
-  border-radius: 999px;
-  background: var(--color-background);
-  color: var(--color-gold);
-}
-
-.pq-product-information .product-details .add-to-cart-button:not(:disabled):hover {
-  border-color: var(--color-gold-light);
-  color: var(--color-gold-light);
+.pq-product-information .product-details .add-to-cart-button .add-to-cart-icon {
+  display: none;
 }
 
 .pq-product-information .media-gallery--panquire .product-media img {
