@@ -1,15 +1,6 @@
-.shopify-section:has(> .pq-grid) {
-  background: var(--color-surface);
-  padding-block: 3rem;
-}
-
-body:has(.pq-grid) .pq-buying-guide.pq-product-guide {
-  background: var(--color-surface);
-}
-
 .pq-grid {
   width: min(98%, 1650px);
-  margin: 0 auto;
+  margin: 3rem auto;
   container-type: inline-size;
 }
 
@@ -22,10 +13,10 @@ body:has(.pq-grid) .pq-buying-guide.pq-product-guide {
 }
 
 .pq-grid__tiles {
-  --gap: 0px;
+  --gap: max(3px, .4cqw);
   display: grid;
   gap: var(--gap);
-  background: var(--color-surface);
+  background: var(--color-text-primary);
 }
 
 .pq-grid__tile {
@@ -98,7 +89,7 @@ body:has(.pq-grid) .pq-buying-guide.pq-product-guide {
   .pq-grid__tile--frame {
     grid-area: 1 / 1 / 3 / 3;
     z-index: 1;
-
+    box-shadow: var(--gap) var(--gap) var(--color-text-primary);
   }
 
   .pq-grid__tile--controls { grid-area: 1 / 3 / 2 / 5; }
