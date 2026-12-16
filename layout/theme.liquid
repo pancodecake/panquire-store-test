@@ -155,7 +155,9 @@
         data-product-transition="{{ settings.transition_to_main_product }}"
         data-template="{{ template }}"
       >
-        {{ content_for_layout }}
+        <div class="pq-main-sections">
+          {{ content_for_layout }}
+        </div>
       </main>
 
       <footer>

@@ -75,3 +75,9 @@
   text-decoration: underline;
   overflow-wrap: anywhere;
 }
+
+/* Keep desktop section boundaries aligned inside the main content area. */
+@media (min-width: 872px) {
+  .pq-main-sections { width: min(100%, 1920px); margin-inline: auto; }
+  .pq-main-sections > .shopify-section { width: 100%; }
+}
