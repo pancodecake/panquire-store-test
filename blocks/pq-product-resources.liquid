@@ -12,7 +12,7 @@
 <div class="pq-product-resources" {{ block.shopify_attributes }}>
   {% if shop.enabled_payment_types.size > 0 %}
     <div class="pq-product-resources__payments">
-      <span class="pq-product-resources__payment-label">{{ 'blocks.payment_methods' | t }}</span>
+      <span class="pq-product-resources__payment-label">{{ 'blocks.payment_methods' | t | replace: 'Payment methods', 'Payment options' }}</span>
       <ul class="pq-product-resources__payment-list" role="list">
         {% for payment in shop.enabled_payment_types %}
           <li>{{ payment | payment_type_svg_tag: class: 'pq-payment-methods__icon' }}</li>

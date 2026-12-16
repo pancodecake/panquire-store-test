@@ -11,6 +11,9 @@
 {% liquid
   assign scoped_class = block.settings.style_class | append: '--' | append: block.id
   assign class = 'add-to-cart-button ' | append: block.settings.style_class | append: ' ' | append: scoped_class
+  if request.page_type == 'product' and closest.product.id == product.id
+    assign class = class | append: ' pq-button pq-button--secondary'
+  endif
   assign id = 'BuyButtons-ProductSubmitButton-' | append: block.id
 %}
 {% render 'button-custom-styles', block_settings: block.settings, block_id: block.id %}

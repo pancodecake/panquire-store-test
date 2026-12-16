@@ -57,9 +57,21 @@
     assign holiday_price = false
   endif
 
+  if holiday_price and selected_variant.available and show_compare_price == false
+    capture campaign_price
+      render 'pq-black-friday-sale-cents', amount: price, product_handle: product_resource.handle
+    endcapture
+    if campaign_price != blank
+      assign compare_at_price = price
+      assign price = campaign_price | plus: 0
+      assign show_compare_price = true
+      assign campaign_offer = true
+    endif
+  endif
+
   if show_purchase_status or holiday_price
     if show_compare_price and has_volume_pricing != true
-      assign savings = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | floor
+      assign savings = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | round
     endif
   endif
 
@@ -74,7 +86,7 @@
   endif
 
   # Format all prices
-  if use_currency
+  if use_currency or holiday_price
     assign price = price | money_with_currency
     assign compare_at_price = compare_at_price | money_with_currency
     assign price_min = price_min | money_with_currency
@@ -94,6 +106,7 @@
       {% assign holiday_original = compare_at_price %}
     {% endif %}
     {% render 'pq-holiday-prices', price: price, original: holiday_original, discount: savings %}
+    {% if campaign_offer %}<small class="pq-product-offer-note">With holiday discount</small>{% endif %}
   {% elsif has_volume_pricing %}
     {% comment %} Volume pricing display {% endcomment %}
     {% if show_compare_price %}

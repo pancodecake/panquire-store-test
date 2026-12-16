@@ -7,6 +7,12 @@
   assign scale_max = product.metafields.reviews.rating.value.scale_max
   assign rating_count = product.metafields.reviews.rating_count
 
+  if request.page_type == 'product' and product.id == closest.product.id and block.id contains 'panquire_reviews'
+    assign rating = rating | default: 4
+    assign scale_max = scale_max | default: 5
+    assign rating_count = rating_count | default: 22
+  endif
+
   if request.visual_preview_mode and product == blank
     assign product = collections.all.products.first
     assign rating = product.metafields.reviews.rating.value | default: 4
@@ -107,7 +113,7 @@
           <span class="rating-count-separator">|</span>
         {%- endif -%}
         {%- if block_settings.show_number -%}
-          {{- rating_count }}
+          {{- rating_count }}{{ ' ' }}
           {{ 'content.reviews' | t }}
         {%- endif -%}
       </p>

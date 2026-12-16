@@ -322,6 +322,11 @@ class ProductFormComponent extends Component {
 
   /** @param {Event} event */
   handleSubmit(event) {
+    if (event.submitter?.matches('.pq-purchase-now')) {
+      if (this.#variantChangeInProgress) event.preventDefault();
+      return;
+    }
+
     event.preventDefault();
 
     if (this.#variantChangeInProgress) {

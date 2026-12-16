@@ -36,7 +36,13 @@
       hidden
     {% endunless %}
   >
-    {{ accelerated_checkout_button }}
+    {% if request.page_type == 'product' and closest.product.id == product.id %}
+      <button type="submit" name="return_to" value="/checkout" class="pq-button pq-button--primary pq-purchase-now">
+        Purchase Now
+      </button>
+    {% else %}
+      {{ accelerated_checkout_button }}
+    {% endif %}
   </div>
 {% endif %}
 
