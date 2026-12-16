@@ -24,7 +24,7 @@
             {% if block.settings.image != blank or block.settings.asset != blank %}
               <div class="pq-home-reviews__media">
                 {% if block.settings.image != blank %}
-                  {{ block.settings.image | image_url: width: 760 | image_tag: class: 'pq-home-reviews__photo', widths: '320, 480, 640, 760', sizes: '(min-width: 750px) 364px, 76vw', loading: 'lazy' }}
+                  {{ block.settings.image | image_url: width: 760 | image_tag: class: 'pq-home-reviews__photo', widths: '320, 480, 640, 760', sizes: '(min-width: 750px) 483px, 88vw', loading: 'lazy' }}
                 {% else %}
                   <img class="pq-home-reviews__photo" src="{% render 'pq-hosted-image-url', name: block.settings.asset, width: 720 %}" width="720" height="576" alt="" loading="lazy" decoding="async">
                 {% endif %}
@@ -55,7 +55,7 @@
   .pq-home-reviews .pq-home-reviews__heading { font-size: clamp(28px, 4vw, 42px); margin-block-end: 20px; }
   .pq-home-reviews__intro { color: var(--color-text-secondary); }
   .pq-home-reviews__carousel {
-    --pq-review-active-width: min(76cqw, 390px);
+    --pq-review-active-width: min(88cqw, 507px);
     position: relative;
     display: block;
     container-type: inline-size;
@@ -144,7 +144,7 @@
   .pq-home-reviews__carousel[data-ready] .pq-home-reviews__card {
     grid-area: 1 / 1;
   }
-  .pq-home-reviews__card[data-position="hidden"] { visibility: hidden; }
+  .pq-home-reviews__card[data-position="hidden"] { visibility: hidden; opacity: 0; }
   .pq-home-reviews__card[data-position="active"] {
     visibility: visible;
     z-index: 1;
@@ -160,6 +160,12 @@
   .pq-home-reviews__card[data-position="next"] { --pq-review-shift: 66%; }
   .pq-home-reviews__card[data-position="previous"]:dir(rtl) { --pq-review-shift: 66%; }
   .pq-home-reviews__card[data-position="next"]:dir(rtl) { --pq-review-shift: -66%; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pq-home-reviews__carousel[data-ready] .pq-home-reviews__card {
+      transition: transform 450ms cubic-bezier(.22, 1, .36, 1), opacity 450ms ease, filter 450ms ease, visibility 450ms;
+    }
+  }
 
   @media (min-width: 750px) {
     .pq-home-reviews__track {
