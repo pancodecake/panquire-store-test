@@ -2,7 +2,7 @@
   {{ 'pq-cockpit.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'pq-cockpit.js' | asset_url }}" defer></script>
   <pq-cockpit class="pq" data-specs="{{ specs | strip | escape | newline_to_br | replace: '<br />', ';' }}">
-    <div class="lcd-kicker">Intelligent cockpit</div>
+    <div class="lcd-kicker">Electronic Dashboard</div>
     <h2>{{ section.settings.heading | escape }}</h2>
     <p>{{ section.settings.description | escape }}</p>
     <div class="lcd-stage" style="--lcd-bars:url('{{ 'pq-bars.webp' | asset_url }}')">
