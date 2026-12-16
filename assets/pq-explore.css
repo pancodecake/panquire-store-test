@@ -5,6 +5,8 @@
   overflow: clip;
 }
 .pq-explore pq-explore {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template: auto auto 1fr / repeat(2, minmax(0, 1fr));
   width: var(--pq-content-width);
