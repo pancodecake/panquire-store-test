@@ -1,6 +1,8 @@
 
 
-{% if request.page_type == 'product' and block.id contains 'panquire_product_type' %}
+{% if request.page_type == 'product' and block.id contains 'text_xrnftG' %}
+  <h1 {{ block.shopify_attributes }}>{{ product.title | remove: ' Electric Dirt Bike' | escape }}</h1>
+{% elsif request.page_type == 'product' and block.id contains 'panquire_product_type' %}
   {% capture category %}{% render 'pq-model-data', model: product.handle, model_product: product, field: 'Type' %}{% endcapture %}
   {% capture voltage %}{% render 'pq-model-data', model: product.handle, model_product: product, field: 'Battery voltage' %}{% endcapture %}
   {% assign category = category | strip %}
