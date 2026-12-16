@@ -78,10 +78,27 @@
 
 .content-for-layout > .pq-main-sections { flex-grow: 1; min-width: 0; }
 
-/* Keep desktop section boundaries aligned inside the main content area. */
+/* A shared section width applies to every template. Background layers can
+   extend beyond it without changing the width of their content. */
 @media (min-width: 872px) {
-  .pq-main-sections { width: 100%; }
-  .pq-main-sections > .shopify-section { width: min(100%, 1920px); margin-inline: auto; }
-  /* These sections provide their own content alignment and full-width media or backgrounds. */
-  .pq-main-sections > .shopify-section:has(> :is(.pq-home-hero, .pq-explore)) { width: 100%; }
+  .pq-main-sections {
+    --pq-main-section-max: 1920px;
+    width: 100%;
+  }
+
+  .pq-main-sections > .shopify-section {
+    width: min(100%, var(--pq-main-section-max));
+    margin-inline: auto;
+  }
+
+  /* Panquire sections provide their own content containers. Keep their
+     backgrounds and the homepage hero media full-bleed. */
+  .pq-main-sections > .shopify-section:has(> .pq:not(.pq-holiday)) {
+    width: 100%;
+  }
+
+  /* Horizon renders backgrounds separately from the section content. */
+  .pq-main-sections > .shopify-section > .section-background {
+    inset-inline: min(0px, (100% - 100vw) / 2);
+  }
 }
