@@ -6,6 +6,7 @@
     <h2>{{ section.settings.heading | escape }}</h2>
     <p>{{ section.settings.description | escape }}</p>
     <div class="lcd-stage" style="--lcd-bars:url('{{ 'pq-bars.webp' | asset_url }}')">
+      <img class="lcd-assembly" src="{{ 'pq-cockpit-assembly.webp' | asset_url }}" width="1602" height="534" loading="lazy" alt="">
       <div class="lcd-screen">
         <img class="lcd-faceplate" src="{{ 'pq-t01-faceplate.webp' | asset_url }}" width="2042" height="770" loading="lazy" alt="T-01 full-color LCD dashboard">
         <img class="lcd-ready" src="{{ 'pq-t01-faceplate.webp' | asset_url }}" width="2042" height="770" loading="lazy" alt="">
