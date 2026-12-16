@@ -15,10 +15,10 @@
         <article class="pq-t02-grid__tile pq-t02-grid__tile--{{ part }}" {{ block.shopify_attributes }}>
           <img
             src="{{ photo }}"
-            srcset="{{ photo }}&amp;width=420 420w, {{ photo }} 619w"
+            srcset="{{ photo }}&amp;width=420 420w, {{ photo }}&amp;width=768 768w, {{ photo }}&amp;width=1080 1080w, {{ photo }} 1536w"
             sizes="{{ sizes }}"
-            width="619"
-            height="412"
+            width="1536"
+            height="1024"
             alt="{{ block.settings.alt | escape }}"
             loading="lazy"
           >

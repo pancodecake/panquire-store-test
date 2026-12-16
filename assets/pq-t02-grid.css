@@ -35,12 +35,12 @@ body:has(.pq-t02-grid) .pq-buying-guide.pq-product-guide {
   isolation: isolate;
   display: flex;
   align-items: end;
-  min-height: clamp(260px, 78cqw, 440px);
+  min-height: clamp(350px, 99cqw, 600px);
   overflow: hidden;
   padding: clamp(16px, 1.5cqw, 26px);
   background: radial-gradient(ellipse at 62% 32%, var(--color-surface), var(--color-page-base));
   color: var(--color-text-primary);
-  font: italic 800 clamp(20px, 1.55cqw, 26px)/1.05 var(--font-body--family, sans-serif);
+  font: italic 800 clamp(30px, 3.1cqw, 52px)/1.05 var(--font-body--family, sans-serif);
 }
 
 .pq-t02-grid__tile img,
@@ -56,7 +56,7 @@ body:has(.pq-t02-grid) .pq-buying-guide.pq-product-guide {
 .pq-t02-grid__tile::after {
   content: "";
   z-index: -1;
-  background: linear-gradient(to top, var(--color-page-base), color-mix(in srgb, var(--color-page-base) 86%, transparent) 22%, transparent 58%);
+  background: linear-gradient(to top, var(--color-page-base), color-mix(in srgb, var(--color-page-base) 86%, transparent) 32%, transparent 64%);
 }
 
 .pq-t02-grid__copy { overflow-wrap: anywhere; }
@@ -81,19 +81,19 @@ body:has(.pq-t02-grid) .pq-buying-guide.pq-product-guide {
 }
 
 .pq-t02-grid__tile--motor {
-  min-height: clamp(380px, 105cqw, 620px);
-  font-size: clamp(32px, 3.2cqw, 54px);
+  min-height: clamp(455px, 125cqw, 650px);
+  font-size: clamp(46px, 6.4cqw, 108px);
 }
-.pq-t02-grid__tile--motor img { object-position: 72% center; }
-.pq-t02-grid__tile--motor strong { font-size: 1.32em; }
-.pq-t02-grid__tile--motor span { font-size: .54em; }
-.pq-t02-grid__tile--battery img { object-position: 44% 20%; height: 86%; }
+.pq-t02-grid__tile--motor img { object-position: 72% center; height: 66%; mask-image: linear-gradient(black 70%, transparent); }
+.pq-t02-grid__tile--motor strong { font-size: 1em; letter-spacing: -.045em; }
+.pq-t02-grid__tile--motor span { font-size: .45em; }
+.pq-t02-grid__tile--battery img { object-position: 44% 20%; height: 65%; mask-image: linear-gradient(black 72%, transparent); }
 .pq-t02-grid__tile--brakes img { object-position: 46% bottom; height: 76%; mask-image: linear-gradient(black 76%, transparent); }
 
 @media (min-width: 700px) {
   .pq-t02-grid__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pq-t02-grid__tile { min-height: 32cqw; }
-  .pq-t02-grid__tile--motor { grid-column: 1 / -1; min-height: 60cqw; }
+  .pq-t02-grid__tile { min-height: 48cqw; }
+  .pq-t02-grid__tile--motor { grid-column: 1 / -1; min-height: 68cqw; }
   .pq-t02-grid__tile--chain { grid-column: 1 / -1; }
   .pq-t02-grid__tile--chain img {
     width: 72%;
@@ -110,7 +110,7 @@ body:has(.pq-t02-grid) .pq-buying-guide.pq-product-guide {
   .pq-t02-grid__tiles {
     grid-template-columns: 30fr 40fr 30fr;
     grid-template-rows: 26fr 7fr 14fr 20fr;
-    min-height: max(760px, 68cqw);
+    min-height: max(920px, 88cqw);
   }
   .pq-t02-grid__tile { min-height: 0; }
   .pq-t02-grid__tile--motor { grid-area: 1 / 2 / 4 / 3; }
