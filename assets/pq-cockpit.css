@@ -7,7 +7,7 @@ pq-cockpit .lcd-kicker {
   font:bold clamp(11px,1.1vw,16px) var(--pq-body-font); letter-spacing:.29em; text-transform:uppercase;
 }
 pq-cockpit .lcd-kicker::before, pq-cockpit .lcd-kicker::after {
-  content:""; width:5em; height:1px; background:#dbaf68;
+  content:""; width:5em; height:1px; background:var(--gradient-gold);
 }
 pq-cockpit.pq h2 {
   margin:12px auto; text-transform:uppercase; font-size:clamp(32px,4vw,68px);
@@ -43,7 +43,7 @@ pq-cockpit .lcd-lines-2 { display:none }
 pq-cockpit .lcd-hand {
   --hand-top:3.7cqw;
   position:absolute; top:var(--hand-top); width:27%; aspect-ratio:31/20;
-  --gold:#efc47e;
+  --gold:var(--color-text-accent);
 }
 pq-cockpit .lcd-left { left:4.2% }
 pq-cockpit .lcd-right { --hand-top:3cqw; right:3.35%; width:29.5% }
@@ -106,12 +106,12 @@ pq-cockpit.pq [data-gear][aria-disabled="false"]:active { transform:translateY(2
 @media (hover:hover) {
   pq-cockpit.pq [data-gear][aria-disabled="false"]:hover, pq-cockpit.pq [data-drive]:hover:not([data-held]) { filter:brightness(1.4) }
 }
-pq-cockpit.pq button:focus-visible { outline:3px solid #edbf77; outline-offset:6px }
+pq-cockpit.pq button:focus-visible { outline:3px solid var(--color-focus-ring); outline-offset:6px }
 pq-cockpit.pq .lcd-note { font-size:14px; color:#abb0ba }
 pq-cockpit ul { display:grid; grid-template-columns:repeat(6,1fr); list-style:none; margin:40px auto 0; padding:0; max-width:1600px }
 pq-cockpit li { padding:0 10%; border-inline-start:1px solid #383838; font-size:clamp(14px,1.2vw,18px); line-height:1.3; font-weight:600; text-wrap:balance }
 pq-cockpit li:first-child { border:none }
-pq-cockpit li svg { display:block; width:32px; height:32px; margin:0 auto 12px; fill:none; stroke:#e7ba70; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round }
+pq-cockpit li svg { display:block; width:32px; height:32px; margin:0 auto 12px; fill:none; stroke:var(--color-text-accent); stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round }
 @container (width < 980px) {
   pq-cockpit .lcd-stage {
     --lcd-center:50%;
