@@ -5,7 +5,7 @@
 {%- liquid
   assign comparison = product.metafields.comparison
   capture fallback
-    render 'pq-model-data', model: product.handle, field: 'rows'
+    render 'pq-model-data', model: product.handle, field: 'rows', model_product: product
   endcapture
   assign additional = product.metafields.panquire.specification_additions.value
   assign rows = fallback | append: '<br />' | append: additional | newline_to_br | split: '<br />'
@@ -26,6 +26,12 @@
         assign weight = cells[2]
       when 'Bike weight'
         assign weight = weight | default: cells[2]
+      when 'Motor'
+        assign motor = cells[2]
+      when 'Front tire', 'Front wheel'
+        assign front_wheel = cells[2]
+      when 'Rear tire', 'Rear wheel'
+        assign rear_wheel = cells[2]
       when 'Max load'
         assign load = cells[2]
     endcase
@@ -39,7 +45,11 @@
     endif
     assign battery = battery | append: capacity
   endif
-  assign fields = 'battery,power,speed,range,weight,load' | split: ','
+  assign wheels = front_wheel | default: rear_wheel
+  if front_wheel != blank and rear_wheel != blank and front_wheel != rear_wheel
+    assign wheels = front_wheel | append: ' / ' | append: rear_wheel
+  endif
+  assign fields = 'speed,power,range,load,battery,wheels,weight,motor' | split: ','
 -%}
 {% capture items %}
   {% for field in fields %}
@@ -55,6 +65,10 @@
           assign value = comparison.claimed_range_display.value | default: range
         when 'weight'
           assign value = comparison.net_weight_display.value | default: comparison.bike_weight_display.value | default: weight
+        when 'motor'
+          assign value = comparison.continuous_motor_power_display.value | default: motor
+        when 'wheels'
+          assign value = comparison.wheel_size_display.value | default: wheels
         when 'load'
           assign value = comparison.maximum_load_display.value | default: load
       endcase
@@ -64,7 +78,19 @@
       endif
     %}
     {% if value != blank %}
-      <div><dt>{{ label | t }}</dt><dd>{{ value | escape }}</dd></div>
+      {% liquid
+        assign icon = 'pq-fact-' | append: field | append: '.svg'
+        if field == 'load'
+          assign icon = 'pq-fact-weight.svg'
+        endif
+      %}
+      <div>
+        <dt>
+          <span class="pq-product-facts__icon" aria-hidden="true">{{ icon | inline_asset_content }}</span>
+          {{ label | t }}
+        </dt>
+        <dd>{{ value | escape }}</dd>
+      </div>
     {% endif %}
   {% endfor %}
 {% endcapture %}

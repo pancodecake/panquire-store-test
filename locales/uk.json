@@ -396,6 +396,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Двигун",
+      "wheels": "Розмір коліс",
       "shipping_heading": "Free Shipping",
       "shipping_html": "<p>Free outbound shipping is included in the product price for supported destinations. Shipping is free at checkout. Duties and taxes may apply separately.</p><p>Orders ship from China or confirmed operational facilities. In-stock orders are normally dispatched within 3 business days. Delivery takes up to 30 calendar days from order confirmation in the United States, Canada, Mexico and Europe, and up to 35 calendar days elsewhere. We disclose any separately agreed preorder or backorder date before payment.</p>",
       "price_heading": "30-Day Price Protection",

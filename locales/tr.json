@@ -382,6 +382,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Motor",
+      "wheels": "Tekerlek boyutu",
       "shipping_heading": "Ücretsiz kargo",
       "shipping_html": "<p>Desteklenen destinasyonlar için ürün fiyatına ücretsiz giden gönderim dahildir. Ödeme sırasında kargo ücretsizdir. Vergiler ve vergiler ayrı ayrı uygulanabilir.</p><p>Siparişler Çin'den veya onaylanmış operasyonel tesislerden gönderilir. Stokta siparişler normalde 3 iş günü içinde gönderilir. Teslimat, Amerika Birleşik Devletleri, Kanada, Meksika ve Avrupa'da sipariş onayından sonra 30 takvim gününe kadar ve başka yerlerde 35 takvim gününe kadar sürer. Ödemeden önce ayrı ayrı mutabık kalınan herhangi bir ön sipariş veya geri sipariş tarihini ifşa ederiz.</p>",
       "price_heading": "30 -gün fiyat koruması",

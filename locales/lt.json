@@ -396,6 +396,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Variklis",
+      "wheels": "Ratų dydis",
       "shipping_heading": "Nemokamas pristatymas",
       "shipping_html": "<p>Nemokamas siuntimas į siuntą įtrauktas į produkto kainą palaikomose vietose. Kasos metu siuntimas nemokamas. Muitai ir mokesčiai gali būti taikomi atskirai.</p><p>Užsakymai siunčiami iš Kinijos arba patvirtintų eksploatacinių objektų. Sandėlyje esantys užsakymai paprastai išsiunčiami per 3 darbo dienas. Pristatymas trunka iki 30 kalendorinių dienų nuo užsakymo patvirtinimo Jungtinėse Amerikos Valstijose, Kanadoje, Meksikoje ir Europoje, o kitur – iki 35 kalendorinių dienų. Atskleidžiame bet kokią atskirai sutartą išankstinio užsakymo ar užsakymo datą prieš mokėjimą.</p>",
       "price_heading": "30 dienos kainų apsauga",

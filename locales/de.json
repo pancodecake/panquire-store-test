@@ -382,6 +382,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Motor",
+      "wheels": "Radgröße",
       "shipping_heading": "Kostenloser Versand",
       "shipping_html": "<p>Kostenloser Versand ist im Produktpreis für unterstützte Destinationen enthalten. Der Versand ist kostenlos an der Kasse. Zölle und Steuern können separat anfallen.</p><p>Bestellungen versenden aus China oder bestätigte Betriebsanlagen. Lagerbestellungen werden normalerweise innerhalb von 3 Werktagen versendet. Die Lieferung dauert bis zu 30 Kalendertage ab Auftragsbestätigung in den USA, Kanada, Mexiko und Europa und bis zu 35 Kalendertage an anderer Stelle. Wir offenbaren alle separat vereinbarten Vor- oder Nachbestellungstermine vor der Zahlung.</p>",
       "price_heading": "30 -Tag Preisschutz",

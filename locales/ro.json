@@ -389,6 +389,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Motor",
+      "wheels": "Dimensiunea roților",
       "shipping_heading": "Transport gratuit",
       "shipping_html": "<p>Livrarea gratuită este inclusă în prețul produsului pentru destinațiile acceptate. Livrarea este gratuită la finalizarea comenzii. Taxele și taxele se pot aplica separat.</p><p>Comenzile sunt expediate din China sau facilități operaționale confirmate. Comenzile în stoc sunt în mod normal expediate în 3 zile lucrătoare. Livrarea durează până la 30 zile calendaristice de la confirmarea comenzii în Statele Unite, Canada, Mexic și Europa și până la 35 zile calendaristice în altă parte. Dezvăluim orice precomandă sau o dată de precomandă convenită separat înainte de plată.</p>",
       "price_heading": "30 - Protecția prețului pe zi",

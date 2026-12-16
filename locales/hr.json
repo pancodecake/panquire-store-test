@@ -389,6 +389,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Motor",
+      "wheels": "Veličina kotača",
       "shipping_heading": "Besplatna dostava",
       "shipping_html": "<p>Besplatna odlazna dostava uključena je u cijenu proizvoda za podržana odredišta. Dostava je besplatna na blagajni. Carine i porezi mogu se primjenjivati ​​zasebno.</p><p>Narudžbe se šalju iz Kine ili potvrđenih operativnih objekata. Narudžbe na zalihama obično se šalju unutar 3 radnih dana. Dostava traje do 30 kalendarskih dana od potvrde narudžbe u Sjedinjenim Državama, Kanadi, Meksiku i Europi, a do 35 kalendarskih dana drugdje. Prije plaćanja otkrivamo svaki zasebno dogovoreni datum prednarudžbe ili datum narudžbe u zaostatku.</p>",
       "price_heading": "30-dnevna zaštita cijene",

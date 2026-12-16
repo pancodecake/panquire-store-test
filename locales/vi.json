@@ -382,6 +382,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Động cơ",
+      "wheels": "Kích thước bánh xe",
       "shipping_heading": "Miễn phí vận chuyển",
       "shipping_html": "<p>Miễn phí vận chuyển đi ngoài được bao gồm trong giá sản phẩm cho các điểm đến được hỗ trợ. Giao hàng miễn phí khi thanh toán. Thuế và thuế có thể áp dụng riêng.</p><p>đơn đặt hàng từ Trung Quốc hoặc các cơ sở hoạt động được xác nhận. Đơn đặt hàng trong kho thường được gửi đi trong vòng 3 ngày làm việc. Giao hàng mất tối đa 30 ngày theo lịch kể từ khi xác nhận đơn hàng ở Hoa Kỳ, Canada, Mexico và Châu Âu, và tối đa 35 ngày theo lịch ở nơi khác. Chúng tôi tiết lộ bất kỳ ngày đặt hàng trước hoặc đặt hàng trước đã được thỏa thuận riêng trước khi thanh toán.</p>",
       "price_heading": "Bảo vệ giá 30 ngày",

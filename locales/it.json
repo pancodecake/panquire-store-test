@@ -389,6 +389,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Motore",
+      "wheels": "Dimensioni delle ruote",
       "shipping_heading": "Spedizione gratuita",
       "shipping_html": "<p>La spedizione gratuita in uscita è inclusa nel prezzo del prodotto per le destinazioni supportate. La spedizione è gratuita alla cassa. I dazi e le tasse possono essere applicati separatamente.</p><p>Ordini spediti dalla Cina o strutture operative confermate. Gli ordini in magazzino vengono normalmente spediti entro 3 giorni lavorativi. La consegna richiede fino a 30 giorni di calendario dalla conferma dell'ordine negli Stati Uniti, Canada, Messico ed Europa e fino a 35 giorni di calendario altrove. Riveliamo qualsiasi data di preordine o arretrato concordata separatamente prima del pagamento.</p>",
       "price_heading": "30 -Protezione del prezzo del giorno",

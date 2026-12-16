@@ -389,6 +389,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Motor",
+      "wheels": "Tamanho das rodas",
       "shipping_heading": "Frete grátis",
       "shipping_html": "<p>O frete de saída gratuito está incluído no preço do produto para destinos suportados. O frete é grátis no checkout. Taxas e impostos podem ser aplicados separadamente.</p><p>Pedidos enviados da China ou instalações operacionais confirmadas. Os pedidos em estoque normalmente são enviados dentro de 3 dias úteis. A entrega demora até 30 dias corridos a partir da confirmação do pedido nos Estados Unidos, Canadá, México e Europa, e até 35 dias de calendário em outros lugares. Divulgamos qualquer pré-encomenda acordada separadamente ou data de pedido pendente antes do pagamento.</p>",
       "price_heading": "30 -Proteção de preços por dia",

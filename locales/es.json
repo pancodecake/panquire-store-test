@@ -389,6 +389,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Motor",
+      "wheels": "Tamaño de las ruedas",
       "shipping_heading": "envío gratis",
       "shipping_html": "<p>El envío gratuito de salida está incluido en el precio del producto para los destinos compatibles. El envío es gratuito al finalizar la compra. Los aranceles e impuestos pueden aplicarse por separado.</p><p>Se envían pedidos desde China o instalaciones operativas confirmadas. Los pedidos en stock normalmente se envían dentro de 3 días hábiles. La entrega tarda hasta 30 días calendario desde la confirmación del pedido en los Estados Unidos, Canadá, México y Europa, y hasta 35 días calendario en otros lugares. Revelamos cualquier fecha de pedido anticipado o de pedidos acordados antes del pago.</p>",
       "price_heading": "30-día de protección de precios",

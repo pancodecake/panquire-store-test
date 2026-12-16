@@ -389,6 +389,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Moteur",
+      "wheels": "Taille des roues",
       "shipping_heading": "Livraison gratuite",
       "shipping_html": "<p>La livraison gratuite sortante est incluse dans le prix du produit pour les destinations prises en charge. La livraison est gratuite à la caisse. Des droits et taxes peuvent s'appliquer séparément.</p><p>Les commandes sont expédiées depuis la Chine ou des installations opérationnelles confirmées. Les commandes en stock sont normalement expédiées dans un délai de 3&nbsp;jours ouvrables. La livraison prend jusqu'à 30 jours calendaires à compter de la confirmation de commande aux États-Unis, au Canada, au Mexique et en Europe, et jusqu'à 35&nbsp;jours calendaires ailleurs. Nous divulguons toute précommande ou date de rupture de commande séparée avant le paiement.</p>",
       "price_heading": "30 -Protection des prix des jours",

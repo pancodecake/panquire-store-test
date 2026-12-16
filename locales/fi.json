@@ -382,6 +382,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Moottori",
+      "wheels": "Pyöräkoko",
       "shipping_heading": "Ilmainen toimitus",
       "shipping_html": "<p>Ilmainen lähtevä toimitus sisältyy tuotteen hintaan tuetuissa kohteissa. Toimitus on ilmainen kassalla. Tullit ja verot saatetaan veloittaa erikseen.</p><p>Tilaukset toimitetaan Kiinasta tai vahvistetuista toimipisteistä. Varastossa olevat tilaukset lähetetään yleensä 3 arkipäivien kuluessa. Toimitus kestää jopa 30 kalenteripäivää tilauksen vahvistamisesta Yhdysvalloissa, Kanadassa, Meksikossa ja Euroopassa ja jopa 35 kalenteripäivää muualla. Ilmoitamme erikseen sovitun ennakko- tai jälkitilauspäivämäärän ennen maksua.</p>",
       "price_heading": "30-päivän hintasuoja",

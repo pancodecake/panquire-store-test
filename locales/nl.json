@@ -382,6 +382,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Motor",
+      "wheels": "Wielmaat",
       "shipping_heading": "Gratis verzending",
       "shipping_html": "<p>Gratis uitgaande verzending is inbegrepen in de productprijs voor ondersteunde bestemmingen. Verzending is gratis bij het afrekenen. Rechten en belastingen kunnen afzonderlijk van toepassing zijn.</p><p>Orders worden verzonden vanuit China of bevestigde operationele faciliteiten. Bestellingen op voorraad worden normaal gesproken binnen 3 werkdagen verzonden. Levering duurt maximaal 30 kalenderdagen vanaf de orderbevestiging in de Verenigde Staten, Canada, Mexico en Europa, en tot 35 kalenderdagen elders. We maken een afzonderlijk overeengekomen pre-order of nabestellingsdatum bekend vóór betaling.</p>",
       "price_heading": "30-dag prijsbescherming",

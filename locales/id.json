@@ -382,6 +382,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Motor",
+      "wheels": "Ukuran roda",
       "shipping_heading": "Bebas biaya kirim",
       "shipping_html": "<p>Pengiriman outbound gratis sudah termasuk dalam harga produk untuk tujuan yang didukung. Pengiriman gratis saat checkout. Bea dan pajak dapat berlaku secara terpisah.</p><p>Pesanan kapal dari China atau fasilitas operasional yang dikonfirmasi. Pesanan dalam stok biasanya dikirim dalam waktu 3 hari kerja. Pengiriman memakan waktu hingga 30 hari kalender dari konfirmasi pesanan di Amerika Serikat, Kanada, Meksiko dan Eropa, dan hingga 35 hari kalender di tempat lain. Kami mengungkapkan preorder atau tanggal pemesanan yang disepakati secara terpisah sebelum pembayaran.</p>",
       "price_heading": "30 Perlindungan harga hari",

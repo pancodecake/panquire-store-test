@@ -396,6 +396,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Silnik",
+      "wheels": "Rozmiar kół",
       "shipping_heading": "Darmowa dostawa",
       "shipping_html": "<p>Bezpłatna wysyłka wychodząca jest wliczona w cenę produktu dla obsługiwanych miejsc docelowych. Wysyłka jest bezpłatna przy kasie. Cła i podatki mogą obowiązywać oddzielnie.</p><p>Zamówienia są wysyłane z Chin lub potwierdzone obiekty operacyjne. Zamówienia w magazynie są zwykle wysyłane w ciągu 3 dni roboczych. Dostawa trwa do 30 dni kalendarzowych od potwierdzenia zamówienia w Stanach Zjednoczonych, Kanadzie, Meksyku i Europie oraz do 35 dni kalendarzowych w innym miejscu. Przed dokonaniem płatności ujawniamy oddzielnie uzgodnioną datę zamówienia w przedsprzedaży lub zaległości.</p>",
       "price_heading": "30 -Dzień ochrona cen",

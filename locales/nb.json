@@ -382,6 +382,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Motor",
+      "wheels": "Hjulstørrelse",
       "shipping_heading": "Gratis frakt",
       "shipping_html": "<p>Gratis utgående frakt er inkludert i produktprisen for støttede destinasjoner. Frakt er gratis i kassen. Toll og avgifter kan gjelde separat.</p><p>Bestillinger sendes fra Kina eller bekreftede driftsfasiliteter. Bestillinger på lager sendes normalt innen 3 virkedager. Levering tar opptil 30 kalenderdager fra ordrebekreftelse i USA, Canada, Mexico og Europa, og opptil 35 kalenderdager andre steder. Vi avslører enhver separat avtalt forhåndsbestillings- eller restbestillingsdato før betaling.</p>",
       "price_heading": "30-dagers prisbeskyttelse",

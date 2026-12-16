@@ -396,6 +396,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Motor",
+      "wheels": "Velikost koles",
       "shipping_heading": "Brezplačna dostava",
       "shipping_html": "<p>Brezplačna odhodna dostava je vključena v ceno izdelka za podprte destinacije. Dostava je ob blagajni brezplačna. Dajatve in davki se lahko uporabljajo ločeno.</p><p>Pošiljanje naročil iz Kitajske ali potrjenih operativnih obratov. Naročila na zalogi so običajno odposlana v 3 delovnih dneh. Dostava traja do 30 koledarskih dni od potrditve naročila v Združenih državah, Kanadi, Mehiki in Evropi ter do 35 koledarskih dni drugje. Vsak ločeno dogovorjen datum prednaročila ali neizpolnjenega naročila razkrijemo pred plačilom.</p>",
       "price_heading": "30-dnevna zaščita cen",

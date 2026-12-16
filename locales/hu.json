@@ -382,6 +382,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Motor",
+      "wheels": "Kerékméret",
       "shipping_heading": "Ingyenes szállítás",
       "shipping_html": "<p> A támogatott célállomásokra a termék ára tartalmazza az ingyenes kiszállítást. Fizetéskor ingyenes a szállítás. A vámok és az adók külön-külön vonatkozhatnak.</p><p>A megrendelések Kínából vagy a megerősített üzemi létesítményekből származnak. A raktáron lévő rendeléseket általában 3 munkanapokon belül küldjük ki. A szállítás az Egyesült Államokban, Kanadában, Mexikóban és Európában a megrendelés visszaigazolásától számított 30 naptári napig, másutt pedig 35 naptári napig tart. A fizetés előtt közzéteszünk minden külön egyeztetett előrendelési vagy utólagos rendelési dátumot.</p>",
       "price_heading": "30-napos árvédelem",

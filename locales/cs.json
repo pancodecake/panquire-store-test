@@ -396,6 +396,8 @@
   },
   "panquire": {
     "product_information": {
+      "motor": "Motor",
+      "wheels": "Velikost kol",
       "shipping_heading": "Doprava zdarma",
       "shipping_html": "<p>Bezplatná odchozí doprava je zahrnuta v ceně produktu pro podporované destinace. Poštovné je zdarma na pokladně. Cla a daně se mohou uplatňovat samostatně.</p><p>Objednávky jsou odesílány z Číny nebo potvrzených provozních zařízení. Objednávky skladem jsou obvykle odesílány během pracovních dnů 3. Doručení trvá až 30 kalendářních dnů od potvrzení objednávky ve Spojených státech, Kanadě, Mexiku a Evropě a až 35 kalendářních dnů jinde. Před platbou zveřejňujeme jakékoli samostatně dohodnuté datum předobjednávky nebo zpětné objednávky.</p>",
       "price_heading": "30-denní ochrana ceny",
