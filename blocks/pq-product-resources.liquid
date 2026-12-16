@@ -10,22 +10,12 @@
   assign returns_url = block.settings.returns_link | default: shop.refund_policy.url
 %}
 <div class="pq-product-resources" {{ block.shopify_attributes }}>
-  {% assign preferred_payments = 'visa,master,maestro,jcb,american_express,diners_club,discover' | split: ',' %}
-  {% capture payment_icons %}
-    {% for payment in preferred_payments %}
-      {% if shop.enabled_payment_types contains payment %}
-        <li>{{ payment | payment_type_svg_tag: class: 'pq-payment-methods__icon' }}</li>
-      {% endif %}
-    {% endfor %}
-  {% endcapture %}
-  {% if payment_icons != blank %}
-    <div class="pq-product-resources__payments">
-      <span class="pq-product-resources__payment-label">{{ 'blocks.payment_methods' | t | replace: 'Payment methods', 'Payment options' }}</span>
-      <ul class="pq-product-resources__payment-list" role="list">
-        {{ payment_icons }}
-      </ul>
+  <section class="pq-product-resources__payments">
+    <h2 class="pq-product-resources__payment-label">{{ 'blocks.payment_methods' | t | replace: 'Payment methods', 'Payment options' }}</h2>
+    <div class="pq-product-resources__payment-panel">
+      {% render 'pq-payment-methods', list_only: true %}
     </div>
-  {% endif %}
+  </section>
   {% if block.settings.show_accessories and model_handles contains product_handle %}
     {% assign accessories = 'nfc-smart-key-fobs,m25-connector,ignition-keys,battery-charger,charging-connector,hex-key-set,battery' | split: ',' %}
     <details class="pq-product-resources__accessories" open>
