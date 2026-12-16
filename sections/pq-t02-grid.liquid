@@ -8,26 +8,6 @@
           assign part = block.settings.part
           assign photo = 'pq-t02-grid-' | append: part | append: '.webp' | asset_url
           assign sizes = '(min-width: 1000px) 32vw, (min-width: 700px) 50vw, 100vw'
-          case part
-            when 'motor'
-              assign photo_width = 1440
-              assign photo_height = 965
-            when 'controls'
-              assign photo_width = 900
-              assign photo_height = 603
-            when 'shock'
-              assign photo_width = 900
-              assign photo_height = 672
-            when 'battery'
-              assign photo_width = 960
-              assign photo_height = 644
-            when 'brakes'
-              assign photo_width = 900
-              assign photo_height = 603
-            when 'chain'
-              assign photo_width = 1152
-              assign photo_height = 772
-          endcase
           if part == 'motor' or part == 'chain'
             assign sizes = '(min-width: 1000px) 58vw, 100vw'
           endif
@@ -35,10 +15,10 @@
         <article class="pq-t02-grid__tile pq-t02-grid__tile--{{ part }}" {{ block.shopify_attributes }}>
           <img
             src="{{ photo }}"
-            srcset="{{ photo }}&amp;width=420 420w, {{ photo }}&amp;width=680 680w, {{ photo }} {{ photo_width }}w"
+            srcset="{{ photo }}&amp;width=420 420w, {{ photo }} 619w"
             sizes="{{ sizes }}"
-            width="{{ photo_width }}"
-            height="{{ photo_height }}"
+            width="619"
+            height="412"
             alt="{{ block.settings.alt | escape }}"
             loading="lazy"
           >
