@@ -2,9 +2,9 @@
   width: 100vw;
   margin-inline: calc(50% - 50vw);
   background:
-    radial-gradient(ellipse 90% 140px at 30% 0%, var(--color-surface) 12%, transparent 100%) bottom / 100% 140px no-repeat,
-    linear-gradient(var(--color-surface) calc(100% - 140px), var(--color-page-base) calc(100% - 140px));
-  padding-block: 3rem 9rem;
+    radial-gradient(ellipse 160% 180px at 30% 0%, var(--color-surface) 50%, transparent 100%) bottom / 100% 180px no-repeat,
+    linear-gradient(var(--color-surface) calc(100% - 180px), var(--color-page-base) calc(100% - 180px));
+  padding-block: 3rem 12rem;
 }
 
 body:has(.pq-grid) .pq-buying-guide.pq-product-guide {
