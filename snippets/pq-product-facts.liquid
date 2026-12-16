@@ -90,6 +90,8 @@
         assign icon = 'pq-fact-' | append: field | append: '.svg'
         if field == 'load'
           assign icon = 'pq-fact-weight.svg'
+        elsif field == 'weight'
+          assign icon = 'pq-fact-feather.svg'
         endif
       %}
       <div>
