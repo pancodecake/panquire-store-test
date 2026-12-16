@@ -350,7 +350,7 @@
         "battery",
         "chassis"
       ],
-      "settings": { "heading": "T-01 Features" }
+      "settings": { "heading": "T-01 Features", "subtitle": "What is T-01 made off and what makes it unque" }
     },
     "panquire_t01_ride_stories": {
       "type": "pq-t01-ride-stories",
