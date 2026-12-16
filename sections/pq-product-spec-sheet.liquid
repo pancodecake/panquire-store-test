@@ -33,11 +33,7 @@
 {% if specs != blank %}
   <section class="pq-product-spec-sheet" aria-labelledby="ProductSpecsHeading-{{ section.id }}">
     <h2 id="ProductSpecsHeading-{{ section.id }}" class="heading-gold">
-      {% if section.settings.heading != blank %}
-        {{ section.settings.heading | escape }}
-      {% else %}
-        {{ product.title | escape }} &mdash; {{ 'panquire.storefront.complete_specifications' | t }}
-      {% endif %}
+Complete Specifications
     </h2>
     {% if section.settings.description != blank %}
       <div class="pq-product-spec-sheet__intro rte">{{ section.settings.description }}</div>
