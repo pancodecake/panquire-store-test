@@ -382,6 +382,7 @@
   },
   "panquire": {
     "product_information": {
+      "torque": "Torque",
       "motor": "모터",
       "wheels": "휠 크기",
       "shipping_heading": "무료 배송",

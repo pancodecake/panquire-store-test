@@ -389,6 +389,7 @@
   },
   "panquire": {
     "product_information": {
+      "torque": "Torque",
       "motor": "Motors",
       "wheels": "Riteņu izmērs",
       "shipping_heading": "Free Shipping",

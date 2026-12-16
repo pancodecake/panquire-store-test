@@ -382,6 +382,7 @@
   },
   "panquire": {
     "product_information": {
+      "torque": "Torque",
       "motor": "Moottori",
       "wheels": "Pyöräkoko",
       "shipping_heading": "Ilmainen toimitus",

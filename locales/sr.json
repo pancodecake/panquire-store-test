@@ -389,6 +389,7 @@
   },
   "panquire": {
     "product_information": {
+      "torque": "Torque",
       "motor": "Мотор",
       "wheels": "Величина точкова",
       "shipping_heading": "Free Shipping",

@@ -396,6 +396,7 @@
   },
   "panquire": {
     "product_information": {
+      "torque": "Torque",
       "motor": "Silnik",
       "wheels": "Rozmiar kół",
       "shipping_heading": "Darmowa dostawa",

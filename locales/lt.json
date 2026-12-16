@@ -396,6 +396,7 @@
   },
   "panquire": {
     "product_information": {
+      "torque": "Torque",
       "motor": "Variklis",
       "wheels": "Ratų dydis",
       "shipping_heading": "Nemokamas pristatymas",

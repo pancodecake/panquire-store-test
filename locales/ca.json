@@ -382,6 +382,7 @@
   },
   "panquire": {
     "product_information": {
+      "torque": "Torque",
       "motor": "Motor",
       "wheels": "Mida de les rodes",
       "shipping_heading": "Free Shipping",

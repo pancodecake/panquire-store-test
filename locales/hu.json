@@ -382,6 +382,7 @@
   },
   "panquire": {
     "product_information": {
+      "torque": "Torque",
       "motor": "Motor",
       "wheels": "Kerékméret",
       "shipping_heading": "Ingyenes szállítás",

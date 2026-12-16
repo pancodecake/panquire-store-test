@@ -389,6 +389,7 @@
   },
   "panquire": {
     "product_information": {
+      "torque": "Torque",
       "motor": "Motor",
       "wheels": "Veličina kotača",
       "shipping_heading": "Besplatna dostava",

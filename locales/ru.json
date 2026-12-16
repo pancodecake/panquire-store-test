@@ -396,6 +396,7 @@
   },
   "panquire": {
     "product_information": {
+      "torque": "Torque",
       "motor": "Двигатель",
       "wheels": "Размер колёс",
       "shipping_heading": "Бесплатная доставка",

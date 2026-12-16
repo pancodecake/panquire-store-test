@@ -389,6 +389,7 @@
   },
   "panquire": {
     "product_information": {
+      "torque": "Torque",
       "motor": "Moteur",
       "wheels": "Taille des roues",
       "shipping_heading": "Livraison gratuite",

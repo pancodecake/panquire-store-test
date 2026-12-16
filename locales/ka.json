@@ -382,6 +382,7 @@
   },
   "panquire": {
     "product_information": {
+      "torque": "Torque",
       "motor": "ძრავა",
       "wheels": "ბორბლების ზომა",
       "shipping_heading": "Free Shipping",

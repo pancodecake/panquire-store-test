@@ -382,6 +382,7 @@
   },
   "panquire": {
     "product_information": {
+      "torque": "Torque",
       "motor": "মোটর",
       "wheels": "চাকার আকার",
       "shipping_heading": "Free Shipping",

@@ -410,6 +410,7 @@
   },
   "panquire": {
     "product_information": {
+      "torque": "Torque",
       "motor": "المحرك",
       "wheels": "مقاس العجلات",
       "shipping_heading": "الشحن مجانا",

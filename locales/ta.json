@@ -382,6 +382,7 @@
   },
   "panquire": {
     "product_information": {
+      "torque": "Torque",
       "motor": "மோட்டார்",
       "wheels": "சக்கர அளவு",
       "shipping_heading": "Free Shipping",

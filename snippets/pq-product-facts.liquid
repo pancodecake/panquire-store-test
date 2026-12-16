@@ -32,6 +32,8 @@
         assign front_wheel = cells[2]
       when 'Rear tire', 'Rear wheel'
         assign rear_wheel = cells[2]
+      when 'Maximum torque', 'Peak torque', 'Torque'
+        assign torque = cells[2]
       when 'Max load'
         assign load = cells[2]
     endcase
@@ -49,7 +51,11 @@
   if front_wheel != blank and rear_wheel != blank and front_wheel != rear_wheel
     assign wheels = front_wheel | append: ' / ' | append: rear_wheel
   endif
-  assign fields = 'speed,power,range,load,battery,wheels,weight,motor' | split: ','
+  assign torque = comparison.torque_display.value | default: torque
+  if torque == blank and product.handle == 't-01' or torque == blank and product.handle == 't-02' or torque == blank and product.handle == 't-03'
+    assign torque = '270 Nm'
+  endif
+  assign fields = 'speed,power,range,load,battery,wheels,weight,motor,torque' | split: ','
 -%}
 {% capture items %}
   {% for field in fields %}
@@ -65,6 +71,8 @@
           assign value = comparison.claimed_range_display.value | default: range
         when 'weight'
           assign value = comparison.net_weight_display.value | default: comparison.bike_weight_display.value | default: weight
+        when 'torque'
+          assign value = torque
         when 'motor'
           assign value = comparison.continuous_motor_power_display.value | default: motor
         when 'wheels'
@@ -86,7 +94,13 @@
       %}
       <div>
         <dt>
-          <span class="pq-product-facts__icon" aria-hidden="true">{{ icon | inline_asset_content }}</span>
+          <span class="pq-product-facts__icon" aria-hidden="true">
+            {% if field == 'weight' %}
+              <img src="{{ 'pq-fact-bike-frame.png' | asset_url }}" width="192" height="128" alt="">
+            {% else %}
+              {{ icon | inline_asset_content }}
+            {% endif %}
+          </span>
           {{ label | t }}
         </dt>
         <dd>{{ value | escape }}</dd>

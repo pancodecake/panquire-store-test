@@ -389,6 +389,7 @@
   },
   "panquire": {
     "product_information": {
+      "torque": "Torque",
       "motor": "Motor",
       "wheels": "Dimensiunea roților",
       "shipping_heading": "Transport gratuit",

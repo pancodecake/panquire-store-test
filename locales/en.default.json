@@ -403,6 +403,7 @@
   },
   "panquire": {
     "product_information": {
+      "torque": "Torque",
       "motor": "Motor",
       "wheels": "Wheel size",
       "shipping_heading": "Free Shipping",
