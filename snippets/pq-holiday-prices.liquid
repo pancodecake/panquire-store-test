@@ -1,0 +1,124 @@
+{% doc %}
+  Renders the Panquire holiday price treatment.
+  @param {string} price - Formatted current price.
+  @param {string} [original] - Formatted compare-at price.
+  @param {number} [discount] - Savings as a whole percentage.
+{% enddoc %}
+
+<div class="pq-holiday__prices">
+  {% if original != blank %}
+    <div class="pq-holiday__original">
+      <s><span class="visually-hidden">{{ 'content.price_regular' | t }} </span>{{ original }}</s>
+    </div>
+  {% endif %}
+  <div class="pq-holiday__current{% if discount > 0 %} pq-holiday__current--discounted{% endif %}">
+    <strong>
+      {% if original != blank %}<span class="visually-hidden">{{ 'content.price_sale' | t }} </span>{% endif %}
+      {{ price }}
+    </strong>
+    {% if discount > 0 %}
+      <span class="pq-holiday__badge">
+        <svg viewBox="0 0 24 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M12 1.5 C13.5 1.5 14.2 3.5 15.5 3.7 S18.5 3.6 19.43 4.57 S20 7.5 20.34 8.56 S22.5 10.5 22.5 12 S20.6 14.5 20.34 15.44 S20.4 18.5 19.43 19.43 S16.5 20 15.44 20.34 S13.5 22.5 12 22.5 S9.5 20.6 8.56 20.34 S5.5 20.4 4.57 19.43 S4 16.5 3.66 15.44 S1.5 13.5 1.5 12 S3.4 9.5 3.66 8.56 S3.6 5.5 4.57 4.57 S7.5 4 8.56 3.66 S10.5 1.5 12 1.5 Z"/>
+        </svg>
+        −{{ discount }}%
+      </span>
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .pq-holiday__prices {
+    display: grid;
+    container-type: inline-size;
+    font-family: var(--pq-heading-font);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .pq-holiday__original,
+  .pq-holiday__current {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .pq-holiday__original {
+    min-height: 14.8cqw;
+    margin: 0 3cqw 2.2cqw 11cqw;
+    font-size: 8cqw;
+    color: var(--color-text-primary);
+    border-radius: 3cqw;
+    overflow: hidden;
+    transform: skewX(22deg);
+    background: color-mix(in srgb, var(--color-text-primary) 40%, var(--color-surface));
+  }
+
+  .pq-holiday__original::before,
+  .pq-holiday__current::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+  }
+
+
+  .pq-holiday__original::after {
+    content: '';
+    position: absolute;
+    inset: 50% -12cqw auto;
+    height: 1.45cqw;
+    background: var(--color-background);
+    transform: translateY(-50%) skewX(-22deg) rotate(6deg);
+  }
+
+  .pq-holiday__original s { display: block; transform: skewX(-22deg); text-decoration: none; }
+
+  .pq-holiday__current {
+    min-height: 14.8cqw;
+    margin-inline: 3cqw;
+    padding-inline: 2cqw;
+    color: var(--color-text-on-gold);
+    font-size: 8.4cqw;
+  }
+
+  .pq-holiday__current strong { font-weight: inherit; }
+
+  .pq-holiday__current::before {
+    inset: 0;
+    border-radius: 3cqw;
+    background: linear-gradient(110deg, var(--color-gold), color-mix(in srgb, var(--color-gold) 65%, var(--color-gold-light)), var(--color-gold));
+    transform: skewX(-22deg);
+  }
+
+  .pq-holiday__current--discounted {
+    margin-inline-start: 11cqw;
+    padding-inline-start: 2cqw;
+  }
+
+  .pq-holiday__badge {
+    position: absolute;
+    inset: 50% auto auto -11.75cqw;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 24cqw;
+    height: 21cqw;
+    font-size: 6.55cqw;
+  }
+
+  .pq-holiday__badge svg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    fill: var(--color-text-primary);
+    stroke: var(--color-gold);
+    stroke-width: .58;
+  }
+
+{% endstylesheet %}

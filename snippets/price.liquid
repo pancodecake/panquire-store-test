@@ -3,6 +3,7 @@
   It is used in the product block,featured product block, and the product card block.
 
   @param {product} product_resource - The product to render
+  @param {boolean} [holiday_price] - Use the Panquire holiday price treatment.
   @param {boolean} [show_unit_price] - Whether to show the unit price
   @param {boolean} [show_purchase_status] - Include selected variant availability and discount.
   @param {boolean} [show_sale_price_first] - Whether to show the sale price first
@@ -52,8 +53,14 @@
     endif
   endif
 
-  if show_purchase_status and show_compare_price and has_volume_pricing != true
-    assign savings = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | floor
+  if has_volume_pricing or product_resource == blank
+    assign holiday_price = false
+  endif
+
+  if show_purchase_status or holiday_price
+    if show_compare_price and has_volume_pricing != true
+      assign savings = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | floor
+    endif
   endif
 
   # Determine if currency code should be shown
@@ -81,7 +88,13 @@
 -%}
 
 <div ref="priceContainer">
-  {% if has_volume_pricing %}
+  {% if holiday_price %}
+    {% assign holiday_original = nil %}
+    {% if show_compare_price %}
+      {% assign holiday_original = compare_at_price %}
+    {% endif %}
+    {% render 'pq-holiday-prices', price: price, original: holiday_original, discount: savings %}
+  {% elsif has_volume_pricing %}
     {% comment %} Volume pricing display {% endcomment %}
     {% if show_compare_price %}
       <span class="price-item__group compare-at-price">
@@ -121,7 +134,7 @@
       >
     {% endif %}
   {% endif %}
-  {% if savings > 0 %}
+  {% if savings > 0 and holiday_price != true %}
     <span class="pq-product-discount">&minus;{{ savings }}%</span>
   {% endif %}
   {% if show_purchase_status and product_resource != blank %}

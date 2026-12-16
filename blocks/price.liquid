@@ -6,6 +6,11 @@
   assign block_settings = block.settings
   assign product_resource = closest.product
   assign selected_variant = product_resource.selected_or_first_available_variant
+  assign panquire_models = 't-01,t-02,t-03' | split: ','
+  assign holiday_price = false
+  if template.name == 'product' and product_resource.id == product.id and panquire_models contains product.handle and block_settings.show_purchase_status
+    assign holiday_price = true
+  endif
 -%}
 
 {% liquid
@@ -55,6 +60,7 @@
 >
   {% render 'price',
     show_unit_price: true,
+    holiday_price: holiday_price,
     show_purchase_status: block_settings.show_purchase_status,
     product_resource: product_resource,
     show_sale_price_first: block_settings.show_sale_price_first

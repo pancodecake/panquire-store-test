@@ -39,26 +39,13 @@
   {% endif %}
 
   {% if price != blank %}
-    <div class="pq-holiday__prices">
-      {% if discount > 0 %}
-        <div class="pq-holiday__original">
-          <s><span class="visually-hidden">{{ 'content.price_regular' | t }} </span>{{ original | money_with_currency }}</s>
-        </div>
-      {% endif %}
-      <div class="pq-holiday__current{% if discount > 0 %} pq-holiday__current--discounted{% endif %}">
-        <strong>
-          {% if discount > 0 %}<span class="visually-hidden">{{ 'content.price_sale' | t }} </span>{% endif %}
-          {{ price | money_with_currency }}
-        </strong>
-        {% if discount > 0 %}
-          <span class="pq-holiday__badge">
-            <svg viewBox="0 0 24 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path d="M12 1.5 C13.5 1.5 14.2 3.5 15.5 3.7 S18.5 3.6 19.43 4.57 S20 7.5 20.34 8.56 S22.5 10.5 22.5 12 S20.6 14.5 20.34 15.44 S20.4 18.5 19.43 19.43 S16.5 20 15.44 20.34 S13.5 22.5 12 22.5 S9.5 20.6 8.56 20.34 S5.5 20.4 4.57 19.43 S4 16.5 3.66 15.44 S1.5 13.5 1.5 12 S3.4 9.5 3.66 8.56 S3.6 5.5 4.57 4.57 S7.5 4 8.56 3.66 S10.5 1.5 12 1.5 Z"/>
-            </svg>
-            −{{ discount }}%
-          </span>
-        {% endif %}
-      </div>
-    </div>
+    {% liquid
+      assign formatted_price = price | money_with_currency
+      assign formatted_original = nil
+      if discount > 0
+        assign formatted_original = original | money_with_currency
+      endif
+      render 'pq-holiday-prices', price: formatted_price, original: formatted_original, discount: discount
+    %}
   {% endif %}
 </article>
