@@ -38,13 +38,6 @@
           {% case model %}
             {% when 't-01' %}
               <p>{{ 'panquire.storefront.shopping_for_an_affordable_electric_dirt_bike' | t | escape_once }}</p>
-              {% liquid
-                assign light_bee = shop.metaobjects.competitor_product['light-bee-x']
-                assign spark = shop.metaobjects.competitor_product['x1-spark-l']
-              %}
-              {% if cart.currency.iso_code == 'USD' and light_bee.price.value > 0 and light_bee.currency.value == 'USD' and spark.price.value > 0 and spark.currency.value == 'USD' %}
-                <p>{{ 'panquire.storefront.our_comparison_lists_the_light_bee_x' | t | escape_once }}{{ light_bee.price.value | times: 100 | money_without_trailing_zeros }} {{ 'panquire.storefront.and_the_x1_spark_l_at_about' | t | escape_once }}{{ spark.price.value | times: 100 | money_without_trailing_zeros }}{{ 'panquire.storefront.check_current_dealer_prices_for_the_exact' | t | escape_once }}</p>
-              {% endif %}
             {% when 't-02' %}
               <p>{{ 'panquire.storefront.the_t_02_pairs_a_13_kw' | t | escape_once }}</p>
             {% when 't-03' %}
