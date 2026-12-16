@@ -1,4 +1,6 @@
 .shopify-section:has(> .pq-grid) {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
   background: linear-gradient(var(--color-surface) calc(100% - 3rem), var(--color-page-base));
   padding-block: 3rem;
 }
