@@ -26,16 +26,19 @@
 .pq-buying-guide details p { margin-top: 14px; }
 .pq-buying-guide.pq-product-guide {
   --pq-guide-surface: var(--color-surface);
-  overflow: hidden;
-  margin-block: clamp(28px, 5vw, 64px);
-  padding: 0;
-  border: 1px solid var(--color-border);
-  border-radius: clamp(14px, 1.6vw, 22px);
-  background: var(--pq-guide-surface);
+  --pq-guide-outer-space: clamp(28px, 5vw, 64px);
+  padding-block: var(--pq-guide-outer-space);
+  background: linear-gradient(
+    var(--pq-guide-surface) calc(100% - var(--pq-guide-outer-space)),
+    var(--color-page-base)
+  );
 }
 
 .pq-product-guide__image {
   position: relative;
+  overflow: hidden;
+  border-start-start-radius: clamp(14px, 1.6vw, 22px);
+  border-start-end-radius: clamp(14px, 1.6vw, 22px);
 }
 
 .pq-product-guide__image img {
