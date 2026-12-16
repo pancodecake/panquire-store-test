@@ -1,6 +1,18 @@
+.shopify-section:has(> .pq-t02-grid) {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  background:
+    radial-gradient(ellipse 160% 180px at 30% 0%, var(--color-surface) 50%, transparent 100%) bottom / 100% 180px no-repeat,
+    linear-gradient(var(--color-surface) calc(100% - 180px), var(--color-page-base) calc(100% - 180px));
+  padding-block: 3rem 12rem;
+}
+
+body:has(.pq-t02-grid) .pq-buying-guide.pq-product-guide {
+  background: var(--color-surface);
+}
 .pq-t02-grid {
   width: min(98%, 1650px);
-  margin: 3rem auto;
+  margin: 0 auto;
   container-type: inline-size;
 }
 
@@ -77,27 +89,35 @@
 .pq-t02-grid__tile--motor span { font-size: .54em; }
 .pq-t02-grid__tile--battery img { object-position: 44% 20%; height: 86%; }
 .pq-t02-grid__tile--brakes img { object-position: 46% bottom; height: 76%; mask-image: linear-gradient(black 76%, transparent); }
-.pq-t02-grid__tile--fork img { object-position: 50% 32%; }
 
 @media (min-width: 700px) {
   .pq-t02-grid__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pq-t02-grid__tile { min-height: 32cqw; }
   .pq-t02-grid__tile--motor { grid-column: 1 / -1; min-height: 60cqw; }
+  .pq-t02-grid__tile--chain { grid-column: 1 / -1; }
+  .pq-t02-grid__tile--chain img {
+    width: 72%;
+    left: auto;
+    object-position: center 48%;
+    mask-image: linear-gradient(90deg, transparent, black 22%);
+  }
+  .pq-t02-grid__tile--chain::after {
+    background: linear-gradient(90deg, var(--color-page-base) 18%, transparent 60%);
+  }
 }
 
 @media (min-width: 1000px) {
-  .pq-t02-grid__tiles { grid-template-columns: 28fr 30fr 14fr 28fr; }
-  .pq-t02-grid__tile { min-height: max(265px, 22cqw); }
-  .pq-t02-grid__tile--motor { grid-area: 1 / 2 / 3 / 4; }
-  .pq-t02-grid__tile--controls { grid-area: 2 / 1; }
-  .pq-t02-grid__tile--shock { grid-area: 1 / 4; }
-  .pq-t02-grid__tile--battery { grid-area: 1 / 1; }
-  .pq-t02-grid__tile--brakes { grid-area: 2 / 4; }
-  .pq-t02-grid__tile--chain { grid-column: 1 / 3; }
-  .pq-t02-grid__tile--fork { grid-column: 3 / 5; }
-  .pq-t02-grid__tile--fork img { width: 60%; mask-image: linear-gradient(90deg, transparent, black 20%); left: auto; object-position: center 48%; }
-  .pq-t02-grid__tile--chain img { width: 74%; mask-image: linear-gradient(90deg, transparent, black 24%); left: auto; object-position: center 48%; }
-  .pq-t02-grid__tile:is(.pq-t02-grid__tile--chain, .pq-t02-grid__tile--fork)::after {
-    background: linear-gradient(90deg, var(--color-page-base) 18%, transparent 60%);
+  .pq-t02-grid__tiles {
+    grid-template-columns: 30fr 40fr 30fr;
+    grid-template-rows: 26fr 7fr 14fr 20fr;
+    min-height: max(760px, 68cqw);
   }
+  .pq-t02-grid__tile { min-height: 0; }
+  .pq-t02-grid__tile--motor { grid-area: 1 / 2 / 4 / 3; }
+  .pq-t02-grid__tile--battery { grid-area: 1 / 1 / 2 / 2; }
+  .pq-t02-grid__tile--controls { grid-area: 2 / 1 / 4 / 2; }
+  .pq-t02-grid__tile--shock { grid-area: 1 / 3 / 3 / 4; }
+  .pq-t02-grid__tile--brakes { grid-area: 3 / 3 / 5 / 4; }
+  .pq-t02-grid__tile--chain { grid-area: 4 / 1 / 5 / 3; }
+  .pq-t02-grid__tile--brakes img { height: 85%; }
 }

@@ -7,7 +7,7 @@
         {% liquid
           assign part = block.settings.part
           assign photo = 'pq-t02-grid-' | append: part | append: '.webp' | asset_url
-          assign sizes = '(min-width: 1000px) 28vw, (min-width: 700px) 50vw, 100vw'
+          assign sizes = '(min-width: 1000px) 32vw, (min-width: 700px) 50vw, 100vw'
           case part
             when 'motor'
               assign photo_width = 1440
@@ -27,14 +27,9 @@
             when 'chain'
               assign photo_width = 1152
               assign photo_height = 772
-            when 'fork'
-              assign photo_width = 720
-              assign photo_height = 964
           endcase
           if part == 'motor' or part == 'chain'
             assign sizes = '(min-width: 1000px) 58vw, 100vw'
-          elsif part == 'fork'
-            assign sizes = '(min-width: 1000px) 42vw, 100vw'
           endif
         %}
         <article class="pq-t02-grid__tile pq-t02-grid__tile--{{ part }}" {{ block.shopify_attributes }}>
@@ -66,7 +61,7 @@
       "product"
     ]
   },
-  "max_blocks": 7,
+  "max_blocks": 6,
   "settings": [
     {
       "type": "text",
@@ -108,10 +103,6 @@
             {
               "value": "chain",
               "label": "Chain drive"
-            },
-            {
-              "value": "fork",
-              "label": "Front suspension"
             }
           ],
           "default": "motor"

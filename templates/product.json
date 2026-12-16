@@ -346,16 +346,6 @@
             "label": "Drive chain",
             "alt": "Rear sprocket and chain on the T-02 swingarm"
           }
-        },
-        "fork": {
-          "type": "feature",
-          "settings": {
-            "part": "fork",
-            "title": "Front suspension",
-            "spec": "19″",
-            "label": "Front wheel",
-            "alt": "Front fork, fender and knobby tire below the Panquire plate"
-          }
         }
       },
       "block_order": [
@@ -364,8 +354,7 @@
         "shock",
         "battery",
         "brakes",
-        "chain",
-        "fork"
+        "chain"
       ],
       "settings": {}
     },
