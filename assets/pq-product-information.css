@@ -98,10 +98,10 @@
 }
 
 .pq-product-information .product-details .add-to-cart-button:not(:disabled) {
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-text-accent);
   border-radius: 999px;
-  background: var(--color-surface);
-  color: var(--color-text-primary);
+  background: transparent;
+  color: var(--color-gold-light) !important;
 }
 
 .pq-product-information .media-gallery--panquire .product-media img {
@@ -309,6 +309,8 @@
 .pq-product-information .pq-purchase-now {
   width: 100%;
   min-height: var(--height-buy-buttons);
+  font: 800 .875rem/1.2 var(--pq-body-font);
+  text-transform: uppercase;
 }
 
 .pq-product-information .pq-product-offer-note {
@@ -316,7 +318,10 @@
 }
 
 .pq-product-resources .pq-product-resources__payment-list {
-  grid-template-columns: repeat(auto-fit, minmax(38px, 1fr));
-  gap: .35rem;
-  padding: .65rem;
+  display: flex;
+  gap: .375rem;
+  padding: .55rem .65rem;
+  border-radius: 5px;
 }
+
+.pq-product-resources__payment-list li { flex: 1 1 0; max-width: 48px; min-width: 0; }
