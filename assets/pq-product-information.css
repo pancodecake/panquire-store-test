@@ -341,3 +341,48 @@
   gap: .35rem;
   padding: .65rem;
 }
+
+
+/* Keep the product title, reviews and price together on mobile. */
+@media (max-width: 749px) {
+  .pq-product-information .product-details .group-block-content:has(> h1):has(> product-price) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 6px;
+    align-items: center;
+  }
+
+  .pq-product-information .product-details .group-block-content:has(> h1):has(> product-price) > :first-child:not(h1):not(product-price) {
+    grid-column: 1 / -1;
+  }
+
+  .pq-product-information .product-details .group-block-content:has(> h1):has(> product-price) > h1 {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+  }
+
+  .pq-product-information .product-details .group-block-content:has(> h1):has(> product-price) > .rating-wrapper {
+    grid-column: 1;
+    grid-row: 3;
+    min-width: 0;
+  }
+
+  .pq-product-information .product-details .group-block-content:has(> h1):has(> product-price) > product-price {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    justify-self: end;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .pq-product-information .product-details product-price [ref="priceContainer"] {
+    justify-content: flex-end;
+  }
+
+  .pq-product-information .product-details .pq-holiday__prices {
+    flex-basis: auto;
+    inline-size: min(100%, 13rem);
+  }
+}
