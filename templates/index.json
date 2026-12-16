@@ -72,19 +72,58 @@
         "brand": "Panquire",
         "heading": "Holiday Sale",
         "offer": "Dirt Bikes",
-        "golden_model": "T-01",
-        "golden_trim": "Gold Road",
+        "description": "Limited Offer With Limited Stock\nRide in to your holiday with Panquire",
+        "explore_label": "Explore",
+        "explore_url": "",
+        "dark_product": "",
         "dark_model": "T-02",
-        "dark_trim": "Dark Trail"
+        "dark_trim": "Dark Trail",
+        "golden_product": "",
+        "golden_model": "T-01",
+        "golden_trim": "Gold Road"
       }
     },
     "bike_showcase": {
       "type": "pq-explore",
-      "settings": {}
+      "settings": {
+        "heading": "Built to\nExplore",
+        "shop": "Shop now",
+        "compare": "Compare",
+        "t01_specs": "9500 W:Peak power|60 V:31.2 Ah battery|150 KG:Max load|55 KG:Weight",
+        "t02_specs": "13 kW:Peak power|72 V:41 Ah battery|100 km/h:Top speed|90 km:Eco range",
+        "t03_specs": "9500 W:Peak power|60 V:31.2 Ah battery|80 km/h:Top speed|5 kW:Rated power"
+      }
     },
     "comparison_preview": {
       "type": "pq-comparison-preview",
-      "settings": {}
+      "settings": {
+        "label": "Comparison",
+        "heading": "Compare Panquire\nwith industry leaders",
+        "description": "Compare the Panquire T-01 with the Sur-Ron Light Bee X. See how they stack up on power, battery capacity, weight, and more before you choose your next bike.",
+        "footer_text": "See the full specification list and explore more electric dirt bike comparisons.",
+        "button": "Compare bikes"
+      }
+    },
+    "cockpit": {
+      "type": "pq-cockpit",
+      "settings": {
+        "short4": "Battery bar",
+        "short5": "Charge",
+        "label1": "Gear / riding mode",
+        "label2": "Current speed",
+        "label3": "Power output",
+        "label4": "Battery level",
+        "label5": "Battery state of charge",
+        "label6": "Odometer",
+        "feature1": "Large full-color LCD display",
+        "feature2": "Water resistance",
+        "feature3": "Riding mode control",
+        "feature4": "System monitoring and alerts",
+        "feature5": "Bluetooth and app connectivity",
+        "feature6": "Advanced diagnostics",
+        "heading": "Every detail. At a glance.",
+        "description": "A full-color LCD dashboard designed to keep essential riding information clearly in view."
+      }
     },
     "customer_reviews": {
       "type": "pq-reviews",
@@ -148,11 +187,11 @@
       ],
       "settings": {
         "heading": "Customer Reviews",
+        "text": "",
         "previous": "Previous review",
         "next": "Next review"
       }
     },
-    "cockpit": { "type": "pq-cockpit", "settings": {} },
     "electricDirtBikeGuide": {
       "type": "pq-electric-dirt-bike-guide",
       "settings": {
