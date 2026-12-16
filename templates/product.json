@@ -113,7 +113,7 @@
                   "type": "text",
                   "name": "Product category",
                   "settings": {
-                    "text": "<p>{{ closest.product.type }}</p>",
+                    "text": "",
                     "width": "100%",
                     "type_preset": "paragraph",
                     "alignment": "left"
