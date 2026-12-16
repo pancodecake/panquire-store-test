@@ -21,6 +21,7 @@
   letter-spacing: -.045em;
   word-spacing: .12em;
   text-transform: uppercase;
+  color: var(--color-heading-accent);
 }
 .pq-explore__info { grid-area: 2/1; }
 .pq-explore .pq-explore__info dl {
