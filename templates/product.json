@@ -21,6 +21,7 @@
             "media_columns": "two",
             "image_gap": 4,
             "large_first_image": false,
+            "icons_style": "arrow",
             "slideshow_controls_style": "thumbnails",
             "slideshow_mobile_controls_style": "thumbnails",
             "thumbnail_position": "left",
@@ -99,6 +100,7 @@
                 "border_opacity": 100,
                 "border_color": "",
                 "border_radius": 0,
+                "link": "",
                 "open_in_new_tab": false,
                 "placeholder": "",
                 "padding-block-start": 0,
@@ -135,13 +137,21 @@
                 },
                 "panquire_reviews": {
                   "type": "review",
-                  "settings": {}
+                  "settings": {
+                    "stars_style": "shaded",
+                    "show_number": true,
+                    "text_color": "",
+                    "type_preset": "paragraph",
+                    "width": "100%",
+                    "alignment": "left"
+                  },
+                  "blocks": {}
                 },
                 "price_tVjtKg": {
                   "type": "price",
                   "settings": {
-                    "show_sale_price_first": true,
                     "show_purchase_status": true,
+                    "show_sale_price_first": true,
                     "show_installments": false,
                     "show_tax_info": false,
                     "type_preset": "paragraph",
@@ -208,6 +218,7 @@
                 "stacking": true,
                 "text_color": "",
                 "show_pickup_availability": false,
+                "show_physical_stores": true,
                 "gift_card_form": true,
                 "recipient_button_style": "default",
                 "recipient_button_background": "{{ settings.color_palette.background }}",
@@ -264,7 +275,13 @@
             },
             "panquire_purchase_resources": {
               "type": "pq-product-resources",
-              "settings": {}
+              "settings": {
+                "show_accessories": true,
+                "shipping_link": "",
+                "returns_link": "",
+                "warranty_link": ""
+              },
+              "blocks": {}
             }
           },
           "block_order": [
@@ -276,7 +293,6 @@
           ]
         }
       },
-      "block_order": [],
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
@@ -300,27 +316,33 @@
           "type": "story",
           "settings": {
             "scene": "trail",
-            "eyebrow": "Performance",
-            "heading": "A lightweight\nelectric dirt bike\nfor tight trails",
-            "description": "At 55 kg (121 lb), the T-01 is easy to move around the garage or turn around at a trail end. Its aluminum alloy frame pairs with a 19-inch front wheel and a 17-inch rear wheel. Hydraulic disc brakes help you slow into turns."
+            "image_alt": "",
+            "eyebrow": "Affordable",
+            "heading": "Lowest Price For The Highest End Of Quality",
+            "description": "These days, riding electric dirt bikes on the streets and buying a new one every year, just like an iPhone, has become a trend. For that purpose, a $1,000 electric dirt bike might seem perfect. \nBut once you venture off-road, you'll quickly remember what makes a budget electric dirt bike \"budget\"  and it might be too late. \nThat's why we designed the Panquire T-01 to let you enjoy off-road adventures and trail riding for as long as possible without breaking the bank.",
+            "details": ""
           }
         },
         "control": {
           "type": "story",
           "settings": {
             "scene": "control",
+            "image_alt": "",
             "eyebrow": "Control",
-            "heading": "Change power\nfrom the handlebar",
-            "description": "Switch between Low, Medium, and High from the handlebar. Use Low for slow sections and choose more power as the trail opens up. The 60 V system has a stated top speed of 80 km/h (50 mph)."
+            "heading": "Perfectly Balanced for Every Rider",
+            "description": "There are many different people with different riding experiences and preferences who want to enjoy the thrill of riding an electric dirt bike. That's why we balanced the T-01's peak power at 9,500W, delivering enough performance for adrenaline seekers while remaining manageable for beginner riders and those who prefer a more relaxed riding experience.",
+            "details": ""
           }
         },
         "range": {
           "type": "story",
           "settings": {
             "scene": "range",
-            "eyebrow": "Range",
-            "heading": "What affects\nelectric dirt bike\nrange?",
-            "description": "Remove the 60 V, 31.2 Ah battery and charge it at an outlet with the included 6 A charger. Use the stated Eco range to plan your ride. Steep climbs, loose ground, and higher speeds can shorten it."
+            "image_alt": "",
+            "eyebrow": "Lighweight And Durable",
+            "heading": "More Battery, Less Recharging",
+            "description": "You know that feeling when you buy an electric dirt bike with an impressive battery specification, but it feels like you can only use half of its capacity before heading back to recharge? That's why, instead of simply chasing bigger numbers on paper, we focused on delivering practical battery performance with our 60V 31.2Ah lithium-ion battery, allowing you to enjoy longer off-road adventures with fewer charging interruptions.",
+            "details": ""
           }
         }
       },
@@ -329,7 +351,9 @@
         "control",
         "range"
       ],
-      "settings": { "model": "t-01" }
+      "settings": {
+        "model": "t-01"
+      }
     },
     "panquire_t02_ride_stories": {
       "type": "pq-t01-ride-stories",
@@ -338,28 +362,30 @@
           "type": "story",
           "settings": {
             "scene": "control",
-            "eyebrow": "T-02 / 01",
             "image_alt": "Panquire T-02 electric dirt bike being ridden off road",
+            "eyebrow": "T-02 / 01",
             "heading": "Choose your power at the handlebar",
-            "description": "On a tight trail, you can select low power from the handlebar and switch to medium or high as the terrain opens up. There’s no clutch to work when you slow for a turn. The 72V system feeds a mid-mounted motor rated for 6 kW continuous and 13 kW peak. Those figures describe the motor’s output. Traction, rider weight and the terrain all affect how the bike accelerates."
+            "description": "On a tight trail, you can select low power from the handlebar and switch to medium or high as the terrain opens up. There’s no clutch to work when you slow for a turn. The 72V system feeds a mid-mounted motor rated for 6 kW continuous and 13 kW peak. Those figures describe the motor’s output. Traction, rider weight and the terrain all affect how the bike accelerates.",
+            "details": ""
           }
         },
         "range": {
           "type": "story",
           "settings": {
             "scene": "range",
-            "eyebrow": "T-02 / 02",
             "image_alt": "Panquire T-02 electric dirt bike on a trail",
+            "eyebrow": "T-02 / 02",
             "heading": "Plan your range around the route",
-            "description": "At 72V and 41Ah, the removable battery has 2.952 kWh of nominal energy. Use the stated Eco range as a starting point for a trail loop, with charge in reserve for the ride back. Long climbs, soft ground, cold weather and higher speeds can all shorten the distance. Back home, you can remove the pack and charge it with the supplied 18A charger."
+            "description": "At 72V and 41Ah, the removable battery has 2.952 kWh of nominal energy. Use the stated Eco range as a starting point for a trail loop, with charge in reserve for the ride back. Long climbs, soft ground, cold weather and higher speeds can all shorten the distance. Back home, you can remove the pack and charge it with the supplied 18A charger.",
+            "details": ""
           }
         },
         "chassis": {
           "type": "story",
           "settings": {
             "scene": "trail",
-            "eyebrow": "T-02 / 03",
             "image_alt": "Panquire T-02 rider turning on loose ground",
+            "eyebrow": "T-02 / 03",
             "heading": "Set the chassis up for the way you ride",
             "description": "The 60 kg T-02 uses an aluminum alloy frame, a 19-inch front wheel and a 17-inch rear wheel. The larger front wheel helps roll over roots and ruts. You can adjust rear shock compression, rebound and preload, and set the brake lever reach to suit your hands.",
             "details": "<p>When comparing a high-performance electric dirt bike, check the parts you’ll use and maintain every ride: suspension, brakes, tires and chain. Follow the owner’s manual for routine care and <a href=\"/pages/contact\">ask Panquire about compatible replacement parts</a>.</p>"
@@ -377,7 +403,10 @@
     },
     "panquire_product_spec_sheet": {
       "type": "pq-product-spec-sheet",
-      "settings": {}
+      "settings": {
+        "heading": "",
+        "description": ""
+      }
     },
     "panquire_product_faq": {
       "type": "pq-product-faq",
