@@ -373,6 +373,17 @@
   }
 
   @media (width >= 872px) {
+    .pq-holiday__floor::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+      background: var(--color-surface);
+      pointer-events: none;
+    }
+
     .pq-holiday {
       padding-inline: 0;
       --pq-holiday-frame-width: 100cqw;
