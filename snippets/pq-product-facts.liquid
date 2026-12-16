@@ -94,13 +94,7 @@
       %}
       <div>
         <dt>
-          <span class="pq-product-facts__icon" aria-hidden="true">
-            {% if field == 'weight' %}
-              <img src="{{ 'pq-fact-bike-frame.png' | asset_url }}" width="192" height="128" alt="">
-            {% else %}
-              {{ icon | inline_asset_content }}
-            {% endif %}
-          </span>
+          <span class="pq-product-facts__icon" aria-hidden="true">{{ icon | inline_asset_content }}</span>
           {{ label | t }}
         </dt>
         <dd>{{ value | escape }}</dd>
