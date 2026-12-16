@@ -153,5 +153,5 @@ pq-cockpit img.lcd-assembly { display:none }
     mask-composite:intersect;
   }
   pq-cockpit .lcd-gear-hint { top:calc(10.79cqw + 15px); left:var(--axis) }
-  pq-cockpit .lcd-throttle-hint { top:calc(14.32cqw + 15px); left:68.7% }
+  pq-cockpit .lcd-throttle-hint { top:calc(14.32cqw); left:68.7% }
 }
