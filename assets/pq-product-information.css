@@ -98,11 +98,16 @@
   text-transform: uppercase;
 }
 
-.pq-product-information .product-details .add-to-cart-button:not(:disabled) { 
-  border: 1px solid var(--color-border-strong);
+.pq-product-information .product-details .add-to-cart-button:not(:disabled) {
+  border: 1px solid var(--color-gold);
   border-radius: 999px;
-  background: var(--color-surface);
-  color: var(--color-text-primary);
+  background: var(--color-background);
+  color: var(--color-gold);
+}
+
+.pq-product-information .product-details .add-to-cart-button:not(:disabled):hover {
+  border-color: var(--color-gold-light);
+  color: var(--color-gold-light);
 }
 
 .pq-product-information .media-gallery--panquire .product-media img {
@@ -155,9 +160,15 @@
   color: var(--color-text-secondary);
 }
 
-.pq-product-resources__payments { display: grid; gap: .75rem; }
-.pq-product-resources__payment-label { color: var(--color-text-primary); font-size: 1rem; font-weight: 750; }
-.pq-product-resources__payment-list svg { display: block; width: 100%; height: auto; }
+.pq-product-resources__payments { margin-top: 18px; }
+.pq-product-resources .pq-product-resources__payment-label {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--pq-heading-font);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
 
 .pq-product-resources summary {
   cursor: pointer;
@@ -196,21 +207,34 @@
   background: var(--color-surface);
 }
 
-.pq-product-resources :is(.pq-product-resources__accessory-box ul, .pq-product-resources__payment-list) {
+.pq-product-resources .pq-product-resources__accessory-box ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.pq-product-resources .pq-product-resources__payment-list {
+.pq-product-resources .pq-product-resources__payment-panel {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
-  gap: .5rem;
-  padding: .75rem;
-  border: 1px solid var(--color-border-strong);
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: var(--color-surface);
+  background: var(--surface);
 }
+
+.pq-product-resources .pq-product-resources__payment-panel .pq-footer-payment-icons {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 8px);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pq-product-resources__payment-panel li { display: flex; min-width: 0; }
+.pq-product-resources__payment-panel svg { display: block; width: 100%; height: auto; aspect-ratio: 38 / 24; }
 
 .pq-product-resources__item {
   display: grid;
