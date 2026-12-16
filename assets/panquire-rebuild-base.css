@@ -76,8 +76,12 @@
   overflow-wrap: anywhere;
 }
 
+.content-for-layout > .pq-main-sections { flex-grow: 1; min-width: 0; }
+
 /* Keep desktop section boundaries aligned inside the main content area. */
 @media (min-width: 872px) {
-  .pq-main-sections { width: min(100%, 1920px); margin-inline: auto; }
-  .pq-main-sections > .shopify-section { width: 100%; }
+  .pq-main-sections { width: 100%; }
+  .pq-main-sections > .shopify-section { width: min(100%, 1920px); margin-inline: auto; }
+  /* These sections provide their own content alignment and full-width media or backgrounds. */
+  .pq-main-sections > .shopify-section:has(> :is(.pq-home-hero, .pq-explore)) { width: 100%; }
 }
