@@ -289,6 +289,10 @@
         "padding-block-end": 0
       }
     },
+    "panquire_buying_guide": {
+      "type": "pq-buying-guide",
+      "settings": {}
+    },
     "panquire_t01_ride_stories": {
       "type": "pq-t01-ride-stories",
       "blocks": {
@@ -382,6 +386,7 @@
   },
   "order": [
     "main",
+    "panquire_buying_guide",
     "panquire_t01_ride_stories",
     "panquire_t02_ride_stories",
     "panquire_product_spec_sheet",

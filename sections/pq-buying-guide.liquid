@@ -1,0 +1,115 @@
+{% liquid
+  assign model = product.handle
+  assign compare_url = pages.compare.url | default: '/pages/compare'
+  assign contact_url = pages.contact.url | default: '/pages/contact'
+  case model
+    when 't-01'
+      assign heading_key = 'panquire.storefront.a_60v_electric_dirt_bike_for_weekend'
+      assign eyebrow_key = 'panquire.storefront.panquire_t_01_price_and_performance'
+      assign guide_image = section.settings.t01_image | default: images['panquire-t01_outside_pavement.jpg'] | default: product.featured_image
+    when 't-02'
+      assign heading_key = 'panquire.storefront.a_72v_electric_dirt_bike_for_demanding'
+      assign eyebrow_key = 'panquire.storefront.panquire_t_02_price_and_performance'
+      assign guide_image = section.settings.t02_image | default: images['panquire-t02-garage.jpg'] | default: product.featured_image
+    when 't-03'
+      assign heading_key = 'panquire.storefront.a_compact_mini_electric_motorcycle'
+      assign guide_image = section.settings.t03_image
+  endcase
+%}
+
+{% if heading_key != blank %}
+  {{ 'pq-buying-guide.css' | asset_url | stylesheet_tag }}
+  <section class="pq pq-container pq-buying-guide pq-product-guide" aria-labelledby="ProductGuide-{{ section.id }}">
+    {% if guide_image != blank %}
+      <div class="pq-product-guide__image">
+        {% assign alt = guide_image.alt | default: product.title %}
+        {{ guide_image | image_url: width: 2400 | image_tag: widths: '360, 540, 750, 990, 1320, 1800, 2400', sizes: '(min-width: 1408px) 1360px, (min-width: 750px) calc(100vw - 48px), calc(100vw - 32px)', loading: 'lazy', decoding: 'async', alt: alt }}
+      </div>
+    {% endif %}
+
+    <div class="pq-product-guide__card">
+      {% if eyebrow_key != blank %}
+        <p class="pq-product-guide__eyebrow">{{ eyebrow_key | t | escape_once }}</p>
+      {% endif %}
+      <h2 class="heading-gold" id="ProductGuide-{{ section.id }}">{{ heading_key | t | escape_once }}</h2>
+
+      <div class="pq-product-guide__lead">
+        {% case model %}
+          {% when 't-01' %}
+            <p>{{ 'panquire.storefront.shopping_for_an_affordable_electric_dirt_bike' | t | escape_once }}</p>
+            {% liquid
+              assign light_bee = shop.metaobjects.competitor_product['light-bee-x']
+              assign spark = shop.metaobjects.competitor_product['x1-spark-l']
+            %}
+            {% if cart.currency.iso_code == 'USD' and light_bee.price.value > 0 and light_bee.currency.value == 'USD' and spark.price.value > 0 and spark.currency.value == 'USD' %}
+              <p>{{ 'panquire.storefront.our_comparison_lists_the_light_bee_x' | t | escape_once }}{{ light_bee.price.value | times: 100 | money_without_trailing_zeros }} {{ 'panquire.storefront.and_the_x1_spark_l_at_about' | t | escape_once }}{{ spark.price.value | times: 100 | money_without_trailing_zeros }}{{ 'panquire.storefront.check_current_dealer_prices_for_the_exact' | t | escape_once }}</p>
+            {% endif %}
+          {% when 't-02' %}
+            <p>{{ 'panquire.storefront.the_t_02_pairs_a_13_kw' | t | escape_once }}</p>
+          {% when 't-03' %}
+            <p>{{ 'panquire.storefront.the_panquire_t_03_uses_12_inch' | t | escape_once }}</p>
+            <p>{{ 'panquire.storefront.the_t_03_is_designed_for_paved' | t | escape_once }} <a href="{% render 'pq-local-path', url: '/products/t-01' %}">T-01</a> {{ 'panquire.storefront.or' | t | escape_once }} <a href="{% render 'pq-local-path', url: '/products/t-02' %}">{{ 'panquire.storefront.t_02_electric_dirt_bike' | t | escape_once }}</a>{{ 'panquire.storefront.check_your_local_rules_for_vehicle_classification' | t | escape_once }}</p>
+        {% endcase %}
+      </div>
+
+      {% if model == 't-01' or model == 't-02' %}
+        <dl class="pq-product-guide__specs">
+          {% if model == 't-01' %}
+            <div>
+              <dt>{{ 'panquire.storefront.60v_electric_performance' | t | escape_once }}</dt>
+              <dd>{{ 'panquire.storefront.9_5_kw_peak_power_choose_from' | t | escape_once }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'panquire.storefront.55_kg_bike_weight' | t | escape_once }}</dt>
+              <dd>{{ 'panquire.storefront.aluminum_alloy_frame_with_hydraulic_disc_brakes' | t | escape_once }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'panquire.storefront.up_to_80_km_in_eco_mode' | t | escape_once }}</dt>
+              <dd>{{ 'panquire.storefront.manufacturer_stated_range_actual_distance_varies_by' | t | escape_once }}</dd>
+            </div>
+          {% else %}
+            <div>
+              <dt>{{ 'panquire.storefront.13_kw_peak_performance' | t | escape_once }}</dt>
+              <dd>{{ 'panquire.storefront.stated_top_speed_of_100_km_h' | t | escape_once }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'panquire.storefront.removable_72v_41ah_battery' | t | escape_once }}</dt>
+              <dd>{{ 'panquire.storefront.up_to_90_km_in_eco_mode' | t | escape_once }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'panquire.storefront.off_road_control' | t | escape_once }}</dt>
+              <dd>{{ 'panquire.storefront.three_power_levels_dual_piston_hydraulic_disc' | t | escape_once }}</dd>
+            </div>
+          {% endif %}
+        </dl>
+
+        <div class="pq-buying-guide__links">
+          <a href="{% render 'pq-local-path', url: compare_url %}">
+            {% if model == 't-01' %}
+              {{ 'panquire.storefront.panquire_vs_competitors' | t | escape_once }}
+            {% else %}
+              {{ 'panquire.storefront.compare_electric_dirt_bike_models' | t | escape_once }}
+            {% endif %}
+          </a>
+          <a href="{% render 'pq-local-path', url: contact_url %}">{{ 'panquire.storefront.ask_about_rider_fit' | t | escape_once }}</a>
+          {% if model == 't-02' %}
+            <a href="{% render 'pq-local-path', url: '/products/t-01' %}">{{ 'panquire.storefront.explore_the_60v_t_01' | t | escape_once }}</a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Panquire buying guide",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "image_picker", "id": "t01_image", "label": "T-01 photo" },
+    { "type": "image_picker", "id": "t02_image", "label": "T-02 photo" },
+    { "type": "image_picker", "id": "t03_image", "label": "T-03 photo (optional)" }
+  ],
+  "presets": [{ "name": "Panquire buying guide" }]
+}
+{% endschema %}
