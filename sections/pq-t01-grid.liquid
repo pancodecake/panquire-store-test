@@ -2,7 +2,7 @@
   {{ 'pq-t01-grid.css' | asset_url | stylesheet_tag }}
   <section class="pq-grid" aria-labelledby="grid-{{ section.id }}">
     <h2 id="grid-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
-    {% assign grid_subtitle = section.settings.subtitle | default: 'What is T-01 made off and what makes it unque' %}
+    {% assign grid_subtitle = section.settings.subtitle | default: 'What Makes Our Electric Dirt Bike Better Worth Considering' %}
     {% if grid_subtitle != blank %}
       <p class="pq-grid__subtitle">{{ grid_subtitle | escape }}</p>
     {% endif %}
