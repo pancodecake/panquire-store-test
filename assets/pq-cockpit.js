@@ -276,6 +276,7 @@ if (!customElements.get('pq-cockpit')) {
         returnTime = performance.now();
         releasedAt = twist;
         drive.removeAttribute('data-held');
+        pauseDemo();
       };
       on(drive,'pointerdown',event=>{
         if (event.button !== 0 || pointer !== undefined || keyboard) return;
@@ -334,6 +335,71 @@ if (!customElements.get('pq-cockpit')) {
           shift(state.gear === levels.length ? 1 - levels.length : 1);
         }
       });
+      // Use the same simulation inputs for the idle demo, without synthetic DOM events.
+      let demoTimer, demoStep, demoKey, demoThrottle = false;
+      const queueDemo = delay => {
+        clearTimeout(demoTimer);
+        demoTimer = setTimeout(() => startDemo.call(this), delay);
+      };
+      const releaseDemo = () => {
+        demoKey?.removeAttribute('data-demo-press');
+        demoKey = undefined;
+        if (demoThrottle) {
+          demoThrottle = false;
+          state.throttle = 0;
+          returnTime = performance.now();
+          releasedAt = twist;
+          drive.removeAttribute('data-held');
+        }
+      };
+      const stopDemo = () => {
+        clearTimeout(demoTimer);
+        clearTimeout(demoStep);
+        releaseDemo();
+      };
+      function startDemo() {
+        if (pointer !== undefined || keyboard) {
+          queueDemo(60000);
+          return;
+        }
+        const bounds = this.getBoundingClientRect();
+        if (document.hidden || reduced.matches || bounds.top >= innerHeight || bounds.bottom <= 0) {
+          queueDemo(10000);
+          return;
+        }
+
+        const firstShift = state.gear === levels.length ? -1 : 1;
+        const tap = (delta, remaining) => {
+          demoKey = Array.from(selectors).find(key => Number(key.dataset.gear) === delta);
+          demoKey?.setAttribute('data-demo-press', '');
+          shift(delta);
+          demoThrottle = true;
+          drive.setAttribute('data-held', '');
+          input(.55);
+          demoStep = setTimeout(() => {
+            releaseDemo();
+            if (remaining) demoStep = setTimeout(() => tap(-delta, remaining - 1), 280);
+          }, 400);
+        };
+        tap(firstShift, 1);
+        queueDemo(10000);
+      }
+      const pauseDemo = () => {
+        stopDemo();
+        queueDemo(60000);
+      };
+      for (const control of [drive, ...selectors]) {
+        control.addEventListener('pointerdown', pauseDemo, {capture: true, signal: controller.signal});
+        control.addEventListener('click', pauseDemo, {capture: true, signal: controller.signal});
+      }
+      this.addEventListener('keydown', event => {
+        if ([' ', 'enter', 'arrowup', 'arrowdown', 'g'].includes(event.key.toLowerCase())) pauseDemo();
+      }, {capture: true, signal: controller.signal});
+      on(document, 'visibilitychange', () => { if (document.hidden) pauseDemo(); });
+      on(reduced, 'change', pauseDemo);
+      controller.signal.addEventListener('abort', stopDemo, {once: true});
+      queueDemo(10000);
+
       for (const hand of this.querySelectorAll('.lcd-hand')) hand.hidden = false;
       release();
       shift(0);
