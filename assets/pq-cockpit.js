@@ -211,7 +211,7 @@ if (!customElements.get('pq-cockpit')) {
       const percent = this.querySelector('.lcd-throttle-hint b');
       const gearLabel = this.querySelector('.lcd-gear-hint b');
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-      let pointer, origin, travel, last, announced, twist = 0, keyboard = false;
+      let pointer, origin, travel, last, announced, twist = 0, keyboard = false, demoThrottle = false;
       const showGrip = () => {
         paintGrip(twist);
         const label = Math.round(state.throttle * 100) + '% throttle';
@@ -246,7 +246,7 @@ if (!customElements.get('pq-cockpit')) {
       const frame = time => {
         let elapsed = Math.max(0, Math.min(.25,(time-last)/1000));
         last = time;
-        if (pointer === undefined && !keyboard && twist) {
+        if (pointer === undefined && !keyboard && !demoThrottle && twist) {
           // Critically damped return, with drive cut immediately on release.
           const t = (time - returnTime) * .026;
           twist = reduced.matches || t > 8 ? 0 : releasedAt * (1 + t) * Math.exp(-t);
@@ -262,7 +262,7 @@ if (!customElements.get('pq-cockpit')) {
       };
       let returnTime, releasedAt;
       const input = value => {
-        state.throttle = twist = Math.max(0, Math.min(1,value));
+        state.throttle = twist = Number.isFinite(value) ? Math.max(0, Math.min(1,value)) : 0;
         if (!this.frame) {
           last = performance.now();
           this.frame = requestAnimationFrame(frame);
@@ -336,7 +336,7 @@ if (!customElements.get('pq-cockpit')) {
         }
       });
       // Use the same simulation inputs for the idle demo, without synthetic DOM events.
-      let demoTimer, demoStep, demoKey, demoThrottle = false;
+      let demoTimer, demoStep, demoKey;
       const queueDemo = delay => {
         clearTimeout(demoTimer);
         demoTimer = setTimeout(() => startDemo.call(this), delay);
