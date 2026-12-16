@@ -293,3 +293,14 @@
   font-size: .8125rem;
   line-height: 1.4;
 }
+
+/* Product heading and verified review summary. */
+.pq-product-information .product-details .rating-wrapper {
+  --star-fill-color: var(--color-text-accent);
+  --color: var(--color-text-primary);
+  color: var(--color-text-primary);
+}
+
+.pq-product-information .product-details .rating-count {
+  color: var(--color-text-primary);
+}

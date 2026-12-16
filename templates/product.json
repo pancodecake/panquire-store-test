@@ -109,6 +109,17 @@
                 "padding-inline-end": 0
               },
               "blocks": {
+                "panquire_product_type": {
+                  "type": "text",
+                  "name": "Product category",
+                  "settings": {
+                    "text": "<p>{{ closest.product.type }}</p>",
+                    "width": "100%",
+                    "type_preset": "paragraph",
+                    "alignment": "left"
+                  },
+                  "blocks": {}
+                },
                 "text_xrnftG": {
                   "type": "text",
                   "name": "t:names.product_title",
@@ -138,7 +149,7 @@
                 "panquire_reviews": {
                   "type": "review",
                   "settings": {
-                    "stars_style": "shaded",
+                    "stars_style": "outline",
                     "show_number": true,
                     "text_color": "",
                     "type_preset": "paragraph",
