@@ -54,7 +54,7 @@
               | image_url: width: 1440
               | image_tag:
                 widths: '480, 720, 960, 1440',
-                sizes: '(min-width: 1320px) 870px, (min-width: 750px) 68vw, calc(100vw - 32px)',
+                sizes: '(min-width: 1920px) 1306px, (min-width: 750px) 68vw, calc(100vw - 32px)',
                 alt: image_alt,
                 loading: 'lazy'
             }}
@@ -66,7 +66,7 @@
               alt="{{ block.settings.image_alt | escape }}"
               {% if photo_large %}
                 srcset="{{ photo | asset_url }} {{ photo_width }}w, {{ photo_large | asset_url }} {{ photo_large_width }}w"
-                sizes="(min-width: 1320px) 870px, (min-width: 750px) 68vw, calc(100vw - 32px)"
+                sizes="(min-width: 1920px) 1306px, (min-width: 750px) 68vw, calc(100vw - 32px)"
               {% endif %}
               loading="lazy"
               decoding="async"
