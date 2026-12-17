@@ -192,14 +192,52 @@
     margin-block-start: max(12px, 1.05cqw);
   }
 
-  .pq-holiday__actions .pq-button { padding-inline: clamp(12px, 1.2cqw, 22px); }
-
-  .pq-holiday__actions .pq-holiday__model-button--t-02 {
-    background: linear-gradient(135deg, var(--color-bg-page), var(--color-secondary-button-hover-background));
+  .pq-holiday .pq-holiday__actions .pq-button {
+    min-width: clamp(65px, 6.6cqw, 118px);
+    padding-inline: clamp(12px, 1.2cqw, 22px);
+    font-weight: 800;
+    letter-spacing: .055em;
+    transition: transform var(--pq-motion-base) var(--pq-ease-out),
+      filter var(--pq-motion-base) ease;
   }
 
-  .pq-holiday__actions .pq-holiday__model-button--t-03 {
-    background: linear-gradient(135deg, var(--color-surface), color-mix(in srgb, var(--color-gold-dark) 48%, var(--color-surface)));
+  .pq-holiday .pq-holiday__actions .pq-holiday__model-button--t-01 {
+    background: var(--gradient-gold);
+    border-color: var(--color-action-solid);
+  }
+
+  .pq-holiday .pq-holiday__actions .pq-holiday__model-button--t-02 {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+  .pq-holiday .pq-holiday__actions .pq-holiday__model-button--t-03 {
+    border: 2px solid transparent;
+    background: linear-gradient(var(--color-bg-page), var(--color-bg-page)) padding-box,
+      var(--gradient-gold) border-box;
+    color: var(--color-gold-light) !important;
+  }
+
+  @media (hover: hover) {
+    .pq-holiday .pq-holiday__actions .pq-button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.12);
+    }
+  }
+
+  .pq-holiday .pq-holiday__actions .pq-button:active {
+    transform: scale(.97);
+    filter: brightness(.94);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pq-holiday .pq-holiday__actions .pq-button {
+      transition: none;
+    }
+
+    .pq-holiday .pq-holiday__actions .pq-button:is(:hover, :active) {
+      transform: none;
+    }
   }
 
   a.pq-holiday__bike > :is(.pq-holiday__panel, .pq-holiday__name, .pq-holiday__image, .pq-holiday__prices) {
