@@ -377,10 +377,6 @@
     width: 100%;
   }
 
-  .pq-product-information .product-details product-price [ref="priceContainer"] {
-    justify-content: flex-end;
-  }
-
   .pq-product-information .product-details .pq-holiday__prices {
     flex-basis: auto;
     inline-size: min(100%, 13rem);
