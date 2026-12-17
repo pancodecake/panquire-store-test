@@ -260,7 +260,7 @@
       const display = read(label);
       if (!display) continue;
       fields[key] = numeric(display, unit);
-      fields[`${key}_display`] = key === 'claimed_range' ? `${display} (Eco mode)` : display;
+      fields[`${key}_display`] = key === 'claimed_range' ? `${display}` : display;
     }
     const motor = read('motor').match(/^([\d.]+)\s*V\s+([\d,]+(?:\.\d+)?)\s*W\s+(.+)$/i);
     if (motor) {
