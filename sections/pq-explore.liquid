@@ -18,15 +18,16 @@
     assign key = prefix | append: '_specs'
     assign specs = section.settings[key] | split: '|'
     assign base = 'pq-explore-' | append: prefix | append: '-'
-    assign small_asset = base | append: '760.webp'
-    assign image = base | append: '1440.webp'
-    assign thumbnail = base | append: '320.webp'
-    capture small
-      render 'pq-hosted-image-url', name: image, width: 760, fallback_asset: small_asset
-    endcapture
-    capture large
-      render 'pq-hosted-image-url', name: image
-    endcapture
+    assign small = base | append: '760.webp' | asset_url
+    assign large = base | append: '1440.webp' | asset_url
+    case handle
+      when 't-01'
+        assign thumbnail = 'pq-explore-t02-320.webp'
+      when 't-02'
+        assign thumbnail = 'pq-explore-t01-320.webp'
+      else
+        assign thumbnail = base | append: '320.webp'
+    endcase
     capture thumb
       render 'pq-hosted-image-url', name: thumbnail
     endcapture
@@ -37,7 +38,7 @@
     {{ cards }}
     <a href="{{ url }}" class="pq-explore__card" data-model="{{ model }}" {% if count == 1 %}data-active{% endif %}>
       <span class="pq-explore__card-label">{{ model }}</span>
-      <img src="{{ thumb }}" width="320" height="{% if handle == 't-02' %}240{% else %}213{% endif %}" loading="lazy" alt="">
+      <img src="{{ thumb }}" width="320" height="{% if handle == 't-01' %}240{% else %}213{% endif %}" loading="lazy" alt="">
     </a>
   {% endcapture %}
   {% capture slides %}

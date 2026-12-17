@@ -59,24 +59,25 @@
   aspect-ratio: 1.11;
   align-self: start;
 }
-.pq-explore__bike { --axis: 15%; --tilt: -14deg; isolation: isolate; }
-.pq-explore__bike[data-handle="t-02"] { --axis: 16%; --tilt: -13.5deg; }
-.pq-explore__bike[data-handle="t-03"] { --axis: 20%; --tilt: -21deg; }
+.pq-explore__bike { --axis: 14%; --tilt: -13.5deg; --fade: 173deg; isolation: isolate; }
+.pq-explore__bike[data-handle="t-02"] { --axis: 14%; --tilt: -14.5deg; --fade: 172deg; }
+.pq-explore__bike[data-handle="t-03"] { --axis: 20%; --tilt: -19deg; --fade: 169deg; }
 .pq-explore__bike[aria-hidden="true"] { opacity: 0; transform: scale(.985); }
 .pq-explore__bike img { position: absolute; inset: 0; width: 100%; height: auto; }
 /* Each wheel pair defines a different floor angle. Fade the mirror independently of the photo. */
 .pq-explore__bike span {
   position: absolute;
-  inset: 0 0 -5%;
+  inset: 0 0 auto;
+  aspect-ratio: 16 / 15;
   z-index: -1;
   overflow: hidden;
-  mask-image: linear-gradient(transparent 48%, black 65%, black 81%, transparent);
+  mask-image: linear-gradient(var(--fade), transparent 64%, black 71%, transparent 84%);
 }
 .pq-explore__bike span img {
   transform-origin: var(--axis) 100%;
-  transform: translateY(.6%) skewY(var(--tilt)) scaleY(-.8);
-  opacity: .66;
-  mask-image: linear-gradient(to top, black 10%, transparent 53%);
+  transform: translateY(-.2%) skewY(var(--tilt)) scaleY(-.68);
+  opacity: .46;
+  filter: blur(1.2px);
 }
 .pq-explore__arrows { pointer-events: none; }
 .pq-explore__arrows button {
