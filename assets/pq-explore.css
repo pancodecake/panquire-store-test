@@ -81,6 +81,8 @@
 }
 .pq-explore__arrows { pointer-events: none; }
 .pq-explore__arrows button {
+  display: grid;
+  place-items: center;
   pointer-events: auto;
   position: absolute;
   top: 25%;
