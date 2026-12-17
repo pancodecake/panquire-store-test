@@ -28,7 +28,7 @@
               <span><strong>{{ section.settings.shopify_title | escape }}</strong><small>{{ section.settings.shopify_text | escape }}</small></span>
             </li>
           </ul>
-          <h2 id="FooterTrustHeading-{{ section.id }}">{{ section.settings.trust_badges_caption | escape }}</h2>
+          <h3 id="FooterTrustHeading-{{ section.id }}">{{ section.settings.trust_badges_caption | escape }}</h3>
           {% render 'pq-payment-methods', class: 'pq-payment-methods--footer' %}
         </div>
       </div>
@@ -74,7 +74,7 @@
   <div class="pq-container">
     <div class="pq-footer-columns">
       {% for block in section.blocks %}{% if block.type == 'column' %}
-        <div class="pq-footer-column" {{ block.shopify_attributes }}><h2>{{ block.settings.heading | escape }}</h2>
+        <div class="pq-footer-column" {{ block.shopify_attributes }}><h3>{{ block.settings.heading | escape }}</h3>
           {% if block.settings.menu != blank %}<nav aria-label="{{ block.settings.heading | escape }}">{% for link in block.settings.menu.links %}<a href="{% render 'pq-local-path', url: link.url %}">{{ link.title | escape }}</a>{% endfor %}</nav>
           {% elsif block.settings.built_in != blank and block.settings.built_in != 'none' %}
             {% render 'pq-footer-links', block: block, footer_settings: section.settings %}
@@ -87,7 +87,7 @@
 
       <aside class="pq-footer-community" aria-label="{{ section.settings.community_label | escape }}">
         <div class="pq-footer-social" aria-labelledby="FooterSocialHeading-{{ section.id }}">
-          <h2 id="FooterSocialHeading-{{ section.id }}">{{ section.settings.social_heading | escape }}</h2>
+          <h3 id="FooterSocialHeading-{{ section.id }}">{{ section.settings.social_heading | escape }}</h3>
           <div class="pq-social-links">
             {% if section.settings.facebook_url != blank %}
               <a href="{{ section.settings.facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ 'panquire.storefront.facebook_opens_in_a_new_tab' | t | escape_once }}">{% render 'pq-social-icon', name: 'facebook' %}</a>
@@ -105,7 +105,7 @@
         </div>
 
         <div class="pq-footer-contact" aria-labelledby="FooterContactHeading-{{ section.id }}">
-          <h2 id="FooterContactHeading-{{ section.id }}">{{ section.settings.contact_heading | escape }}</h2>
+          <h3 id="FooterContactHeading-{{ section.id }}">{{ section.settings.contact_heading | escape }}</h3>
           {% if footer_phone != blank %}
             <a href="tel:{{ footer_phone_href }}" aria-label="{{ section.settings.phone_label | escape }}: {{ footer_phone | escape }}"><span class="pq-footer-contact-icon" style="--pq-footer-contact-icon: url('{{ 'phone-handset-svgrepo-com.svg' | asset_url }}')" aria-hidden="true"></span><strong>{{ footer_phone | escape }}</strong></a>
           {% endif %}
