@@ -1,28 +1,30 @@
 (() => {
-  const formatters = new Map();
+
   const locale = document.documentElement.lang || 'en-US';
   const decimal = new Intl.NumberFormat(locale).formatToParts(1.1).find(part => part.type === 'decimal')?.value;
   const units = {
-    'km/h': [1 / 1.609344, 'mph', 1],
-    kph: [1 / 1.609344, 'mph', 1],
-    km: [1 / 1.609344, 'miles', 1],
-    kg: [1 / 0.45359237, 'lb', 1],
-    mm: [1 / 25.4, 'in', 2],
-    cm: [1 / 2.54, 'in', 2],
-    m: [1 / 0.3048, 'ft', 2],
-    nm: [0.7375621493, 'lb-ft', 1],
-    w: [1 / 745.699872, 'hp', 1],
-    kw: [1000 / 745.699872, 'hp', 1]
+    'km/h': [1 / 1.609344, 'mph'],
+    kph: [1 / 1.609344, 'mph'],
+    km: [1 / 1.609344, 'miles'],
+    kg: [1 / 0.45359237, 'lb'],
+    mm: [1 / 25.4, 'in'],
+    cm: [1 / 2.54, 'in'],
+    m: [1 / 0.3048, 'ft'],
+    nm: [0.7375621493, 'lb-ft'],
+    w: [1 / 745.699872, 'hp'],
+    kw: [1000 / 745.699872, 'hp']
   };
 
   const amount = String.raw`(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*)`;
   const separator = String.raw`\s*(?:×|x|–|—|-|to|/)\s*`;
   const metric = String.raw`km\s*/\s*h|kph|km|kg|mm|cm|m|n\s*[·⋅.]?\s*m|kw|w`;
-  const imperial = String.raw`mph|mi(?:les?)?|lbs?\.?|lb[ -]ft|in(?:ches)?|ft|yd|hp`;
+  const imperial = String.raw`mph|mi(?:les?)?|lb[ -]ft|lbs?|in(?:ch(?:es)?)?|ft|yd|hp`;
+  const customaryLabels = { mph: 'mph', mile: 'miles', miles: 'miles', mi: 'miles', lb: 'lb', lbs: 'lb', lbft: 'lb-ft', in: 'in', inch: 'in', inches: 'in', ft: 'ft', yd: 'yd', hp: 'hp' };
+  const wholeNumber = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
   const expression = new RegExp(
-    String.raw`(?<![\p{L}\d.,])(${amount}(?:${separator}${amount})*)[\t \u00a0\u202f]*-?(\s*)(${metric})(?![\p{L}\d])(?:\s*\(((?:(?:about|approx\.?|approximately)\s+)?)(${amount})\s*(${imperial})\))?`,
+    String.raw`(?<![\p{L}\d.,])(${amount}(?:${separator}${amount})*)[\t \u00a0\u202f]*-?(\s*)(${metric}|${imperial})(?![\p{L}\d])(?:\s*\(((?:(?:about|approx\.?|approximately)\s+)?)(${amount})\s*(${imperial})\))?`,
     'giu'
-  );
+ );
 
   function readNumber(value) {
     const compact = value.replace(/[ \u00a0\u202f]/g, '');
@@ -36,29 +38,26 @@
     return Number(compact.replace(',', '.'));
   }
 
-  function format(value, maximumFractionDigits) {
-    if (!formatters.has(maximumFractionDigits)) {
-      formatters.set(maximumFractionDigits, new Intl.NumberFormat(locale, { maximumFractionDigits }));
-    }
-    return formatters.get(maximumFractionDigits).format(value);
+  function format(value) {
+    return wholeNumber.format(Math.ceil(value));
   }
 
   function convertText(text) {
     return text.replace(expression, (match, values, _space, unit, qualifier, alternate, alternateUnit) => {
       const key = unit.toLowerCase().replace(/[\s·⋅.]/g, '');
-      const [factor, label, digits] = units[key];
+      const [factor, label] = units[key] || [1, customaryLabels[key.replace(/[ -]/g, '')]];
       const readings = values.split(new RegExp(separator, 'i')).map(readNumber);
       if (readings.some(value => !Number.isFinite(value))) return match;
       // Keep an existing parenthetical US equivalent when it agrees with the source.
       const alias = alternateUnit?.toLowerCase().replace(/[. -]/g, '');
-      const equivalent = { mph: 'mph', mile: 'miles', miles: 'miles', mi: 'miles', lb: 'lb', lbs: 'lb', lbft: 'lb-ft', in: 'in', inches: 'in', ft: 'ft', hp: 'hp' };
+      if (!units[key] && readings.every(Number.isInteger) && alternate === undefined) return match;
       const value = readings[0] * factor;
-      if (readings.length === 1 && equivalent[alias] === label && Math.abs(readNumber(alternate) - value) <= 0.51) {
-        return qualifier + format(readNumber(alternate), digits) + ' ' + label;
+      if (readings.length === 1 && customaryLabels[alias] === label && Math.abs(readNumber(alternate) - value) <= 0.51) {
+        return qualifier + format(value) + ' ' + label;
       }
-      const converted = values.replace(new RegExp(amount, 'g'), number => format(readNumber(number) * factor, digits));
+      const converted = values.replace(new RegExp(amount, 'g'), number => format(readNumber(number) * factor));
       const suffix = alternate === undefined ? '' : ` (${qualifier}${alternate} ${alternateUnit})`;
-      return converted + ' ' + (label === 'miles' && readings.length === 1 && format(value, digits) === format(1, digits) ? 'mile' : label) + suffix;
+      return converted + ' ' + (label === 'miles' && readings.length === 1 && format(value) === format(1) ? 'mile' : label) + suffix;
     });
   }
 

@@ -40,9 +40,9 @@ if (!customElements.get('pq-cockpit')) {
 
   function readings({speed, power, distance}) {
     return {
-      speed: Math.round(speed * 3.6 / (usUnits ? 1.609344 : 1)),
-      power: (power / (usUnits ? 745.699872 : 1000)).toFixed(1),
-      distance: (distance / (usUnits ? 1.609344 : 1)).toFixed(1)
+      speed: usUnits ? Math.ceil(speed * 3.6 / 1.609344) : Math.round(speed * 3.6),
+      power: usUnits ? String(Math.ceil(power / 745.699872)) : (power / 1000).toFixed(1),
+      distance: usUnits ? String(Math.ceil(distance / 1.609344)) : distance.toFixed(1)
     };
   }
 
