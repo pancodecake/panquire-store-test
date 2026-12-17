@@ -101,10 +101,8 @@ if (!customElements.get('pq-cockpit')) {
       }
     }
     return ({gear, speed, power, charge, distance}) => {
-      const kmh = Math.round(speed * 3.6);
-      const kw = (power / 1000).toFixed(1);
+      const display = readings({speed, power, distance});
       const pct = Math.ceil(charge * 100);
-      const odo = distance.toFixed(1);
       if (previous.gear !== gear) {
         field('gear',gear,[420,325,118,111],()=>write(String(gear),gear === 1 ? 413 : 435,336,63,87,0,.23));
 
