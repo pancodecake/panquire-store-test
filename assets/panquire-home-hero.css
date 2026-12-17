@@ -101,7 +101,7 @@ body:has(#MainContent > .pq-main-sections > .shopify-section:first-child > .pq-h
     margin: 12px auto 16px;
     color: var(--color-heading-accent);
     font-family: 'Panquire Intro Rust', var(--pq-hero-font);
-    font-size: clamp(44px, 2vw, 78px);
+    font-size: clamp(44px, 0.5vw, 78px);
     font-style: normal;
     font-weight: 400;
     line-height: .96;
