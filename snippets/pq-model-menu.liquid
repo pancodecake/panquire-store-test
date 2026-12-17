@@ -12,20 +12,7 @@
         {% capture image %}{% render 'pq-model-data', model: model, field: 'image' %}{% endcapture %}
         {% assign model_product = all_products[model] %}
         {% if model_product.url == blank %}{% continue %}{% endif %}
-        {% liquid
-          assign model_variant = model_product.selected_or_first_available_variant
-          assign menu_price = model_variant.price
-          assign menu_original = model_variant.compare_at_price | default: 0
-          if model_variant.available and menu_original <= menu_price
-            capture campaign_price
-              render 'pq-black-friday-sale-cents', amount: menu_price, product_handle: model
-            endcapture
-            if campaign_price != blank
-              assign menu_original = menu_price
-              assign menu_price = campaign_price | plus: 0
-            endif
-          endif
-        %}
+        {% assign model_variant = model_product.selected_or_first_available_variant %}
         <a class="pq-model-menu-card" href="{% render 'pq-local-path', url: model_product.url %}"{% if product.handle == model %} aria-current="page"{% endif %}>
           <span class="pq-model-menu-image">
             {% if model == 't-03' %}
@@ -43,16 +30,6 @@
               <span class="pq-model-menu-spec">{% render 'pq-model-data', model: model, field: 'Maximum speed' %} | {% render 'pq-model-data', model: model, field: 'Peak motor power' %} {{ 'panquire.model.peak' | t }}</span>
             </span>
           </span>
-          {% liquid
-            assign discount_percent = 0
-            assign original_label = nil
-            assign price_label = menu_price | money_with_currency
-            if menu_original > menu_price
-              assign discount_percent = menu_original | minus: menu_price | times: 100.0 | divided_by: menu_original | round
-              assign original_label = menu_original | money_with_currency
-            endif
-          %}
-          {% render 'pq-holiday-prices', price: price_label, original: original_label, discount: discount_percent %}
         </a>
       {% endfor %}
     </div>
