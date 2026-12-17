@@ -207,6 +207,25 @@
         "comparison_heading": "Panquire Electric Dirt Bikes over Alternatives",
         "comparison": "<p>Every brand’s electric motorcycles have their own strengths and weaknesses. There is no such thing as the perfect model. So what model should you choose if there is no such thing as the best? You go for the most balanced option. From price to performance, from battery to reliability, that electric vehicle should be the perfect middle ground that leaves you with no regrets. And that’s exactly what Panquire is aiming to achieve. Panquire is more than an alternative to Surron, Stark Future, and Qronge. We are the upgrade.</p>"
       }
+    },
+    "diagonal_promo": {
+      "type": "panquire-diagonal-promo",
+      "settings": {
+        "use_full_width_artwork": true,
+        "heading_accent": "Ride with us,",
+        "heading_line_2": "is the ride with",
+        "heading_line_3": "nature.",
+        "highlight_color": "#a97832",
+        "text_color": "#f3f3f1",
+        "banner_color": "#151619",
+        "accent_color": "#a97832",
+        "left_x": 55,
+        "left_y": 85,
+        "right_x": 55,
+        "right_y": 100,
+        "desktop_height": 760,
+        "spacing": 70
+      }
     }
   },
   "order": [
@@ -217,6 +236,7 @@
     "comparison_preview",
     "cockpit",
     "customer_reviews",
-    "electricDirtBikeGuide"
+    "electricDirtBikeGuide",
+    "diagonal_promo"
   ]
 }
