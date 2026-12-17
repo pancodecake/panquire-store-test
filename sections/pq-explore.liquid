@@ -71,8 +71,8 @@
       <div class="pq-explore__cards">{{ cards }}</div>
       {% if count > 1 %}
         <div class="pq-explore__arrows" hidden>
-          <button type="button" aria-label="Previous bike" data-step="-1">‹</button>
-          <button type="button" aria-label="Next bike" data-step="1">›</button>
+          <button type="button" aria-label="Previous bike" data-step="-1">{{ 'pq-right-arrow.svg' | inline_asset_content }}</button>
+          <button type="button" aria-label="Next bike" data-step="1">{{ 'pq-right-arrow.svg' | inline_asset_content }}</button>
         </div>
       {% endif %}
       <span class="visually-hidden" role="status"></span>
@@ -90,7 +90,7 @@
     { "type": "paragraph", "content": "Enter up to four value:label pairs separated by | for each bike." },
     { "type": "text", "id": "t01_specs", "label": "T-01", "default": "9500 W:Peak power|60 V:31.2 Ah battery|150 KG:Max load|55 KG:Weight" },
     { "type": "text", "id": "t02_specs", "label": "T-02", "default": "13 kW:Peak power|72 V:41 Ah battery|100 km/h:Top speed|90 km:Eco range" },
-    { "type": "text", "id": "t03_specs", "label": "T-03", "default": "9500 W:Peak power|60 V:31.2 Ah battery|80 km/h:Top speed|5 kW:Rated power" }
+    { "type": "text", "id": "t03_specs", "label": "T-03", "default": "9500 W:Peak power|60 V:31.2 Ah battery|80 km/h:Top speed|—:Range" }
   ],
   "presets": [{ "name": "Panquire bike showcase" }]
 }

@@ -42,7 +42,9 @@
   ref="{{ action }}"
 >
   <span class="svg-wrapper icon-{{ icon_name }}">
-    {%- if icon_name == 'caret' -%}
+    {%- if icon_style == 'pq-product' -%}
+      {{- 'pq-right-arrow.svg' | inline_asset_content -}}
+    {%- elsif icon_name == 'caret' -%}
       {{- 'icon-caret.svg' | inline_asset_content -}}
     {%- else -%}
       {{- 'icon-arrow.svg' | inline_asset_content -}}
