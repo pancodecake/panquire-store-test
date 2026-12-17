@@ -1,6 +1,5 @@
 {% liquid
   assign settings = section.settings
-  assign explore_url = settings.explore_url | default: routes.all_products_collection_url
   assign highest_discount = 0
   assign lowest_discount = 100
   assign slots = 'dark,golden' | split: ','
@@ -60,9 +59,22 @@
          <p class="pq-holiday__description">
           {% if settings.description != blank %}{{ settings.description | escape | newline_to_br }}<br>{% endif %}
         </p>
-        <a class="pq-button pq-holiday__explore" href="{{ explore_url | escape }}">
-          {{ settings.explore_label | escape }} <span aria-hidden="true">→</span>
-        </a>
+        <div class="pq-holiday__actions">
+          {% assign sale_models = 't-01,t-02,t-03' | split: ',' %}
+          {% for model in sale_models %}
+            {% liquid
+              assign fallback_url = '/products/' | append: model
+              assign model_url = all_products[model].url | default: fallback_url
+              assign button_style = 'secondary'
+              if model == 't-01'
+                assign button_style = 'primary'
+              endif
+            %}
+            <a class="pq-button pq-button--{{ button_style }} pq-holiday__model-button--{{ model }}" href="{% render 'pq-local-path', url: model_url %}">
+              {{ model | upcase }}
+            </a>
+          {% endfor %}
+        </div>
       </header>
 
       {{ bikes }}
@@ -173,21 +185,32 @@
     line-height: 1.35;
   }
 
-  .pq-holiday .pq-holiday__explore {
-    position: relative;
-    min-height: 0;
-    margin-block-start: 1.05cqw;
-    padding: .55em 1.25em;
-    gap: .4em;
-    font-size: max(13px, 1.105cqw);
-    text-transform: uppercase;
-    letter-spacing: .07em;
+  .pq-holiday__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-block-start: max(12px, 1.05cqw);
   }
 
-  .pq-holiday__explore::after {
-    content: '';
-    position: absolute;
-    inset: -8px 0;
+  .pq-holiday__actions .pq-button { padding-inline: clamp(12px, 1.2cqw, 22px); }
+
+  .pq-holiday__actions .pq-holiday__model-button--t-02 {
+    background: linear-gradient(135deg, var(--color-bg-page), var(--color-secondary-button-hover-background));
+  }
+
+  .pq-holiday__actions .pq-holiday__model-button--t-03 {
+    background: linear-gradient(135deg, var(--color-surface), color-mix(in srgb, var(--color-gold-dark) 48%, var(--color-surface)));
+  }
+
+  a.pq-holiday__bike > :is(.pq-holiday__panel, .pq-holiday__name, .pq-holiday__image, .pq-holiday__prices) {
+    pointer-events: auto;
+  }
+
+  a.pq-holiday__bike:focus-visible { outline: none; }
+
+  a.pq-holiday__bike:focus-visible .pq-holiday__name {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 3px;
   }
 
   .pq-holiday__bike {
@@ -260,7 +283,7 @@
     padding-inline: .87em;
   }
 
-  .pq-holiday__name a:hover {
+  a.pq-holiday__bike:hover .pq-holiday__name {
     text-decoration: underline;
   }
 
@@ -326,8 +349,6 @@
     .pq-holiday .pq-holiday__copy h2 { font-size: clamp(33.8px, 7.15cqw, 52px); }
     .pq-holiday .pq-holiday__offer { margin-block-start: 4px; font-size: clamp(20.8px, 4.55cqw, 32.5px); }
     .pq-holiday .pq-holiday__description { margin-block-start: 8px; font-size: 16.9px; }
-    .pq-holiday .pq-holiday__explore { min-height: 44px; margin-block-start: 12px; font-size: 14.3px; }
-    .pq-holiday__explore::after { content: none; }
 
     .pq-holiday__bike {
       position: relative;
@@ -388,8 +409,6 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Holiday Sale" },
     { "type": "text", "id": "offer", "label": "Offer label", "default": "Dirt Bikes" },
     { "type": "textarea", "id": "description", "label": "Description", "default": "Shop holiday offers on Panquire electric dirt bikes." },
-    { "type": "text", "id": "explore_label", "label": "Explore button label", "default": "Explore" },
-    { "type": "url", "id": "explore_url", "label": "Explore button link" },
     { "type": "header", "content": "Left bike" },
     { "type": "product", "id": "dark_product", "label": "Product" },
     { "type": "text", "id": "dark_model", "label": "Model", "default": "T-02" },

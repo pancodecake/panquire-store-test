@@ -15,16 +15,17 @@
   assign image_key = slot | append: '_image'
   assign name = settings[model_key] | append: ' ' | append: settings[trim_key] | strip | default: product.title
   assign image = settings[image_key]
+
+  assign card_tag = 'article'
+  if product.url != blank
+    assign card_tag = 'a'
+  endif
 %}
 
-<article class="pq-holiday__bike pq-holiday__bike--{{ slot }}" aria-labelledby="HolidayBike-{{ section.id }}-{{ slot }}">
+<{{ card_tag }}{% if product.url != blank %} href="{% render 'pq-local-path', url: product.url %}"{% endif %} class="pq-holiday__bike pq-holiday__bike--{{ slot }}" aria-labelledby="HolidayBike-{{ section.id }}-{{ slot }}">
   <div class="pq-holiday__panel" aria-hidden="true"></div>
   <h3 class="pq-holiday__name" id="HolidayBike-{{ section.id }}-{{ slot }}">
-    {% if product.url != blank %}
-      <a href="{% render 'pq-local-path', url: product.url %}">{{ name | escape }}</a>
-    {% else %}
-      <span>{{ name | escape }}</span>
-    {% endif %}
+    <span>{{ name | escape }}</span>
   </h3>
 
   {% if image != blank %}
@@ -48,4 +49,4 @@
       render 'pq-holiday-prices', price: formatted_price, original: formatted_original, discount: discount
     %}
   {% endif %}
-</article>
+</{{ card_tag }}>

@@ -16,8 +16,8 @@
         "heading": "Panquire",
         "category": "Electric Dirt Bikes & Motorcycles",
         "description": "Conquer off-road terrain and blaze through the streets. Because quality can be affordable.",
-        "button": "Explore Models",
-        "link": "/collections/all",
+        "button": "Compare",
+        "link": "/pages/compare",
         "secondary_button": "T-01",
         "secondary_link": "/products/t-01"
       }
@@ -73,8 +73,6 @@
         "heading": "Holiday Sale",
         "offer": "Dirt Bikes",
         "description": "Limited Offer With Limited Stock\nRide in to your holiday with Panquire",
-        "explore_label": "Explore",
-        "explore_url": "",
         "dark_product": "",
         "dark_model": "T-02",
         "dark_trim": "Dark Trail",
