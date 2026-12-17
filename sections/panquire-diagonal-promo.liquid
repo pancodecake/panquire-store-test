@@ -1,7 +1,7 @@
 {% if section.settings.use_full_width_artwork %}
   {% assign artwork = images['panquire-banner.png'] %}
   {% if artwork != blank %}
-    <div style="--promo-height: {{ section.settings.desktop_height }}px;">
+    <div class="pq-diagonal-promo__artwork-wrap" style="--promo-height: {{ section.settings.desktop_height }}px;">
       <picture>
         <source media="(max-width: 990px)" srcset="{{ 'panquire-banner-small.webp' | asset_url }}">
       {{ artwork | image_url: width: 2880 | image_tag: class: 'pq-diagonal-promo__artwork', widths: '640, 960, 1280, 1600, 1920, 2400, 2880', sizes: '100vw', loading: 'lazy', alt: 'Panquire electric dirt bikes on a rocky trail.' }}
@@ -51,6 +51,32 @@
 {% endif %}
 
 {% stylesheet %}
+  .pq-main-sections > .pq-diagonal-promo-section:has(> .pq-diagonal-promo__artwork-wrap) {
+    width: 100%;
+  }
+
+  .pq-diagonal-promo-section:has(> .pq-diagonal-promo__artwork-wrap) {
+    position: relative;
+    isolation: isolate;
+    background: #131416;
+  }
+
+  .pq-diagonal-promo-section:has(> .pq-diagonal-promo__artwork-wrap)::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    height: clamp(32px, 4vw, 96px);
+    background: linear-gradient(to bottom, transparent, #131416);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .pq-diagonal-promo__artwork-wrap {
+    max-width: var(--pq-main-section-max, 1920px);
+    margin-inline: auto;
+  }
+
   .pq-diagonal-promo__artwork {
     display: block;
     width: 100%;
@@ -170,6 +196,7 @@
 {% schema %}
 {
   "name": "Panquire diagonal promo",
+  "class": "pq-diagonal-promo-section",
   "settings": [
     { "type": "checkbox", "id": "use_full_width_artwork", "label": "Use Panquire banner artwork", "default": false },
     { "type": "image_picker", "id": "left_image", "label": "Upper-left photograph" },
