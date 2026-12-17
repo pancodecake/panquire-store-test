@@ -113,6 +113,22 @@
 
 .pq-product-information .media-gallery--panquire .slideshow-controls__thumbnail {
   min-inline-size: 64px;
+  border: 1px solid var(--color-border-strong);
+}
+
+.pq-product-information .media-gallery--panquire .slideshow-controls__thumbnail img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.pq-product-information .media-gallery--panquire .slideshow-controls__thumbnail[aria-selected='true'] {
+  border-color: var(--pq-accent);
+  outline: none;
+}
+
+.pq-product-information .media-gallery--panquire .slideshow-controls__thumbnail:focus-visible {
+  outline: var(--focus-outline-width) solid currentcolor;
+  outline-offset: var(--focus-outline-offset);
 }
 
 @media (max-width: 749px) {
