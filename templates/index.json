@@ -89,7 +89,7 @@
         "compare": "Compare",
         "t01_specs": "9500 W:Peak power|60 V:31.2 Ah battery|150 KG:Max load|55 KG:Weight",
         "t02_specs": "13 kW:Peak power|72 V:41 Ah battery|100 km/h:Top speed|90 km:Eco range",
-        "t03_specs": "9500 W:Peak power|60 V:31.2 Ah battery|80 km/h:Top speed|—:Range"
+        "t03_specs": "9500 W:Peak power|60 V:31.2 Ah battery|80 km/h:Top speed|80 km:Range"
       }
     },
     "comparison_preview": {
