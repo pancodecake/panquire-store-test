@@ -127,3 +127,9 @@ html body h2:not(.pq-explore h2, .pq-benefits h2) {
 #MainContent[data-template="index"] h2:not(.pq-benefits h2) {
   text-transform: uppercase !important;
 }
+
+/* Product guide and payment headings use the storefront's white text. */
+html body .pq-product-guide h2,
+html body h2.pq-product-resources__payment-label {
+  color: #fff !important;
+}
