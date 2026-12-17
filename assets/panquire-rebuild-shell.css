@@ -37,13 +37,13 @@
 .pq-model-menu-card:only-child { grid-column: 1 / -1; }
 .pq-model-menu .pq-model-menu-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; text-decoration: none; transition: transform 200ms cubic-bezier(.22,1,.36,1); }
 .pq-model-menu-image { position: relative; isolation: isolate; overflow: hidden; width: 100%; margin-block-end: 4px; background: var(--surface); border-radius: 10px; padding: 7px; }
-.pq-model-menu-card strong { font-size: 24px; }
+.pq-model-menu-heading strong { font-size: 24px; }
 .pq-model-menu-spec { color: var(--text-muted); font: 12px/1.5 var(--pq-body-font); }
 .pq-model-menu-price { color: var(--color-gold); font-weight: 600; }
 .pq-model-menu-image > img { display: block; width: 100%; height: auto; aspect-ratio: 1.5; object-fit: contain; transition: transform 240ms cubic-bezier(.22,1,.36,1); }
 .pq-model-menu-card:is(:hover, :focus-visible) .pq-model-menu-image > img { transform: scale(1.05); }
 .pq-model-menu-card:active { transform: scale(.98); }
-.pq-model-menu-card:hover strong { color: var(--color-accent-solid); }
+.pq-model-menu-card:hover .pq-model-menu-heading strong { color: var(--color-accent-solid); }
 @media (width > 1280px) {
   .pq-desktop-nav, .pq-desktop-nav .pq-model-menu { align-self: stretch; }
   .pq-desktop-nav .pq-model-menu > summary { height: 100%; }
@@ -51,7 +51,7 @@
   .pq-desktop-nav .pq-model-menu-panel:has(.pq-model-menu-card:only-child) { width: 470px; }
   .pq-desktop-nav .pq-model-menu-panel::before { content: ''; position: absolute; inset: -2px 0 auto; height: 2px; }
   .pq-desktop-nav .pq-model-menu-grid { gap: 24px; }
-  .pq-desktop-nav .pq-model-menu-card strong { font-size: 36px; }
+  .pq-desktop-nav .pq-model-menu-heading strong { font-size: 36px; }
   .pq-desktop-nav .pq-model-menu-spec { font-size: 15px; }
   .pq-desktop-nav .pq-model-menu-image > img { height: 240px; }
 }
@@ -326,3 +326,14 @@
   max-width: 100%;
 }
 .pq-model-menu-card .pq-sale-future { margin-inline-start: 0; }
+
+.pq-model-menu-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  min-width: 0;
+  text-align: end;
+}
+.pq-model-menu .pq-model-menu-spec { font-size: clamp(10px, 1vw, 13px); line-height: 1.25; }
+.pq-model-menu .pq-holiday__prices { width: min(100%, 190px); }

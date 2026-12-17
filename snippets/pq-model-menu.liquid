@@ -36,29 +36,23 @@
           </span>
           <span class="pq-model-menu-heading">
             <strong>{{ model | upcase }}</strong>
+            <span class="pq-model-menu-meta">
             {% if model_variant.available and model_variant.inventory_management == 'shopify' and model_variant.inventory_quantity > 0 and model_variant.inventory_quantity <= 10 %}
               <span class="pq-model-menu-stock">Limited Stock</span>
             {% endif %}
+              <span class="pq-model-menu-spec">{% render 'pq-model-data', model: model, field: 'Maximum speed' %} | {% render 'pq-model-data', model: model, field: 'Peak motor power' %} {{ 'panquire.model.peak' | t }}</span>
+            </span>
           </span>
-          <span class="pq-model-menu-price">
-            {% if menu_original > menu_price %}
-              {% assign discount_percent = menu_original | minus: menu_price | times: 100.0 | divided_by: menu_original | round %}
-              <span class="pq-black-friday-sale-price">
-                <s class="pq-sale-future"><span class="visually-hidden">{{ 'content.price_regular' | t }} </span>{{ menu_original | money_with_currency }}</s>
-                <span class="pq-sale-current">
-                  <span class="visually-hidden">{{ 'content.price_sale' | t }} </span>{{ menu_price | money_with_currency }}
-                  {% if discount_percent == 32 %}
-                    <img class="pq-sale-badge" src="{{ '32-percent-badge-longer-minus.svg' | asset_url }}" width="220" height="220" alt="−32%">
-                  {% else %}
-                    <span class="pq-sale-badge pq-sale-badge--percent">−{{ discount_percent }}%</span>
-                  {% endif %}
-                </span>
-              </span>
-            {% else %}
-              {{ menu_price | money_with_currency }}
-            {% endif %}
-          </span>
-          <span class="pq-model-menu-spec">{% render 'pq-model-data', model: model, field: 'Maximum speed' %} | {% render 'pq-model-data', model: model, field: 'Peak motor power' %} {{ 'panquire.model.peak' | t }}</span>
+          {% liquid
+            assign discount_percent = 0
+            assign original_label = nil
+            assign price_label = menu_price | money_with_currency
+            if menu_original > menu_price
+              assign discount_percent = menu_original | minus: menu_price | times: 100.0 | divided_by: menu_original | round
+              assign original_label = menu_original | money_with_currency
+            endif
+          %}
+          {% render 'pq-holiday-prices', price: price_label, original: original_label, discount: discount_percent %}
         </a>
       {% endfor %}
     </div>
