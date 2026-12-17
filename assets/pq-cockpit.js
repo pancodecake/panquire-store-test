@@ -41,7 +41,7 @@ if (!customElements.get('pq-cockpit')) {
   function readings({speed, power, distance}) {
     return {
       speed: usUnits ? Math.ceil(speed * 3.6 / 1.609344) : Math.round(speed * 3.6),
-      power: usUnits ? String(Math.ceil(power / 745.699872)) : (power / 1000).toFixed(1),
+      power: (power / 1000).toFixed(1),
       distance: usUnits ? String(Math.ceil(distance / 1.609344)) : distance.toFixed(1)
     };
   }
@@ -55,7 +55,6 @@ if (!customElements.get('pq-cockpit')) {
     if (usUnits) {
       for (const [label, x, y, width, height] of [
         ['mph', 1199, 356, 129, 82],
-        ['hp', 1520, 414, 105, 39],
         ['mi', 1236, 564, 127, 82]
       ]) {
         ctx.fillStyle = '#030609';
@@ -244,7 +243,7 @@ if (!customElements.get('pq-cockpit')) {
         const now = performance.now();
         if (!announced || now-announced > 1000 || !state.speed) {
           const display = readings(state);
-          output.textContent = `Gear ${state.gear}, ${display.speed} ${usUnits ? 'mph' : 'km/h'}, ${display.power} ${usUnits ? 'hp' : 'kW'}, ${Math.ceil(state.charge * 100)}%, ${display.distance} ${usUnits ? 'miles' : 'km'}`;
+          output.textContent = `Gear ${state.gear}, ${display.speed} ${usUnits ? 'mph' : 'km/h'}, ${display.power} kW, ${Math.ceil(state.charge * 100)}%, ${display.distance} ${usUnits ? 'miles' : 'km'}`;
           announced = now;
         }
       };

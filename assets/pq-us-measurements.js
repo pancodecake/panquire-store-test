@@ -11,13 +11,12 @@
     cm: [1 / 2.54, 'in'],
     m: [1 / 0.3048, 'ft'],
     nm: [0.7375621493, 'lb-ft'],
-    w: [1 / 745.699872, 'hp'],
-    kw: [1000 / 745.699872, 'hp']
+    hp: [745.699872, 'W']
   };
 
   const amount = String.raw`(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*)`;
   const separator = String.raw`\s*(?:×|x|–|—|-|to|/)\s*`;
-  const metric = String.raw`km\s*/\s*h|kph|km|kg|mm|cm|m|n\s*[·⋅.]?\s*m|kw|w`;
+  const metric = String.raw`km\s*/\s*h|kph|km|kg|mm|cm|m|n\s*[·⋅.]?\s*m`;
   const imperial = String.raw`mph|mi(?:les?)?|lb[ -]ft|lbs?|in(?:ch(?:es)?)?|ft|yd|hp`;
   const customaryLabels = { mph: 'mph', mile: 'miles', miles: 'miles', mi: 'miles', lb: 'lb', lbs: 'lb', lbft: 'lb-ft', in: 'in', inch: 'in', inches: 'in', ft: 'ft', yd: 'yd', hp: 'hp' };
   const wholeNumber = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
