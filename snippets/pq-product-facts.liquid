@@ -68,7 +68,7 @@
         when 'speed'
           assign value = comparison.maximum_speed_display.value | default: speed
         when 'range'
-          assign value = comparison.claimed_range_display.value | default: range
+          assign value = comparison.claimed_range_display.value | default: range | remove: ' (Eco mode)' | remove: '(Eco mode)' | strip
         when 'weight'
           assign value = comparison.net_weight_display.value | default: comparison.bike_weight_display.value | default: weight
         when 'torque'
