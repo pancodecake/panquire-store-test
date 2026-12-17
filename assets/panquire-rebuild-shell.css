@@ -299,3 +299,30 @@
 .pq-footer-legal a { display: inline-flex; min-height: 44px; align-items: center; }
 .pq-footer .pq-payment-methods__icon { width: 34px; height: 22px; }
 @media (max-width: 900px) { .pq-footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; } }
+
+/* Model identity and availability share a single, aligned header row. */
+.pq-model-menu-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding-block-end: 8px;
+  border-block-end: 1px solid var(--color-border-strong);
+}
+.pq-model-menu-stock {
+  flex: 0 0 auto;
+  padding: 3px 6px;
+  border: 1px solid var(--color-gold);
+  border-radius: 3px;
+  color: var(--color-gold);
+  font: 600 11px/1.3 var(--pq-body-font);
+}
+.pq-model-menu .pq-model-menu-price { max-width: 100%; }
+.pq-model-menu-card .pq-black-friday-sale-price {
+  grid-auto-flow: row;
+  justify-items: start;
+  font-size: clamp(11px, 1.1vw, 16px);
+  max-width: 100%;
+}
+.pq-model-menu-card .pq-sale-future { margin-inline-start: 0; }

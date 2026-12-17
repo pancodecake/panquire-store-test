@@ -12,8 +12,21 @@
         {% capture image %}{% render 'pq-model-data', model: model, field: 'image' %}{% endcapture %}
         {% assign model_product = all_products[model] %}
         {% if model_product.url == blank %}{% continue %}{% endif %}
-        {% assign model_variant = model_product.selected_or_first_available_variant %}
-        <a class="pq-model-menu-card" href="{{ model_product.url }}"{% if product.handle == model %} aria-current="page"{% endif %}>
+        {% liquid
+          assign model_variant = model_product.selected_or_first_available_variant
+          assign menu_price = model_variant.price
+          assign menu_original = model_variant.compare_at_price | default: 0
+          if model_variant.available and menu_original <= menu_price
+            capture campaign_price
+              render 'pq-black-friday-sale-cents', amount: menu_price, product_handle: model
+            endcapture
+            if campaign_price != blank
+              assign menu_original = menu_price
+              assign menu_price = campaign_price | plus: 0
+            endif
+          endif
+        %}
+        <a class="pq-model-menu-card" href="{% render 'pq-local-path', url: model_product.url %}"{% if product.handle == model %} aria-current="page"{% endif %}>
           <span class="pq-model-menu-image">
             {% if model == 't-03' %}
               <img src="{% render 'pq-hosted-image-url', name: 'pq-showdown-t03-side.webp' %}" width="760" height="570" alt="" loading="lazy" decoding="async">
@@ -21,8 +34,30 @@
             <img src="{{ image | strip | escape }}" width="3200" height="2560" alt="" loading="lazy">
             {% endif %}
           </span>
-          <strong>{{ model | upcase }}</strong>
-          <span class="pq-model-menu-price">{% render 'pq-local-money', amount: model_variant.price, compare_at_price: model_variant.compare_at_price %}</span>
+          <span class="pq-model-menu-heading">
+            <strong>{{ model | upcase }}</strong>
+            {% if model_variant.available and model_variant.inventory_management == 'shopify' and model_variant.inventory_quantity > 0 and model_variant.inventory_quantity <= 10 %}
+              <span class="pq-model-menu-stock">Limited Stock</span>
+            {% endif %}
+          </span>
+          <span class="pq-model-menu-price">
+            {% if menu_original > menu_price %}
+              {% assign discount_percent = menu_original | minus: menu_price | times: 100.0 | divided_by: menu_original | round %}
+              <span class="pq-black-friday-sale-price">
+                <s class="pq-sale-future"><span class="visually-hidden">{{ 'content.price_regular' | t }} </span>{{ menu_original | money_with_currency }}</s>
+                <span class="pq-sale-current">
+                  <span class="visually-hidden">{{ 'content.price_sale' | t }} </span>{{ menu_price | money_with_currency }}
+                  {% if discount_percent == 32 %}
+                    <img class="pq-sale-badge" src="{{ '32-percent-badge-longer-minus.svg' | asset_url }}" width="220" height="220" alt="−32%">
+                  {% else %}
+                    <span class="pq-sale-badge pq-sale-badge--percent">−{{ discount_percent }}%</span>
+                  {% endif %}
+                </span>
+              </span>
+            {% else %}
+              {{ menu_price | money_with_currency }}
+            {% endif %}
+          </span>
           <span class="pq-model-menu-spec">{% render 'pq-model-data', model: model, field: 'Maximum speed' %} | {% render 'pq-model-data', model: model, field: 'Peak motor power' %} {{ 'panquire.model.peak' | t }}</span>
         </a>
       {% endfor %}
