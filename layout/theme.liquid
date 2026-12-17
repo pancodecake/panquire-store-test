@@ -3,6 +3,7 @@
   {% if request.design_mode %}
     class="shopify-design-mode"
   {% endif %}
+  data-country="{{ localization.country.iso_code }}"
   lang="{{ request.locale.iso_code }}"
   dir="{{ request.locale.direction | default: 'ltr' }}"
 >
@@ -21,6 +22,9 @@
     {%- render 'stylesheets' -%}
     {%- render 'card-hover-effect-styles' -%}
     {%- render 'scripts' -%}
+    {% if localization.country.iso_code == 'US' %}
+      <script src="{{ 'pq-us-measurements.js' | asset_url }}" defer></script>
+    {% endif %}
     {%- render 'theme-styles-variables' -%}
     {%- render 'color-palette' -%}
 

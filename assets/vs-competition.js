@@ -843,7 +843,7 @@
         if (activeSpec === spec.key || (activeMetric && (activeMetric.key === spec.key || (this.area === 'power' && spec.area === 'power')))) row.classList.add('is-focused');
         heading.scope = 'row';
         const winningSide = winner(spec, left, right);
-        const display = (entry) => margins && spec.unit === 'W' && entry.value !== null ? `${withUnit(entry.value / 1000, 'kW')} (${entry.display})` : entry.display;
+        const display = (entry) => margins && document.documentElement.dataset.country !== 'US' && spec.unit === 'W' && entry.value !== null ? `${withUnit(entry.value / 1000, 'kW')} (${entry.display})` : entry.display;
         const leftCell = element('td', display(left.specs[spec.key]), `pq-compare__value pq-compare__value--panquire${winningSide === 'panquire' ? ' is-winner' : ''}`);
         const rightCell = element('td', display(right.specs[spec.key]), `pq-compare__value pq-compare__value--competitor${winningSide === 'competitor' ? ' is-winner' : ''}`);
         row.append(heading, leftCell, rightCell);

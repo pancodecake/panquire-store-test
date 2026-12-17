@@ -36,12 +36,35 @@ if (!customElements.get('pq-cockpit')) {
     [1447,579,63,62], [1547,619,128,34], [1684,587,174,66]
   ];
 
+  const usUnits = document.documentElement.dataset.country === 'US';
+
+  function readings({speed, power, distance}) {
+    return {
+      speed: Math.round(speed * 3.6 / (usUnits ? 1.609344 : 1)),
+      power: (power / (usUnits ? 745.699872 : 1000)).toFixed(1),
+      distance: (distance / (usUnits ? 1.609344 : 1)).toFixed(1)
+    };
+  }
+
   function instrument(canvas, peak) {
     const ctx = canvas.getContext('2d');
     const previous = {};
     ctx.clearRect(0,0,canvas.width,canvas.height);
     ctx.fillStyle = 'rgba(0,0,0,.26)';
     for (const rect of inactiveMarks) ctx.fillRect(...rect);
+    if (usUnits) {
+      for (const [label, x, y, width, height] of [
+        ['mph', 1199, 356, 129, 82],
+        ['hp', 1520, 414, 105, 39],
+        ['mi', 1236, 564, 127, 82]
+      ]) {
+        ctx.fillStyle = '#030609';
+        ctx.fillRect(x, y, width, height);
+        ctx.fillStyle = '#fafcff';
+        ctx.font = 'italic 600 32px sans-serif';
+        ctx.fillText(label, x + 6, y + 31);
+      }
+    }
     function field(key, value, rect, paint, outline) {
       if (previous[key] === value) return;
       previous[key] = value;
@@ -106,17 +129,17 @@ if (!customElements.get('pq-cockpit')) {
         }
         ctx.restore();
       }
-      field('speed',kmh,[743,195,500,245],()=>{
-        const speed = String(kmh).padStart(2,'0');
+      field('speed',display.speed,[743,195,500,245],()=>{
+        const speed = String(display.speed).padStart(2,'0');
         if (speed.length > 2) write(speed[0],760,215,45,213,0,.22);
         write(speed.slice(-2),812,215,173,213,13,.21);
       },speedWell);
-      field('power',kw,[1478,349,149,65],()=>write(kw.padStart(4,'0'),1488,356,36,52,4,.2));
+      field('power',display.power,[1478,349,149,65],()=>write(display.power.padStart(4,'0'),1488,356,36,52,4,.2));
       field('pct',pct,[1199,456,145,67],()=>{
         const value = String(pct).padStart(2,'0');
         write(value,1330-value.length*42,470,36,47,6);
       });
-      field('odo',odo,[856,556,378,90],()=>write(odo.padStart(7,'0'),865,570,51,66,6,0));
+      field('odo',display.distance,[856,556,378,90],()=>write(display.distance.padStart(7,'0'),865,570,51,66,6,0));
       field('bar',pct,[847,478,336,29],()=>{
         for (let segment = 0; segment < 5; segment++) {
           const x = 852 + segment * 66.4;
@@ -222,7 +245,8 @@ if (!customElements.get('pq-cockpit')) {
         draw(state);
         const now = performance.now();
         if (!announced || now-announced > 1000 || !state.speed) {
-          output.textContent = `Gear ${state.gear}, ${Math.round(state.speed*3.6)} km/h, ${(state.power/1000).toFixed(1)} kW, ${Math.ceil(state.charge*100)}%, ${state.distance.toFixed(1)} km`;
+          const display = readings(state);
+          output.textContent = `Gear ${state.gear}, ${display.speed} ${usUnits ? 'mph' : 'km/h'}, ${display.power} ${usUnits ? 'hp' : 'kW'}, ${Math.ceil(state.charge * 100)}%, ${display.distance} ${usUnits ? 'miles' : 'km'}`;
           announced = now;
         }
       };
