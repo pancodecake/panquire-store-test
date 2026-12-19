@@ -115,8 +115,23 @@
                   "settings": {
                     "text": "",
                     "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
                     "type_preset": "paragraph",
-                    "alignment": "left"
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
                   },
                   "blocks": {}
                 },
@@ -356,38 +371,68 @@
         "brakes",
         "chain"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "T-02 Highlight Features"
+      }
     },
     "t01_grid": {
       "type": "pq-t01-grid",
       "blocks": {
         "frame": {
           "type": "frame",
-          "settings": {}
+          "settings": {
+            "title": "High-strength frame with hydraulic suspension",
+            "spec": "150 kg",
+            "label": "Maximum load capacity"
+          }
         },
         "controls": {
           "type": "controls",
-          "settings": {}
+          "settings": {
+            "title": "Three-mode speed controller",
+            "spec": "80 km/h",
+            "label": "Top speed"
+          }
         },
         "brakes": {
           "type": "brakes",
-          "settings": {}
+          "settings": {
+            "title": "Hydraulic Dual Brakes",
+            "spec": "Dual-pistons",
+            "label": "19″ front / 17″ rear Wheels"
+          }
         },
         "motor": {
           "type": "motor",
-          "settings": {}
+          "settings": {
+            "title": "Air-cooled mid-drive motor",
+            "spec": "9,500 W",
+            "label": "Peak power"
+          }
         },
         "chain": {
           "type": "chain",
-          "settings": {}
+          "settings": {
+            "title": "Chain drive with a steel sprocket",
+            "spec": "270 Nm",
+            "label": "Maximum torque"
+          }
         },
         "battery": {
           "type": "battery",
-          "settings": {}
+          "settings": {
+            "title": "Removable Lithium-ion Pack",
+            "spec": "60 V / 31.2 Ah",
+            "label": "Battery voltage and capacity"
+          }
         },
         "chassis": {
           "type": "chassis",
-          "settings": {}
+          "settings": {
+            "title": "Lightweight aluminum chassis",
+            "spec": "55 kg",
+            "label": "Bike weight"
+          }
         }
       },
       "block_order": [
@@ -433,7 +478,7 @@
           "settings": {
             "scene": "range",
             "image_alt": "",
-            "eyebrow": "Lighweight And Durable",
+            "eyebrow": "Reliable",
             "heading": "More Battery, Less Recharging",
             "description": "You know that feeling when you buy an electric dirt bike with an impressive battery specification, but it feels like you can only use half of its capacity before heading back to recharge? That's why, instead of simply chasing bigger numbers on paper, we focused on delivering practical battery performance with our 60V 31.2Ah lithium-ion battery, allowing you to enjoy longer off-road adventures with fewer charging interruptions.",
             "details": ""
@@ -457,8 +502,8 @@
           "settings": {
             "scene": "control",
             "image_alt": "Panquire T-02 electric dirt bike being ridden off road",
-            "eyebrow": "T-02 / 01",
-            "heading": "Choose your power at the handlebar",
+            "eyebrow": "T-02 / High-end power",
+            "heading": "",
             "description": "On a tight trail, you can select low power from the handlebar and switch to medium or high as the terrain opens up. There’s no clutch to work when you slow for a turn. The 72V system feeds a mid-mounted motor rated for 6 kW continuous and 13 kW peak. Those figures describe the motor’s output. Traction, rider weight and the terrain all affect how the bike accelerates.",
             "details": ""
           }
