@@ -1,0 +1,90 @@
+{% liquid
+  assign model = product.handle | upcase
+  assign title = product.title | remove_first: 'Panquire ' | remove_first: model | strip
+%}
+<article class="pq-catalog-card">
+  {% if product.featured_image %}
+    <div class="pq-catalog-card__image">
+      {{ product.featured_image | image_url: width: 720 | image_tag: widths: '160, 240, 360, 480, 720', sizes: '(max-width: 749px) 30vw, 240px', loading: 'lazy', alt: '' }}
+    </div>
+  {% endif %}
+  <div class="pq-catalog-card__details">
+    <h2 class="pq-catalog-card__title">
+      <a href="{{ product.url }}">
+        {% if product.handle == 't-01' or product.handle == 't-02' or product.handle == 't-03' %}
+          <span>{{ model }}</span> <span aria-hidden="true">|</span> {{ title | escape }}
+        {% else %}
+          {{ product.title | escape }}
+        {% endif %}
+      </a>
+    </h2>
+    {% if product.description != blank %}
+      <p>{{ product.description | strip_html | truncatewords: 32 | escape }}</p>
+    {% endif %}
+    <div class="pq-catalog-card__price">
+      {% render 'price', product_resource: product, holiday_price: true %}
+    </div>
+  </div>
+</article>
+
+{% stylesheet %}
+  .pq-catalog .product-grid[data-testid='product-grid'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pq-catalog-card {
+    display: grid;
+    grid-template-columns: minmax(0, min(30%, 240px)) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(.75rem, 2vw, 1.5rem);
+    padding: clamp(.75rem, 2vw, 1.5rem);
+    border-radius: 8px;
+    background: var(--color-page-base);
+  }
+
+  .pq-catalog-card__image {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .pq-catalog-card__image::before {
+    content: '';
+    position: absolute;
+    inset: 6% 8% 10%;
+    z-index: -1;
+    border: 1px solid var(--color-accent-solid);
+    border-radius: 8px;
+  }
+
+  .pq-catalog-card__image img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .pq-catalog-card__details { grid-column: 2; }
+
+  .pq-catalog-card h2.pq-catalog-card__title {
+    margin: 0;
+    font: 700 clamp(1rem, 2.4vw, 1.75rem)/1.25 var(--pq-heading-font);
+  }
+
+  .pq-catalog-card__title a {
+    color: var(--color-text-primary);
+    text-decoration: none;
+  }
+
+  .pq-catalog-card__title span { color: var(--color-accent-solid); }
+
+  .pq-catalog-card__details p {
+    margin-block: .5rem 0;
+    color: var(--color-text-secondary);
+    font-size: .875rem;
+  }
+
+  .pq-catalog-card__price {
+    display: flex;
+    justify-content: flex-end;
+    margin-block-start: 1rem;
+  }
+{% endstylesheet %}
