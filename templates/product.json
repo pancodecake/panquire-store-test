@@ -502,9 +502,9 @@
           "settings": {
             "scene": "control",
             "image_alt": "Panquire T-02 electric dirt bike being ridden off road",
-            "eyebrow": "T-02 / High-end power",
-            "heading": "",
-            "description": "On a tight trail, you can select low power from the handlebar and switch to medium or high as the terrain opens up. There’s no clutch to work when you slow for a turn. The 72V system feeds a mid-mounted motor rated for 6 kW continuous and 13 kW peak. Those figures describe the motor’s output. Traction, rider weight and the terrain all affect how the bike accelerates.",
+            "eyebrow": "T-02 / Gas Alternative",
+            "heading": "Electric Motor Made To Rival Gas",
+            "description": "We push the boundaries of technology to reshape the future of motorcycling, by building electric motorcycles that outperform traditional motors in every way. T-02 requires less maintenance, runs for longer and has higher performance than avrege gas bikes while not disturbing the silence of the nature.",
             "details": ""
           }
         },
@@ -513,8 +513,8 @@
           "settings": {
             "scene": "range",
             "image_alt": "Panquire T-02 electric dirt bike on a trail",
-            "eyebrow": "T-02 / 02",
-            "heading": "Plan your range around the route",
+            "eyebrow": "T-02 /  Long Journey",
+            "heading": "Expanding the Battery Limits",
             "description": "At 72V and 41Ah, the removable battery has 2.952 kWh of nominal energy. Use the stated Eco range as a starting point for a trail loop, with charge in reserve for the ride back. Long climbs, soft ground, cold weather and higher speeds can all shorten the distance. Back home, you can remove the pack and charge it with the supplied 18A charger.",
             "details": ""
           }
@@ -523,10 +523,10 @@
           "type": "story",
           "settings": {
             "scene": "trail",
-            "image_alt": "Panquire T-02 rider turning on loose ground",
-            "eyebrow": "T-02 / 03",
-            "heading": "Set the chassis up for the way you ride",
-            "description": "The 60 kg T-02 uses an aluminum alloy frame, a 19-inch front wheel and a 17-inch rear wheel. The larger front wheel helps roll over roots and ruts. You can adjust rear shock compression, rebound and preload, and set the brake lever reach to suit your hands.",
+            "image_alt": "Motor and battery performance Increases but bike weight decreases?",
+            "eyebrow": "T-02 /  More Power, Less weight",
+            "heading": "Performance Increase But Bike Weight Decrease",
+            "description": "Despite that much battery and motor power the T-02 feels exceptionally light and agile on the trails. With a drastic reduction in rotational mass, the electric-powered dirt bike delivers an impressively lightweight experience. “I can't belive it's weights twice less then other bikes ” is a common feedback.",
             "details": "<p>When comparing a high-performance electric dirt bike, check the parts you’ll use and maintain every ride: suspension, brakes, tires and chain. Follow the owner’s manual for routine care and <a href=\"/pages/contact\">ask Panquire about compatible replacement parts</a>.</p>"
           }
         }
