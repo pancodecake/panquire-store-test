@@ -540,6 +540,52 @@
         "model": "t-02"
       }
     },
+    "panquire_t03_ride_stories": {
+      "type": "pq-t01-ride-stories",
+      "blocks": {
+        "performance": {
+          "type": "story",
+          "settings": {
+            "scene": "control",
+            "image": "shopify://shop_images/panquire-t03-urban-ride-01.jpg",
+            "image_alt": "Panquire T-03 mini electric motorcycle in profile beside a rock wall",
+            "eyebrow": "T-03 / 01",
+            "heading": "Urban electric performance in a compact frame",
+            "description": "The Panquire T-03 mini electric motorcycle combines a 5,000W central motor with 9,500W peak output for responsive street and urban riding. Three selectable electronic power levels let riders tailor acceleration and control to the journey."
+          }
+        },
+        "range": {
+          "type": "story",
+          "settings": {
+            "scene": "range",
+            "image": "shopify://shop_images/panquire-t03-urban-ride-02.jpg",
+            "image_alt": "Panquire T-03 electric motorcycle parked in front of an urban building",
+            "eyebrow": "T-03 / 02",
+            "heading": "Removable 60V energy for everyday riding",
+            "description": "A removable 60V 31.2Ah lithium-ion battery supplies 1.872 kWh of nominal energy and a stated Eco-mode range of up to 80 km. Actual range varies with speed, rider weight, terrain, temperature and riding conditions."
+          }
+        },
+        "chassis": {
+          "type": "story",
+          "settings": {
+            "scene": "trail",
+            "image": "shopify://shop_images/panquire-t03-urban-ride-03.jpg",
+            "image_alt": "Front three-quarter view of the Panquire T-03 and its 12-inch road wheels",
+            "eyebrow": "T-03 / 03",
+            "heading": "12-inch road wheels, hydraulic control",
+            "description": "Compact 12-inch Kenda 90/90-12 road tires, hydraulic suspension and hydraulic disc brakes give the T-03 a street-focused stance for paved urban environments. Always follow local vehicle and road-use requirements."
+          }
+        }
+      },
+      "block_order": [
+        "performance",
+        "range",
+        "chassis"
+      ],
+      "settings": {
+        "model": "t-03"
+      }
+    },
     "panquire_product_spec_sheet": {
       "type": "pq-product-spec-sheet",
       "settings": {
@@ -559,6 +605,7 @@
     "t01_grid",
     "panquire_t01_ride_stories",
     "panquire_t02_ride_stories",
+    "panquire_t03_ride_stories",
     "panquire_product_spec_sheet",
     "panquire_product_faq"
   ]

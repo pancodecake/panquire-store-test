@@ -24,7 +24,7 @@
               assign photo_large_width = 1050
               assign photo_height = 405
           endcase
-        else
+        elsif section.settings.model == 't-01'
           case block.settings.scene
             when 'control'
               assign photo = 'pq-t01-control.jpg'
@@ -58,7 +58,7 @@
                 alt: image_alt,
                 loading: 'lazy'
             }}
-          {% else %}
+          {% elsif photo %}
             <img
               src="{{ photo | asset_url }}"
               width="{{ photo_width }}"
@@ -99,7 +99,8 @@
       "default": "t-01",
       "options": [
         { "value": "t-01", "label": "T-01" },
-        { "value": "t-02", "label": "T-02" }
+        { "value": "t-02", "label": "T-02" },
+        { "value": "t-03", "label": "T-03" }
       ]
     }
   ],

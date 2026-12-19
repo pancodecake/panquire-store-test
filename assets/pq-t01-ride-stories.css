@@ -44,6 +44,16 @@
   --story-image-focus: center 44%;
 }
 
+.pq-ride-stories--t-03 .pq-ride-story {
+  --story-image-width: 68%;
+  --story-image-focus: center 72%;
+}
+
+.pq-ride-stories--t-03 .pq-ride-story--trail {
+  --story-image-width: 46%;
+  --story-image-focus: center 57%;
+}
+
 .pq-ride-story__media {
   position: absolute;
   inset-block: 0;
@@ -184,6 +194,10 @@
     inset: auto;
     inline-size: 100%;
     aspect-ratio: 16 / 9;
+  }
+
+  .pq-ride-stories--t-03 .pq-ride-story--trail .pq-ride-story__media {
+    aspect-ratio: 4 / 3;
   }
 
   .pq-ride-story__media::after {
