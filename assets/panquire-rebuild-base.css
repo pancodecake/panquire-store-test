@@ -138,3 +138,6 @@ html body h2.pq-product-resources__payment-label {
 html body .pq-product-guide h2,
 html body h2.pq-product-resources__payment-label { color: #fff !important; }
 @media (forced-colors: active) { html body .pq-product-guide h2, html body h2.pq-product-resources__payment-label { color: CanvasText !important; } }
+
+html body #MainContent h2.pq-product-resources__payment-label, html body #MainContent .pq-product-guide h2 { color: #fff !important; }
+@media (forced-colors: active) { html body #MainContent h2.pq-product-resources__payment-label, html body #MainContent .pq-product-guide h2 { color: CanvasText !important; } }
