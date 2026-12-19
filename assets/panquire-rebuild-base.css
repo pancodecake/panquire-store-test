@@ -133,3 +133,8 @@ html body .pq-product-guide h2,
 html body h2.pq-product-resources__payment-label {
   color: #fff !important;
 }
+
+/* Product guide and payment headings. */
+html body .pq-product-guide h2,
+html body h2.pq-product-resources__payment-label { color: #fff !important; }
+@media (forced-colors: active) { html body .pq-product-guide h2, html body h2.pq-product-resources__payment-label { color: CanvasText !important; } }
