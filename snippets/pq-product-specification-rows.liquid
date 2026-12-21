@@ -1,0 +1,28 @@
+{% doc %}
+  Returns the effective product spec sheet rows as category|label|value records separated by <br />.
+  @param {product} product - Shopify product whose specifications are being read.
+{% enddoc %}
+{%- liquid
+  assign base_rows = product.metafields.custom.panquire_specifications.value
+  if base_rows == blank
+    capture base_rows
+      render 'pq-model-data', model: product.handle, field: 'rows', model_product: product
+    endcapture
+  endif
+  assign additions = product.metafields.panquire.specification_additions.value
+  assign rows = base_rows | append: '<br />' | append: additions | newline_to_br | split: '<br />'
+  assign shown_labels = '|'
+  for row in rows
+    assign cells = row | split: '|'
+    assign label = cells[1] | strip
+    assign value = cells[2] | strip
+    assign normalized_label = label | downcase
+    assign label_key = normalized_label | prepend: '|' | append: '|'
+    if label != blank and value != blank
+      unless shown_labels contains label_key
+        echo cells[0] | append: '|' | append: label | append: '|' | append: value | append: '<br />'
+        assign shown_labels = shown_labels | append: normalized_label | append: '|'
+      endunless
+    endif
+  endfor
+-%}

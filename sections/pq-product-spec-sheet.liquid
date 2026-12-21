@@ -1,32 +1,12 @@
-{%- liquid
-  assign base_rows = product.metafields.custom.panquire_specifications.value
-  if base_rows == blank
-    capture base_rows
-      render 'pq-model-data', model: product.handle, field: 'rows', model_product: product
-    endcapture
-  endif
-  assign additions = product.metafields.panquire.specification_additions.value
-  assign rows = base_rows | append: '<br />' | append: additions | newline_to_br | split: '<br />'
-  assign shown_labels = '|'
--%}
+{%- capture spec_rows -%}{%- render 'pq-product-specification-rows', product: product -%}{%- endcapture -%}
+{%- assign rows = spec_rows | split: '<br />' -%}
 {%- capture specs -%}
   {%- for row in rows -%}
-    {%- liquid
-      assign cells = row | split: '|'
-      assign label = cells[1] | strip
-      assign value = cells[2] | strip
-      assign normalized_label = label | downcase
-      assign label_key = normalized_label | prepend: '|' | append: '|'
-    -%}
-    {%- if label != blank and value != blank -%}
-      {%- unless shown_labels contains label_key -%}
-        <div class="pq-product-spec-sheet__row">
-          <dt>{{ label | escape }}</dt>
-          <dd><bdi>{{ value | escape }}</bdi></dd>
-        </div>
-        {%- assign shown_labels = shown_labels | append: normalized_label | append: '|' -%}
-      {%- endunless -%}
-    {%- endif -%}
+    {%- assign cells = row | split: '|' -%}
+    <div class="pq-product-spec-sheet__row">
+      <dt>{{ cells[1] | escape }}</dt>
+      <dd><bdi>{{ cells[2] | escape }}</bdi></dd>
+    </div>
   {%- endfor -%}
 {%- endcapture -%}
 

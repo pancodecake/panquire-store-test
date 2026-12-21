@@ -35,6 +35,9 @@
   {% if kind == 'product' %}
   "specificationRows": {{ record.metafields.custom.panquire_specifications.value | json }},
   "specificationAdditions": {{ record.metafields.panquire.specification_additions.value | json }},
+  {% if record_handle == 't-01' or record_handle == 't-02' %}
+    "productSheetSpecs": {% render 'pq-comparison-product-specs', product: record, as_json: true %},
+  {% endif %}
   {% endif %}
   "image": {% if record_image != blank %}{"src": {{ record_image | image_url: width: 1000 | json }}, "small": {{ record_image | image_url: width: 400 | json }}, "medium": {{ record_image | image_url: width: 700 | json }}, "alt": {{ record_image.alt | default: record_name | json }}}{% else %}null{% endif %},
   "price": {"amount": {% if kind == 'product' %}{% if variant != blank %}{{ variant.price | divided_by: 100.0 | json }}{% else %}null{% endif %}{% else %}{{ record.price.value | json }}{% endif %}, "currency": {% if kind == 'product' %}{{ cart.currency.iso_code | default: shop.currency | json }}{% else %}{{ record.currency.value | json }}{% endif %}},

@@ -1,0 +1,83 @@
+{% doc %}
+  Projects effective product spec sheet rows onto the fields used by Spec Showdown.
+  @param {product} product - Panquire Shopify product.
+  @param {boolean} [as_json] - Emit a regional spec object. Otherwise emit weight, peak power, top speed, battery and load separated by <br />.
+{% enddoc %}
+{%- liquid
+  capture source
+    render 'pq-product-specification-rows', product: product
+  endcapture
+  assign rows = source | split: '<br />'
+  assign front_wheel = nil
+  assign rear_wheel = nil
+  for row in rows
+    assign cells = row | split: '|'
+    assign label = cells[1] | downcase
+    assign value = cells[2]
+    case label
+      when 'net weight'
+        assign net_weight = value
+      when 'bike weight'
+        assign bike_weight = value
+      when 'peak motor power'
+        assign peak_power = value
+      when 'maximum speed'
+        assign top_speed = value
+      when 'nominal battery energy'
+        assign battery = value | remove: ' (voltage × capacity)'
+      when 'max load'
+        assign max_load = value
+      when 'motor'
+        assign motor = value
+      when 'battery voltage'
+        assign voltage = value
+      when 'battery capacity'
+        assign capacity = value
+      when 'battery'
+        assign battery_type = value | downcase
+        assign battery_type_prefix = battery_type | split: ' ' | first
+        if battery_type_prefix == 'removable'
+          assign removable = 'Yes'
+        endif
+      when 'range — eco mode'
+        assign range = value | append: ' (Eco mode)'
+      when 'front tire', 'front wheel'
+        assign front_wheel = front_wheel | default: value
+      when 'rear tire', 'rear wheel'
+        assign rear_wheel = rear_wheel | default: value
+      when 'brakes'
+        assign brakes = value
+      when 'seat height'
+        assign seat_height = value
+      when 'ground clearance'
+        assign ground_clearance = value
+      when 'warranty'
+        assign warranty = value
+    endcase
+  endfor
+  assign weight = net_weight | default: bike_weight
+  if front_wheel != blank and rear_wheel != blank
+    assign wheels = front_wheel | append: ' front / ' | append: rear_wheel | append: ' rear'
+  endif
+-%}
+{%- if as_json -%}
+  {
+    "weight": {{ weight | json }},
+    "peakPower": {{ peak_power | json }},
+    "topSpeed": {{ top_speed | json }},
+    "battery": {{ battery | json }},
+    "maxLoad": {{ max_load | json }},
+    "ratedPower": {{ motor | json }},
+    "voltage": {{ voltage | json }},
+    "capacity": {{ capacity | json }},
+    "removable": {{ removable | json }},
+    "range": {{ range | json }},
+    "wheels": {{ wheels | json }},
+    "brakes": {{ brakes | json }},
+    "seatHeight": {{ seat_height | json }},
+    "groundClearance": {{ ground_clearance | json }},
+    "warranty": {{ warranty | json }}
+  }
+{%- else -%}
+  {{ weight }}<br />{{ peak_power }}<br />{{ top_speed }}<br />{{ battery }}<br />{{ max_load }}
+{%- endif -%}

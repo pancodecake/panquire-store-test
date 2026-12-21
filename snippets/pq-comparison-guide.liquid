@@ -15,12 +15,15 @@
   <p>{{ 'panquire.storefront.t_01_is_panquire_s_lower_priced' | t | escape_once }}</p>
   {% if regional_tables != blank %}
     {% assign model_handles = 't-01,t-02' | split: ',' %}
-    {% assign comparison_columns = 'weight,peakPower,topSpeed,battery,maxLoad' | split: ',' %}
     {% assign comparison_labels = 'Weight,Peak Power,Top Speed,Battery,Max Load' | split: ',' %}
-    {% assign first_bike = regional_tables.models['t-01'].first.bikes.first %}
-    {% assign second_bike = regional_tables.models['t-02'].first.bikes.first %}
-    {% assign first_price = all_products['t-01'].selected_or_first_available_variant.price %}
-    {% assign second_price = all_products['t-02'].selected_or_first_available_variant.price %}
+    {% assign first_product = all_products['t-01'] %}
+    {% assign second_product = all_products['t-02'] %}
+    {%- capture first_specs -%}{%- render 'pq-comparison-product-specs', product: first_product -%}{%- endcapture -%}
+    {%- capture second_specs -%}{%- render 'pq-comparison-product-specs', product: second_product -%}{%- endcapture -%}
+    {% assign first_values = first_specs | split: '<br />' %}
+    {% assign second_values = second_specs | split: '<br />' %}
+    {% assign first_price = first_product.selected_or_first_available_variant.price %}
+    {% assign second_price = second_product.selected_or_first_available_variant.price %}
     <table class="pq-buying-guide__table">
       <caption>{{ 'panquire.storefront.t_01_and_t_02_manufacturer_stated' | t | escape_once }}</caption>
       <thead>
@@ -40,11 +43,11 @@
             <td>{{ second_price | money_with_currency }}</td>
           </tr>
         {% endif %}
-        {% for key in comparison_columns %}
-          {% assign left = first_bike.specs[key] %}
-          {% assign right = second_bike.specs[key] %}
+        {% for label in comparison_labels %}
+          {% assign left = first_values[forloop.index0] %}
+          {% assign right = second_values[forloop.index0] %}
           {% if left != blank and right != blank and left != 'Not specified' and right != 'Not specified' %}
-            <tr><th scope="row">{{ comparison_labels[forloop.index0] }}</th><td>{{ left | escape }}</td><td>{{ right | escape }}</td></tr>
+            <tr><th scope="row">{{ label }}</th><td>{{ left | escape }}</td><td>{{ right | escape }}</td></tr>
           {% endif %}
         {% endfor %}
       </tbody>

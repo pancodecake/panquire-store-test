@@ -179,7 +179,7 @@
     return typeof factor === 'number' ? Number(measurement[1].replaceAll(',', '')) * factor : null;
   }
 
-  function regionalRadarSpecs(bike) {
+  function regionalRadarSpecs(bike, compareWeight) {
     const voltage = radarMeasurement(bike.voltage, { V: 1 });
     const capacity = radarMeasurement(bike.capacity, { Ah: 1 });
     const batteryEnergy = radarMeasurement(bike.battery, { Wh: 0.001, kWh: 1 })
@@ -189,7 +189,7 @@
       continuous_motor_power: radarMeasurement(bike.ratedPower, { W: 1, kW: 1000 }),
       maximum_speed: radarMeasurement(bike.topSpeed, { 'km/h': 1, mph: 1.609344 }),
       battery_energy: batteryEnergy,
-      ready_to_ride_weight: radarMeasurement(bike.weight, { kg: 1, lb: 0.45359237, lbs: 0.45359237 })
+      ready_to_ride_weight: compareWeight ? radarMeasurement(bike.weight, { kg: 1, lb: 0.45359237, lbs: 0.45359237 }) : null
     };
     return Object.fromEntries(Object.entries(values).map(([key, value]) => [key, {
       value, plotValue: value, display: bike[regionalRadarFields[key]]
@@ -716,14 +716,19 @@
           const competitor = side === 'competitor';
           const bike = pair.bikes[Number(competitor)];
           const offer = competitor ? regionalOffer(bike, currency) : { ...record.price, display: record.formattedPrice };
+          const sheet = competitor ? null : record.productSheetSpecs;
+          const bikeSpecs = sheet ? {
+            ...sheet,
+            ratedPower: sheet.ratedPower?.match(/[\d,]+(?:\.\d+)?\s*k?W\b/i)?.[0] || sheet.ratedPower
+          } : bike.specs;
           record = {
             ...record,
             price: offer,
             handle: this.selects[side].value,
             name: bike.name,
             sourceUrl: safeUrl(competitor ? bike.links[currency] : (this.config.productLinks?.[record.handle] || bike.links[currency])),
-            specs: regionalRadarSpecs(bike.specs),
-            regionalSpecs: { ...bike.specs, name: bike.name, price: offer.display }
+            specs: regionalRadarSpecs(bikeSpecs, !sheet),
+            regionalSpecs: { ...bikeSpecs, name: bike.name, price: offer.display }
           };
         }
         this.selected[side] = record;
