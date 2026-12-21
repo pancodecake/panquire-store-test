@@ -7,7 +7,7 @@
     { key: 'peak_motor_power', metaKey: 'peakMotorPower', label: 'Peak Motor Power', unit: 'W', group: 'Performance', area: 'power', priority: 1, comparisonMode: 'higher', displayKey: 'peak_motor_power_display' },
     { key: 'maximum_speed', metaKey: 'maximumSpeed', label: 'Maximum Speed', unit: 'km/h', group: 'Performance', area: 'speed', priority: 2, comparisonMode: 'higher', displayKey: 'maximum_speed_display' },
     { key: 'maximum_climbing_ability', metaKey: 'maximumClimbingAbility', label: 'Maximum Climbing Ability', unit: '°', group: 'Performance', area: 'climbing', comparisonMode: 'higher', displayKey: 'maximum_climbing_ability_display' },
-    { key: 'battery_voltage', metaKey: 'batteryVoltage', label: 'Battery Voltage', unit: 'V', group: 'Battery & range', area: 'battery', comparisonMode: 'none', difference: false, displayKey: 'battery_voltage_display' },
+    { key: 'battery_voltage', metaKey: 'batteryVoltage', label: 'Battery Voltage', unit: 'V', group: 'Battery & range', area: 'battery', comparisonMode: 'higher', displayKey: 'battery_voltage_display' },
     { key: 'battery_energy', metaKey: 'batteryEnergy', label: 'Battery Energy', unit: 'kWh', group: 'Battery & range', area: 'battery', digits: 2, priority: 3, comparisonMode: 'higher', displayKey: 'battery_energy_display' },
     { key: 'battery_capacity', metaKey: 'batteryCapacity', label: 'Battery Capacity', unit: 'Ah', group: 'Battery & range', area: 'battery', priority: 4, comparisonMode: 'higher', displayKey: 'battery_capacity_display' },
     { key: 'claimed_range', metaKey: 'claimedRange', label: 'Claimed Eco / Range', unit: 'km', group: 'Battery & range', area: 'range', comparisonMode: 'higher', displayKey: 'claimed_range_display' },
@@ -35,7 +35,7 @@
   };
 
   const showdownKeys = ['ready_to_ride_weight', 'netBikeWeight', 'curbWeight', 'bikeWeight', 'unitWeight', 'battery_energy', 'peak_motor_power', 'continuous_motor_power', 'maximum_speed', 'chargingTime', 'acceleration', 'suspension', 'brakes', 'seatHeight', 'wheels'];
-  const available = (entry) => !!entry && typeof entry.display === 'string' && !/^(?:\s*|—|TBD|N\/A|Not specified)$/i.test(entry.display.trim());
+  const available = (entry) => !!entry && typeof entry.display === 'string' && !/^(?:\s*|[-–—]|TBD|N\/A|Not specified)$/i.test(entry.display.trim());
   const matchingBasis = (a, b) => !!a?.basis && a.basis === b?.basis;
   const sharedSpecs = (configs, left, right) => configs.filter((spec) => available(left.specs[spec.key]) && available(right.specs[spec.key]) && (!['bikeWeight', 'unitWeight'].includes(spec.key) || matchingBasis(left.specs[spec.key], right.specs[spec.key])));
   const showdownSpecs = (configs) => showdownKeys.flatMap((key) => configs.filter((spec) => spec.key === key));
@@ -148,16 +148,36 @@
     try { return JSON.parse(value); } catch { return {}; }
   };
 
+  const weightUnits = { kg: 1, lb: 0.45359237, lbs: 0.45359237 };
+  const powerUnits = { w: 1, kw: 1000 };
+  const regionalMetrics = {
+    weight: { unit: 'kg', units: weightUnits, comparisonMode: 'lower' },
+    peakPower: { unit: 'kW', units: { w: 0.001, kw: 1 }, comparisonMode: 'higher' },
+    ratedPower: { unit: 'W', units: powerUnits, comparisonMode: 'higher' },
+    topSpeed: { unit: 'km/h', units: { 'km/h': 1, mph: 1.609344 }, comparisonMode: 'higher' },
+    battery: { unit: 'kWh', units: { wh: 0.001, kwh: 1 }, comparisonMode: 'higher' },
+    voltage: { unit: 'V', units: { v: 1 }, comparisonMode: 'higher' },
+    capacity: { unit: 'Ah', units: { ah: 1 }, comparisonMode: 'higher' },
+    maxLoad: { unit: 'kg', units: weightUnits, comparisonMode: 'higher' },
+    groundClearance: { unit: 'mm', units: { mm: 1, cm: 10, in: 25.4 }, comparisonMode: 'higher' }
+  };
   const regionalShowdown = [
-    ['price', 'Price', 'lower'], ['weight', 'Weight', 'lower'], ['peakPower', 'Peak Power', 'higher'],
-    ['topSpeed', 'Top Speed', 'higher'], ['battery', 'Battery', 'higher'], ['maxLoad', 'Max Load', 'higher']
+    ['price', 'Price', 'Pricing'], ['weight', 'Listed Bike Weight', 'Chassis'],
+    ['peakPower', 'Peak Motor Power', 'Performance'], ['topSpeed', 'Top Speed', 'Performance'],
+    ['battery', 'Battery Energy', 'Battery & range'], ['maxLoad', 'Max Load', 'Chassis']
   ];
   const regionalDetails = [
+    regionalShowdown[0],
+    regionalShowdown[2],
     ['ratedPower', 'Continuous / Rated Motor Power', 'Performance'],
+    regionalShowdown[3],
+    regionalShowdown[4],
     ['voltage', 'Battery Voltage', 'Battery & range'],
     ['capacity', 'Battery Capacity', 'Battery & range'],
     ['removable', 'Removable Battery', 'Battery & range'],
     ['range', 'Published Range', 'Battery & range'],
+    regionalShowdown[1],
+    regionalShowdown[5],
     ['wheels', 'Wheel Size', 'Chassis'],
     ['brakes', 'Brakes', 'Chassis'],
     ['seatHeight', 'Seat Height', 'Chassis'],
@@ -173,27 +193,39 @@
     ready_to_ride_weight: 'weight'
   };
 
-  function radarMeasurement(display, units) {
-    const measurement = display?.trim().match(/^([\d,]+(?:\.\d+)?)\s*(\S+)$/);
-    const factor = measurement && units[measurement[2]];
+  function regionalMeasurement(display, units) {
+    // A single exact measurement only. Ranges, alternate modes and estimates stay as published.
+    const measurement = display?.trim().match(/^((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*(\S+)$/);
+    const factor = measurement && units[measurement[2].toLowerCase()];
     return typeof factor === 'number' ? Number(measurement[1].replaceAll(',', '')) * factor : null;
   }
 
-  function regionalRadarSpecs(bike, compareWeight) {
-    const voltage = radarMeasurement(bike.voltage, { V: 1 });
-    const capacity = radarMeasurement(bike.capacity, { Ah: 1 });
-    const batteryEnergy = radarMeasurement(bike.battery, { Wh: 0.001, kWh: 1 })
-      ?? (voltage !== null && capacity !== null ? voltage * capacity / 1000 : null);
-    const values = {
-      peak_motor_power: radarMeasurement(bike.peakPower, { W: 1, kW: 1000 }),
-      continuous_motor_power: radarMeasurement(bike.ratedPower, { W: 1, kW: 1000 }),
-      maximum_speed: radarMeasurement(bike.topSpeed, { 'km/h': 1, mph: 1.609344 }),
-      battery_energy: batteryEnergy,
-      ready_to_ride_weight: compareWeight ? radarMeasurement(bike.weight, { kg: 1, lb: 0.45359237, lbs: 0.45359237 }) : null
-    };
-    return Object.fromEntries(Object.entries(values).map(([key, value]) => [key, {
-      value, plotValue: value, display: bike[regionalRadarFields[key]]
-    }]));
+  function regionalMeasurements(bike) {
+    const values = Object.fromEntries(Object.entries(regionalMetrics).map(([key, metric]) => [
+      key, regionalMeasurement(bike[key], metric.units)
+    ]));
+    // A compound battery listing is nominal energy only when it agrees with the pack's voltage and Ah.
+    const pack = bike.battery?.split('/');
+    if (pack?.length === 2) {
+      const voltage = regionalMeasurement(pack[0], regionalMetrics.voltage.units);
+      const capacity = regionalMeasurement(pack[1], regionalMetrics.capacity.units);
+      if (voltage !== null && capacity !== null &&
+          (values.voltage === null || values.voltage === voltage) &&
+          (values.capacity === null || values.capacity === capacity)) {
+        values.battery = voltage * capacity / 1000;
+      }
+    } else if (!available({ display: bike.battery }) && values.voltage !== null && values.capacity !== null) {
+      values.battery = values.voltage * values.capacity / 1000;
+    }
+    return values;
+  }
+
+  function regionalRadarSpecs(bike, measurements) {
+    return Object.fromEntries(Object.entries(regionalRadarFields).map(([key, field]) => {
+      const measured = measurements[field];
+      const value = field === 'peakPower' && measured !== null ? measured * 1000 : measured;
+      return [key, { value, plotValue: value, display: bike[field] }];
+    }));
   }
 
   function regionalOffer(bike, currency) {
@@ -208,30 +240,25 @@
     return {
       amount: listing.amount,
       currency: listingCurrency,
+      comparable: !listing.from && !listing.note,
       display: listing.note ? display + ' (' + listing.note + ')' : display
     };
   }
 
-  function regionalColumns(columns, bikes) {
-    return columns.filter(([key]) => bikes.every((bike) => {
-      const value = bike[key];
-      return typeof value === 'string' && !/^(?:|[-–—]|TBD|N\/A|Not specified)$/i.test(value.trim());
-    }));
+  function regionalColumns(columns, records) {
+    return columns.filter(([key]) => records.every((record) => available(record.specs[key])));
   }
 
   function regionalTableRecord(record) {
-    const displayed = record.regionalSpecs;
-    const plotted = record.specs;
-    const measurements = {
-      price: [record.price.amount, record.price.currency],
-      weight: [plotted.ready_to_ride_weight.value, 'kg'],
-      peakPower: [plotted.peak_motor_power.value === null ? null : plotted.peak_motor_power.value / 1000, 'kW'],
-      topSpeed: [plotted.maximum_speed.value, 'km/h'],
-      battery: [plotted.battery_energy.value, 'kWh'],
-      maxLoad: [radarMeasurement(displayed.maxLoad, { kg: 1, lb: 0.45359237, lbs: 0.45359237 }), 'kg']
-    };
+    const displayed = { ...record.regionalSpecs };
+    if (record.regionalMeasurements.battery !== null) displayed.battery = withUnit(record.regionalMeasurements.battery, 'kWh', 3);
     const specs = Object.fromEntries(Object.entries(displayed).map(([key, display]) => {
-      const [value, unit] = measurements[key] || [null, null];
+      if (key === 'price') {
+        const { amount, currency, comparable } = record.price;
+        return [key, { value: amount > 0 && comparable !== false ? amount : null, unit: currency, display }];
+      }
+      const value = record.regionalMeasurements[key] ?? null;
+      const unit = regionalMetrics[key]?.unit ?? null;
       return [key, { value, unit, display }];
     }));
     return { name: record.name, specs };
@@ -336,7 +363,7 @@
     }
     for (const [field, key, label] of [['net_weight', 'netBikeWeight', 'Net Weight'], ['bike_weight', 'bikeWeight', 'Bike Weight'], ['curb_weight', 'curbWeight', 'Curb Weight'], ['unit_weight', 'unitWeight', 'Unit Weight']]) {
       const value = number(fields[field]);
-      if (value !== null) details.specs[key] = { label, group: 'Chassis', value, unit: 'kg', display: fields[`${field}_display`] || withUnit(value, 'kg'), comparisonMode: 'none', basis: field };
+      if (value !== null) details.specs[key] = { label, group: 'Chassis', value, unit: 'kg', display: fields[`${field}_display`] || withUnit(value, 'kg'), comparisonMode: 'lower', basis: field };
     }
     const normalized = {};
     for (const spec of specs) {
@@ -401,7 +428,7 @@
     return metric.lowerIsBetter ? 100 - result : result;
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = { specs, radarMetrics, number, normalize, difference, winner, score, sharedSpecs, showdownSpecs, applyProfile };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { specs, radarMetrics, number, normalize, difference, winner, score, sharedSpecs, showdownSpecs, applyProfile, regionalMeasurements, regionalRadarSpecs, regionalTableRecord, regionalMetrics, regionalShowdown, regionalDetails, regionalOffer };
   if (typeof customElements === 'undefined' || customElements.get('pq-comparison')) return;
 
   const element = (tag, text, className) => {
@@ -721,13 +748,15 @@
             ...sheet,
             ratedPower: sheet.ratedPower?.match(/[\d,]+(?:\.\d+)?\s*k?W\b/i)?.[0] || sheet.ratedPower
           } : bike.specs;
+          const measurements = regionalMeasurements(bikeSpecs);
           record = {
             ...record,
             price: offer,
             handle: this.selects[side].value,
             name: bike.name,
             sourceUrl: safeUrl(competitor ? bike.links[currency] : (this.config.productLinks?.[record.handle] || bike.links[currency])),
-            specs: regionalRadarSpecs(bikeSpecs, !sheet),
+            specs: regionalRadarSpecs(bikeSpecs, measurements),
+            regionalMeasurements: measurements,
             regionalSpecs: { ...bikeSpecs, name: bike.name, price: offer.display }
           };
         }
@@ -804,18 +833,20 @@
       this.querySelector('[data-table-title]').textContent = 'SPEC SHOWDOWN';
       this.querySelector('[data-reset]').hidden = !metric;
       if (left.regionalSpecs && right.regionalSpecs) {
-        const bikes = [left.regionalSpecs, right.regionalSpecs];
         const activeSpec = regionalRadarFields[metric?.key];
         const records = [left, right].map((bike) => regionalTableRecord(bike));
-        const showdown = regionalColumns(regionalShowdown, bikes).map(([key, label, comparisonMode]) => ({ key, label, comparisonMode }));
-        const details = regionalColumns(regionalDetails, bikes).map(([key, label, group]) => ({ key, label, group }));
+        const comparedRows = (columns) => regionalColumns(columns, records).map(([key, label, group]) => ({
+          key, label, group, comparisonMode: key === 'price' ? 'lower' : regionalMetrics[key]?.comparisonMode
+        }));
+        const showdown = comparedRows(regionalShowdown);
+        const details = comparedRows(regionalDetails);
         this.fillTable(this.querySelector('[data-differences]'), showdown, true, records, activeSpec);
         const fullTable = this.querySelector('[data-full-specs]');
         if (!fullTable) return;
         const disclosure = fullTable.closest('details');
         this.fillTable(fullTable, details, false, records, activeSpec);
         disclosure.hidden = !details.length;
-        if (details.some((spec) => spec.key === activeSpec)) disclosure.open = true;
+        if (details.some((spec) => spec.key === activeSpec) && !showdown.some((spec) => spec.key === activeSpec)) disclosure.open = true;
         return;
       }
       const present = this.sharedSpecifications();
@@ -851,6 +882,10 @@
         const display = (entry) => margins && spec.unit === 'W' && entry.value !== null ? `${withUnit(entry.value / 1000, 'kW')} (${entry.display})` : entry.display;
         const leftCell = element('td', display(left.specs[spec.key]), `pq-compare__value pq-compare__value--panquire${winningSide === 'panquire' ? ' is-winner' : ''}`);
         const rightCell = element('td', display(right.specs[spec.key]), `pq-compare__value pq-compare__value--competitor${winningSide === 'competitor' ? ' is-winner' : ''}`);
+        if (winningSide) {
+          const winningCell = winningSide === 'panquire' ? leftCell : rightCell;
+          winningCell.append(element('span', ' (comparison winner)', 'visually-hidden'));
+        }
         row.append(heading, leftCell, rightCell);
         if (margins) {
           const cell = element('td'), delta = difference(spec, left, right);
