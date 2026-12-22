@@ -1,0 +1,10 @@
+{%- doc -%}
+  Returns the retouched gallery asset name for a matching Shopify preview.
+  @param {object} media - Gallery media
+{%- enddoc -%}
+{%- assign preview_src = media.preview_image.src | downcase -%}
+{%- if preview_src contains '/t-01_right-facing' -%}
+  t-01_right-facing-centered.png
+{%- elsif preview_src contains '/t-01_front-right-three-quarter' -%}
+  t-01_front-right-three-quarter.png
+{%- endif -%}

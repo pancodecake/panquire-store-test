@@ -46,18 +46,18 @@
     endif
     assign focal_point_style = '--focal-point: ' | append: media.presentation.focal_point | append: ';'
   %}
-  {% assign preview_src = media.preview_image.src | downcase %}
-  {% if preview_src contains '/t-01_right-facing' %}
+  {% capture gallery_asset %}{% render 'pq-gallery-asset', media: media %}{% endcapture %}
+  {% if gallery_asset != blank %}
     <img
       class="product-media__image"
-      src="{{ 't-01_right-facing-centered.png' | asset_url }}"
-      srcset="{{ 't-01_right-facing-centered.png' | asset_img_url: '640x' }} 640w, {{ 't-01_right-facing-centered.png' | asset_img_url: '960x' }} 960w, {{ 't-01_right-facing-centered.png' | asset_url }} 1448w"
+      src="{{ gallery_asset | asset_url }}"
+      srcset="{{ gallery_asset | asset_img_url: '640x' }} 640w, {{ gallery_asset | asset_img_url: '960x' }} 960w, {{ gallery_asset | asset_url }} 1448w"
       sizes="{{ sizes | default: '100vw' }}"
       width="1448" height="1086"
       alt="{{ image_alt | escape }}"
       loading="{{ image_loading | default: 'lazy' }}"
       fetchpriority="{{ fetch_priority }}"
-      data-max-resolution="{{ 't-01_right-facing-centered.png' | asset_url }}"
+      data-max-resolution="{{ gallery_asset | asset_url }}"
       ref="{{ image_ref | default: ref_image_to_transition }}"
     >
   {% else %}
