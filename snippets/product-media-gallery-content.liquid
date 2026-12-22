@@ -440,7 +440,16 @@
           {% endif %}
         {% endcapture %}
         {% capture class %}
-          {{ product_media_container_class }} product-media-container--{{ media.media_type }}{% if block_settings.zoom %} product-media-container--zoomable{% endif %}{% if forloop.index0 == lowest_aspect_ratio_index and block_settings.aspect_ratio == 'adapt' %} product-media-container--tallest{% endif %}
+          {{ product_media_container_class }} product-media-container--{{ media.media_type }}
+          {%- if block_settings.panquire_gallery and selected_product.handle == 't-01' and media.media_type == 'image' -%}
+            {%- assign image_name = media.preview_image.src | split: '?' | first | split: '/' | last | split: '.' | first | downcase -%}
+            {%- case image_name -%}
+              {%- when 't-01_right-facing' %} pq-t01-slide--right-facing
+              {%- when 't-01_right-side-profile' %} pq-t01-slide--right-profile
+              {%- when 't-01_front-left-three-quarter' %} pq-t01-slide--front-left
+            {%- endcase -%}
+          {%- endif -%}
+          {%- if block_settings.zoom %} product-media-container--zoomable{% endif %}{% if forloop.index0 == lowest_aspect_ratio_index and block_settings.aspect_ratio == 'adapt' %} product-media-container--tallest{% endif %}
         {% endcapture %}
         {% if block_settings.aspect_ratio == 'adapt' %}
           {% capture style %}

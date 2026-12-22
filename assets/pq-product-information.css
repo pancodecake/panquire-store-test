@@ -111,6 +111,22 @@
   object-fit: contain;
 }
 
+/* Match the visible bike area and center of the T-01 front-right slide. */
+.media-gallery--panquire .pq-t01-slide--right-facing .product-media__image {
+  scale: .91;
+  translate: 4.5% .4%;
+}
+
+.media-gallery--panquire .pq-t01-slide--right-profile .product-media__image {
+  scale: 1.22;
+  translate: .15% 2.2%;
+}
+
+.media-gallery--panquire .pq-t01-slide--front-left .product-media__image {
+  scale: 1.02;
+  translate: 2.2% -.2%;
+}
+
 .pq-product-information .media-gallery--panquire .slideshow-controls__thumbnail {
   min-inline-size: 64px;
   border: 1px solid var(--color-border-strong);
