@@ -111,20 +111,38 @@
   object-fit: contain;
 }
 
-/* Match the visible bike area and center of the T-01 front-right slide. */
-.media-gallery--panquire .pq-t01-slide--right-facing .product-media__image {
-  scale: .91;
-  translate: 4.5% .4%;
-}
+/* Square gallery and thumbnail frames share a tire baseline at 83%.
+   Compensate for each photo's transparent margins, excluding the kickstand. */
+.media-gallery--t01 :is(.product-media-constraint-wrapper .product-media__image, .slideshow-controls__thumbnail img) {
+  &[src*="/t-01_front-right-three-quarter" i] {
+    scale: .88;
+    translate: -1.7% .5%;
+  }
 
-.media-gallery--panquire .pq-t01-slide--right-profile .product-media__image {
-  scale: 1.22;
-  translate: .15% 2.2%;
-}
+  &[src*="/t-01_front-view" i] {
+    scale: .675;
+    translate: 1% 0;
+  }
 
-.media-gallery--panquire .pq-t01-slide--front-left .product-media__image {
-  scale: 1.02;
-  translate: 2.2% -.2%;
+  &[src*="/t-01_right-facing" i] {
+    scale: .95;
+    translate: 3% 1%;
+  }
+
+  &[src*="/t-01_right-side-profile" i] {
+    scale: 1.356;
+    translate: -1.5% 4.75%;
+  }
+
+  &[src*="/t-01_rear-view" i] {
+    scale: .655;
+    translate: 0 .5%;
+  }
+
+  &[src*="/t-01_front-left-three-quarter" i] {
+    scale: .98;
+    translate: -2.5% 3.4%;
+  }
 }
 
 .pq-product-information .media-gallery--panquire .slideshow-controls__thumbnail {
