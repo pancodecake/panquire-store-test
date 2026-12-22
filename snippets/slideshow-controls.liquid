@@ -123,12 +123,17 @@
                     assign focal_point_style = 'object-position: ' | append: media.presentation.focal_point | append: ';'
                   endif
                 %}
-                {{
-                  media.preview_image
-                  | image_url: width: 144
-                  | image_tag: loading: 'lazy', alt: media.alt, style: focal_point_style
-                  | escape
-                }}
+                {% assign preview_src = media.preview_image.src | downcase %}
+                {% if preview_src contains '/t-01_right-facing' %}
+                  <img src="{{ 't-01_right-facing-centered.png' | asset_img_url: '144x' }}" width="144" height="108" loading="lazy" alt="{{ media.alt | escape }}">
+                {% else %}
+                  {{
+                    media.preview_image
+                    | image_url: width: 144
+                    | image_tag: loading: 'lazy', alt: media.alt, style: focal_point_style
+                    | escape
+                  }}
+                {% endif %}
 
                 {% if media.media_type == 'video' or media.media_type == 'external_video' %}
                   <span class="slideshow-controls__thumbnail-badge">

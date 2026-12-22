@@ -46,21 +46,37 @@
     endif
     assign focal_point_style = '--focal-point: ' | append: media.presentation.focal_point | append: ';'
   %}
-  {{
-    media.preview_image
-    | image_url: width: 3840
-    | image_tag:
-      widths: widths,
-      alt: image_alt,
-      sizes: sizes,
-      loading: image_loading,
-      class: 'product-media__image',
-      ref: ref_image_to_transition,
-      data_max_resolution: high_res_url,
-      fetchpriority: fetch_priority,
-      style: focal_point_style,
-      ref: image_ref
-  }}
+  {% assign preview_src = media.preview_image.src | downcase %}
+  {% if preview_src contains '/t-01_right-facing' %}
+    <img
+      class="product-media__image"
+      src="{{ 't-01_right-facing-centered.png' | asset_url }}"
+      srcset="{{ 't-01_right-facing-centered.png' | asset_img_url: '640x' }} 640w, {{ 't-01_right-facing-centered.png' | asset_img_url: '960x' }} 960w, {{ 't-01_right-facing-centered.png' | asset_url }} 1448w"
+      sizes="{{ sizes | default: '100vw' }}"
+      width="1448" height="1086"
+      alt="{{ image_alt | escape }}"
+      loading="{{ image_loading | default: 'lazy' }}"
+      fetchpriority="{{ fetch_priority }}"
+      data-max-resolution="{{ 't-01_right-facing-centered.png' | asset_url }}"
+      ref="{{ image_ref | default: ref_image_to_transition }}"
+    >
+  {% else %}
+    {{
+      media.preview_image
+      | image_url: width: 3840
+      | image_tag:
+        widths: widths,
+        alt: image_alt,
+        sizes: sizes,
+        loading: image_loading,
+        class: 'product-media__image',
+        ref: ref_image_to_transition,
+        data_max_resolution: high_res_url,
+        fetchpriority: fetch_priority,
+        style: focal_point_style,
+        ref: image_ref
+    }}
+  {% endif %}
 
   {% unless preview_image_only %}
     {%- case media.media_type -%}

@@ -609,17 +609,22 @@
                         assign focal_point_style = 'object-position: ' | append: media.presentation.focal_point | append: ';'
                       endif
                     %}
-                    {{
-                      media.preview_image
-                      | image_url: width: 1024
-                      | image_tag:
-                        loading: 'lazy',
-                        sizes: 'auto, 110, (min-width: 750px) 160',
-                        widths: '240, 352, 832, 1200',
-                        alt: media.alt,
-                        style: focal_point_style
-                      | escape
-                    }}
+                    {% assign preview_src = media.preview_image.src | downcase %}
+                    {% if preview_src contains '/t-01_right-facing' %}
+                      <img src="{{ 't-01_right-facing-centered.png' | asset_img_url: '352x' }}" width="352" height="264" loading="lazy" alt="{{ media.alt | escape }}">
+                    {% else %}
+                      {{
+                        media.preview_image
+                        | image_url: width: 1024
+                        | image_tag:
+                          loading: 'lazy',
+                          sizes: 'auto, 110, (min-width: 750px) 160',
+                          widths: '240, 352, 832, 1200',
+                          alt: media.alt,
+                          style: focal_point_style
+                        | escape
+                      }}
+                    {% endif %}
                   </button>
                 {%- endfor -%}
               {% endif %}
