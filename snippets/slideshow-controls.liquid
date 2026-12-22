@@ -125,7 +125,7 @@
                 %}
                 {% capture gallery_asset %}{% render 'pq-gallery-asset', media: media %}{% endcapture %}
                 {% if gallery_asset != blank %}
-                  <img src="{{ gallery_asset | asset_img_url: '144x' }}" width="144" height="108" loading="lazy" alt="{{ media.alt | escape }}">
+                  <img src="{{ gallery_asset | asset_img_url: '144x' }}" width="{{ media.preview_image.width }}" height="{{ media.preview_image.height }}" loading="lazy" alt="{{ media.alt | escape }}">
                 {% else %}
                   {{
                     media.preview_image

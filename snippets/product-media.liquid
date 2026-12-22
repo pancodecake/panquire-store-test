@@ -51,9 +51,9 @@
     <img
       class="product-media__image"
       src="{{ gallery_asset | asset_url }}"
-      srcset="{{ gallery_asset | asset_img_url: '640x' }} 640w, {{ gallery_asset | asset_img_url: '960x' }} 960w, {{ gallery_asset | asset_url }} 1448w"
+      srcset="{{ gallery_asset | asset_img_url: '640x' }} 640w, {{ gallery_asset | asset_img_url: '960x' }} 960w, {{ gallery_asset | asset_url }} {{ media.preview_image.width }}w"
       sizes="{{ sizes | default: '100vw' }}"
-      width="1448" height="1086"
+      width="{{ media.preview_image.width }}" height="{{ media.preview_image.height }}"
       alt="{{ image_alt | escape }}"
       loading="{{ image_loading | default: 'lazy' }}"
       fetchpriority="{{ fetch_priority }}"
