@@ -1,0 +1,13 @@
+{%- doc -%}
+  Renders a Shopify price that can also display an approximate local amount.
+  @param {number} amount - Shopify price in currency subunits.
+  @param {boolean} [with_currency] - Show Shopify's currency code.
+  @param {boolean} [estimate_only] - Render an optional estimate alongside the Shopify total.
+{%- enddoc -%}
+{%- if estimate_only -%}
+  <bdi data-pq-usd-cents="{{ amount }}" data-pq-estimate-only hidden></bdi>
+{%- elsif with_currency -%}
+  <bdi data-pq-usd-cents="{{ amount }}">{{ amount | money_with_currency }}</bdi>
+{%- else -%}
+  <bdi data-pq-usd-cents="{{ amount }}">{{ amount | money }}</bdi>
+{%- endif -%}

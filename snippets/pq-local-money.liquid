@@ -2,10 +2,10 @@
   {%- if compare_at_price > amount -%}
     <s class="pq-sale-future">
       <span class="visually-hidden">{{ 'content.price_regular' | t }} </span>
-      {{ compare_at_price | money_with_currency }}
+      {% render 'pq-money-value', amount: compare_at_price, with_currency: true %}
     </s>
   {%- endif -%}
   <span{% if compare_at_price > amount %} class="pq-sale-current"{% endif %}>
-    {{ amount | money_with_currency }}
+    {% render 'pq-money-value', amount: amount, with_currency: true %}
   </span>
 {%- endif -%}

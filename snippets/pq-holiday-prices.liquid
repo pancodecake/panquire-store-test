@@ -1,20 +1,20 @@
 {% doc %}
   Renders the Panquire holiday price treatment.
-  @param {string} price - Formatted current price.
-  @param {string} [original] - Formatted compare-at price.
+  @param {number} price - Current price in Shopify currency subunits.
+  @param {number} [original] - Compare-at price in Shopify currency subunits.
   @param {number} [discount] - Savings as a whole percentage.
 {% enddoc %}
 
 <div class="pq-holiday__prices">
   {% if original != blank %}
     <div class="pq-holiday__original">
-      <s><span class="visually-hidden">{{ 'content.price_regular' | t }} </span>{{ original }}</s>
+      <s><span class="visually-hidden">{{ 'content.price_regular' | t }} </span>{% render 'pq-money-value', amount: original, with_currency: true %}</s>
     </div>
   {% endif %}
   <div class="pq-holiday__current{% if discount > 0 %} pq-holiday__current--discounted{% endif %}">
     <strong>
       {% if original != blank %}<span class="visually-hidden">{{ 'content.price_sale' | t }} </span>{% endif %}
-      {{ price }}
+      {% render 'pq-money-value', amount: price, with_currency: true %}
     </strong>
     {% if discount > 0 %}
       <span class="pq-holiday__badge">
@@ -86,6 +86,7 @@
   }
 
   .pq-holiday__current strong { font-weight: inherit; }
+  .pq-holiday__prices .pq-local-estimate { font-size: .9em; }
 
   .pq-holiday__current::before {
     inset: 0;

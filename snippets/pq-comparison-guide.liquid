@@ -39,8 +39,8 @@
         {% if first_price != blank and second_price != blank %}
           <tr>
             <th scope="row">{{ 'content.price_regular' | t }}</th>
-            <td>{{ first_price | money_with_currency }}</td>
-            <td>{{ second_price | money_with_currency }}</td>
+            <td>{% render 'pq-money-value', amount: first_price, with_currency: true %}</td>
+            <td>{% render 'pq-money-value', amount: second_price, with_currency: true %}</td>
           </tr>
         {% endif %}
         {% for label in comparison_labels %}

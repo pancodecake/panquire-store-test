@@ -41,12 +41,11 @@
 
   {% if price != blank %}
     {% liquid
-      assign formatted_price = price | money_with_currency
-      assign formatted_original = nil
+      assign compare_price = nil
       if discount > 0
-        assign formatted_original = original | money_with_currency
+        assign compare_price = original
       endif
-      render 'pq-holiday-prices', price: formatted_price, original: formatted_original, discount: discount
+      render 'pq-holiday-prices', price: price, original: compare_price, discount: discount
     %}
   {% endif %}
 </{{ card_tag }}>

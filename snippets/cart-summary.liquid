@@ -241,6 +241,7 @@
         data-cart-subtotal
       >
         <bdi>{{ total_price }}</bdi>
+        {% render 'pq-money-value', amount: cart.total_price, estimate_only: true %}
       </text-component>
     </span>
     {% if in_drawer and cart_language == 'en' and cart.currency.iso_code == 'USD' %}
@@ -425,6 +426,12 @@
 
   .cart-totals__total-label {
     font-size: var(--cart-font-size--sm);
+  }
+
+  .cart-totals__total-value [data-pq-estimate-only]:not([hidden]) {
+    display: block;
+    color: var(--color-text-secondary);
+    font-size: .8em;
   }
 
   .cart-totals__total-value {
