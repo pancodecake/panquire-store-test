@@ -81,7 +81,7 @@ async function showLocalPrices() {
     const rawAmount = price.dataset.pqUsdCents;
     const cents = Number(rawAmount);
     if (!rawAmount || !Number.isSafeInteger(cents)) return;
-    const display = '≈ ' + formatter.format(roundedLocalAmount(cents, rate));
+    const display = formatter.format(roundedLocalAmount(cents, rate));
     if (price.textContent === display) return;
     price.textContent = display;
     price.classList.add('pq-local-estimate');
