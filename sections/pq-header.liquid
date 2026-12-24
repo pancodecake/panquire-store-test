@@ -87,6 +87,16 @@
   <div class="pq-header-row pq-container">
     <a class="pq-wordmark" href="{{ routes.root_url }}"><img class="pq-brand-emblem" src="{% render 'pq-hosted-image-url', name: 'panquire-header-logo.webp' %}" width="44" height="36" alt="{{ settings.pq_store_name | default: 'Panquire' | escape }}"></a>
     <nav class="pq-desktop-nav" aria-label="{{ 'panquire.main_navigation' | t }}">{{ navigation_left }}</nav>
+    {% if localization.country.name != blank %}
+      <div class="pq-header-market">
+        <span class="pq-header-market__label">{{ 'panquire.storefront.location_country' | t | escape }} / {{ 'panquire.storefront.location_currency' | t | escape }}</span>
+        <span class="pq-header-market__details">
+          {{ localization.country | image_url: width: 32 | image_tag: width: 16, height: 16, alt: '', class: 'pq-header-market__flag' }}
+          <span class="pq-header-market__country">{{ localization.country.name | escape }}</span>
+          <span class="pq-header-market__currency">{{ cart.currency.iso_code | default: localization.country.currency.iso_code | default: shop.currency | escape }}</span>
+        </span>
+      </div>
+    {% endif %}
     <div class="pq-header-actions">
       <nav class="pq-desktop-nav pq-desktop-nav--right" aria-label="Company and support">{{ navigation_right }}</nav>
       <a class="pq-icon-button" href="{{ routes.search_url }}" aria-label="{{ 'panquire.search' | t }}">{% render 'pq-icon', name: 'search' %}</a>
