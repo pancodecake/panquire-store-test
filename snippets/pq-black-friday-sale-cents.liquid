@@ -16,7 +16,11 @@
           when 494640
             echo 336245
           when 450000
-            echo 305900
+            if localization.market.handle == 'north-america' or localization.market.handle == 'us'
+              echo 299900
+            else
+              echo 305900
+            endif
           when 424000
             echo 287900
         endcase
