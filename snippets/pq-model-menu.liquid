@@ -9,16 +9,17 @@
     <div class="pq-container pq-model-menu-grid">
       {% assign models = handles | split: ',' %}
       {% for model in models %}
-        {% capture image %}{% render 'pq-model-data', model: model, field: 'image' %}{% endcapture %}
+        {% capture menu_asset %}{% render 'pq-model-data', model: model, field: 'menu_asset' %}{% endcapture %}
         {% assign model_product = all_products[model] %}
         {% if model_product.url == blank %}{% continue %}{% endif %}
         {% assign model_variant = model_product.selected_or_first_available_variant %}
         <a class="pq-model-menu-card" href="{% render 'pq-local-path', url: model_product.url %}"{% if product.handle == model %} aria-current="page"{% endif %}>
           <span class="pq-model-menu-image">
-            {% if model == 't-03' %}
-              <img src="{% render 'pq-hosted-image-url', name: 'pq-showdown-t03-side.webp' %}" width="760" height="570" alt="" loading="lazy" decoding="async">
+            {% assign menu_image = images[menu_asset] %}
+            {% if menu_image != blank %}
+              {{ menu_image | image_url: width: menu_image.width | image_tag: widths: '200, 320, 480, 640, 760, 960, 1200, 1448, 1920', sizes: 'auto, (min-width: 872px) 440px, 50vw', loading: 'lazy', decoding: 'async', alt: '' }}
             {% else %}
-            <img src="{{ image | strip | escape }}" width="3200" height="2560" alt="" loading="lazy">
+              <img src="{{ menu_asset | asset_url }}" width="760" height="570" alt="" loading="lazy" decoding="async">
             {% endif %}
           </span>
           <span class="pq-model-menu-heading">

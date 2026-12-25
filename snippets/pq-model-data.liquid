@@ -2,12 +2,16 @@
   Supplied model specifications shared by navigation and product sections.
   @param {string} [model] - Product handle.
   @param {product} [model_product] - Use this product instead of looking it up by handle.
-  @param {string} field - Specification label, rows, image, or handles.
+  @param {string} field - Specification label, rows, menu_asset, or handles.
 {% enddoc %}
 {%- if field == 'handles' -%}t-01,t-02,t-03
 {%- elsif model == 't-01' or model == 't-02' or model == 't-03' -%}
-  {%- if field == 'image' -%}
-    {%- if model == 't-01' -%}{% render 'pq-hosted-image-url', name: 'panquire-t01-product.png' %}{%- elsif model == 't-02' -%}{% render 'pq-hosted-image-url', name: 'panquire-t02.png' %}{%- else -%}{% render 'pq-hosted-image-url', name: 'panquire-t03.png' %}{%- endif -%}
+  {%- if field == 'menu_asset' -%}
+    {%- case model -%}
+      {%- when 't-01' -%}panquire-t01-product.png
+      {%- when 't-02' -%}panquire-t02.png
+      {%- when 't-03' -%}pq-showdown-t03-side.webp
+    {%- endcase -%}
   {%- else -%}
     {%- assign model_product = model_product | default: all_products[model] -%}
     {%- assign rows = model_product.metafields.custom.panquire_specifications.value -%}

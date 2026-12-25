@@ -45,7 +45,7 @@
   <pq-hero-video class="pq-home-hero__media">
     {% if has_video %}
       {% if video.preview_image != blank %}
-        {{ video.preview_image | image_url: width: 1440 | image_tag: class: 'pq-image', widths: '640, 960, 1440', sizes: '(max-width: 749px) 480px, 100vw', alt: '', loading: 'eager', fetchpriority: 'high' }}
+        {{ video.preview_image | image_url: width: 1440 | image_tag: class: 'pq-image', widths: '480, 640, 832, 960, 1080, 1280, 1440', sizes: '(max-width: 749px) 480px, 100vw', alt: '', loading: 'eager', fetchpriority: 'high' }}
       {% else %}
         <img class="pq-image" src="{% render 'pq-hosted-image-url', name: 'panquire-hero-poster.webp' %}" alt="" loading="eager" fetchpriority="high" width="1440" height="810">
       {% endif %}

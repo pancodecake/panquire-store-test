@@ -1,0 +1,13 @@
+{%- doc -%}
+  Responsive theme image with the original as the largest candidate.
+  @param {string} asset - Theme filename
+  @param {number} width - Original pixel width
+{%- enddoc -%}
+{%- assign widths = '480,750,990,1200,1440,1800,2400,2880' | split: ',' -%}
+{%- for candidate in widths -%}
+  {%- assign pixels = candidate | plus: 0 -%}
+  {%- if pixels >= width -%}{% break %}{%- endif -%}
+  {%- assign size = candidate | append: 'x' -%}
+  {{ asset | asset_img_url: size }} {{ candidate }}w,
+{%- endfor -%}
+{{ asset | asset_url }} {{ width }}w

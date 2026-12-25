@@ -64,7 +64,10 @@
               width="{{ photo_width }}"
               height="{{ photo_height }}"
               alt="{{ block.settings.image_alt | escape }}"
-              {% if photo_large %}
+              {% if section.settings.model == 't-01' %}
+                srcset="{% render 'pq-asset-srcset', asset: photo, width: photo_width %}"
+                sizes="auto, (min-width: 1920px) 1045px, (min-width: 750px) 55vw, calc(100vw - 32px)"
+              {% elsif photo_large %}
                 srcset="{{ photo | asset_url }} {{ photo_width }}w, {{ photo_large | asset_url }} {{ photo_large_width }}w"
                 sizes="(min-width: 1920px) 1045px, (min-width: 750px) 55vw, calc(100vw - 32px)"
               {% endif %}

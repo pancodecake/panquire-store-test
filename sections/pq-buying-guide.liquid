@@ -25,9 +25,12 @@
         <div class="pq-product-guide__image">
           {% if guide_image != blank %}
           {% assign alt = guide_image.alt | default: product.title %}
-          {{ guide_image | image_url: width: 2400 | image_tag: widths: '360, 540, 750, 990, 1320, 1800, 2400', sizes: '(min-width: 1408px) 1360px, (min-width: 750px) calc(100vw - 48px), calc(100vw - 32px)', loading: 'lazy', decoding: 'async', alt: alt }}
+          {{ guide_image | image_url: width: 2400 | image_tag: widths: '360, 540, 750, 990, 1320, 1440, 1600, 1800, 2400', sizes: '(min-width: 1408px) 1360px, (min-width: 750px) calc(100vw - 48px), calc(100vw - 32px)', loading: 'lazy', decoding: 'async', alt: alt }}
           {% else %}
-            <img src="{{ 'panquire-t03-factory.jpg' | asset_url }}" width="4096" height="3072" loading="lazy" decoding="async" alt="{{ product.title | escape }}">
+            <img src="{{ 'panquire-t03-factory.jpg' | asset_url }}"
+              srcset="{% render 'pq-asset-srcset', asset: 'panquire-t03-factory.jpg', width: 4096 %}"
+              sizes="auto, (min-width: 1408px) 1360px, 100vw"
+              width="4096" height="3072" loading="lazy" decoding="async" alt="{{ product.title | escape }}">
           {% endif %}
         </div>
       {% endif %}

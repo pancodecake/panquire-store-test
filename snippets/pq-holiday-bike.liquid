@@ -14,7 +14,7 @@
   assign trim_key = slot | append: '_trim'
   assign image_key = slot | append: '_image'
   assign name = settings[model_key] | append: ' ' | append: settings[trim_key] | strip | default: product.title
-  assign image = settings[image_key]
+  assign image = settings[image_key] | default: images[asset]
 
   assign card_tag = 'article'
   if product.url != blank
@@ -29,12 +29,12 @@
   </h3>
 
   {% if image != blank %}
-    {{ image | image_url: width: 1100 | image_tag: class: 'pq-holiday__image', widths: '320, 480, 640, 810, 1100', sizes: '(min-width: 872px) 33vw, min(90vw, 340px)', loading: 'lazy', fetchpriority: 'low', decoding: 'async', alt: name }}
+    {{ image | image_url: width: image.width | image_tag: class: 'pq-holiday__image', widths: '320, 400, 480, 560, 640, 680, 810, 960, 1100, 1254, 1600, 1920', sizes: 'auto, (min-width: 872px) 33vw, min(90vw, 340px)', loading: 'lazy', fetchpriority: 'low', decoding: 'async', alt: name }}
   {% else %}
     {% assign small_asset = asset | replace: '.webp', '-680.webp' %}
     <img class="pq-holiday__image"
-      src="{% render 'pq-hosted-image-url', name: asset %}"
-      srcset="{% render 'pq-hosted-image-url', name: asset, width: 680, fallback_asset: small_asset %} 680w, {{ asset | asset_url }} 1254w"
+      src="{{ asset | asset_url }}"
+      srcset="{{ small_asset | asset_url }} 680w, {{ asset | asset_url }} 1254w"
       sizes="(min-width: 872px) 33vw, min(90vw, 340px)"
       alt="{{ name | escape }}" width="1254" height="1254" loading="lazy" fetchpriority="low" decoding="async">
   {% endif %}
