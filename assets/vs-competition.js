@@ -713,7 +713,9 @@
     }
 
     comparisonImage(side, handle, record) {
-      const asset = side === 'panquire' ? this.config.productImages?.[handle] : this.config.regionalImages?.[handle];
+      const asset = side === 'panquire'
+        ? this.config.productImages?.[handle]
+        : this.config.competitorImages?.[handle] || this.config.regionalImages?.[handle];
       if (asset) return { src: asset };
       if (record?.image?.src) return record.image;
       const fallback = side === 'panquire' ? this.config.productImageFallbacks?.[handle] : this.config.competitorImageFallbacks?.[handle];

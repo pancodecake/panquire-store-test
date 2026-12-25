@@ -57,6 +57,9 @@
     "regionalCurrency": {{ comparison_currency | json }},
     "regionalCountry": {{ localization.country.iso_code | json }},
   {% endif %}
+  "competitorImages": {
+    "talaria-sting-mx5-pro": {{ 'pq-showdown-talaria-sting-mx5-pro.png' | asset_url | json }}
+  },
   "competitorImageFallbacks": {
       "ultra-bee": {{ 'Surron-Ultra-Bee-Black-Edition.png' | file_url | json }},
       "pro-ss-2-0": {{ 'E-Ride_Pro_SS_2.0.png' | file_url | json }},
