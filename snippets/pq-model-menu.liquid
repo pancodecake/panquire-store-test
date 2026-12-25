@@ -15,6 +15,7 @@
         {% assign model_variant = model_product.selected_or_first_available_variant %}
         <a class="pq-model-menu-card" href="{% render 'pq-local-path', url: model_product.url %}"{% if product.handle == model %} aria-current="page"{% endif %}>
           <span class="pq-model-menu-image">
+            {% assign menu_asset = menu_asset | strip %}
             {% assign menu_image = images[menu_asset] %}
             {% if menu_image != blank %}
               {{ menu_image | image_url: width: menu_image.width | image_tag: widths: '200, 320, 480, 640, 760, 960, 1200, 1448, 1920', sizes: 'auto, (min-width: 872px) 440px, 50vw', loading: 'lazy', decoding: 'async', alt: '' }}
