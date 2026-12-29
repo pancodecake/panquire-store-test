@@ -270,6 +270,7 @@
       {% if in_drawer and cart_language == 'en' and cart.requires_shipping and cart.taxes_included == false and cart.duties_included == false and cart.checkout_fees_enabled == false %}
         <small>
           Taxes may apply.
+          Free Shipping.
         </small>
       {% else %}
         {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %}
