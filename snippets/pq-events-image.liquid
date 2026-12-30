@@ -12,10 +12,23 @@
   {%- assign photo_alt = photo.alt | default: alt -%}
   {{ photo | image_url: width: width | image_tag: widths: widths, sizes: sizes, alt: photo_alt, loading: 'lazy', decoding: 'async' }}
 {%- elsif asset != blank -%}
-  {%- assign default_size = widths | split: ', ' | first | append: 'x' -%}
+  {%- liquid
+    assign source = asset | asset_url
+    assign width_param = '?width='
+    if source contains '?'
+      assign width_param = '&width='
+    endif
+    assign candidates = widths | split: ', '
+    assign default_width = candidates | first
+  -%}
+  {%- capture srcset -%}
+    {%- for candidate in candidates -%}
+      {{ source }}{{ width_param }}{{ candidate }} {{ candidate }}w{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+  {%- endcapture -%}
   <img
-    src="{{ asset | asset_img_url: default_size }}"
-    srcset="{% render 'pq-asset-srcset', asset: asset, width: width, candidates: widths %}"
+    src="{{ source | append: width_param | append: default_width | escape }}"
+    srcset="{{ srcset | escape }}"
     sizes="{{ sizes }}"
     width="{{ width }}"
     height="{{ height }}"
