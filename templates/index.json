@@ -190,6 +190,113 @@
         "next": "Next review"
       }
     },
+    "panquire_events": {
+      "type": "pq-home-events",
+      "blocks": {
+        "bike3": {
+          "type": "bike",
+          "settings": {
+            "asset": "pq-events-bike-3-768.webp",
+            "height": 578,
+            "alt": "Black Panquire electric dirt bike seen from the rear at the exhibition booth"
+          }
+        },
+        "bike2": {
+          "type": "bike",
+          "settings": {
+            "asset": "pq-events-bike-2-768.webp",
+            "height": 541,
+            "alt": "Black and gold Panquire electric motorcycle on display at the exhibition"
+          }
+        },
+        "bike1": {
+          "type": "bike",
+          "settings": {
+            "asset": "pq-events-bike-1-768.webp",
+            "height": 576,
+            "alt": "Side profile of a black Panquire electric dirt bike in front of the booth graphics"
+          }
+        },
+        "fair2": {
+          "type": "fair",
+          "settings": {
+            "asset": "pq-events-fair-2-640.webp",
+            "height": 480,
+            "alt": "Trade show visitors looking over a Panquire electric bike"
+          }
+        },
+        "fair4": {
+          "type": "fair",
+          "settings": {
+            "asset": "pq-events-fair-4-640.webp",
+            "height": 480,
+            "alt": "Visitors sitting on electric bikes in a busy exhibition aisle"
+          }
+        },
+        "fair6": {
+          "type": "fair",
+          "settings": {
+            "asset": "pq-events-fair-6-640.webp",
+            "height": 427,
+            "alt": "Three visitors posing with electric motorcycles at the fair"
+          }
+        },
+        "fair7": {
+          "type": "fair",
+          "settings": {
+            "asset": "pq-events-fair-7-640.webp",
+            "height": 480,
+            "alt": "Fair attendee standing beside a row of electric motorcycles"
+          }
+        },
+        "fair1": {
+          "type": "fair",
+          "settings": {
+            "asset": "pq-events-fair-1-640.webp",
+            "height": 427,
+            "alt": "Three visitors inspecting a black electric dirt bike on the show floor"
+          }
+        },
+        "fair3": {
+          "type": "fair",
+          "settings": {
+            "asset": "pq-events-fair-3-640.webp",
+            "height": 480,
+            "alt": "Trade show attendee trying the riding position on an electric bike"
+          }
+        },
+        "fair5": {
+          "type": "fair",
+          "settings": {
+            "asset": "pq-events-fair-5-640.webp",
+            "height": 480,
+            "alt": "Two attendees posing beside a Panquire electric bike"
+          }
+        },
+        "fair8": {
+          "type": "fair",
+          "settings": {
+            "asset": "pq-events-fair-8-640.webp",
+            "height": 480,
+            "alt": "Front view of electric motorcycles lined up on the exhibition floor"
+          }
+        }
+      },
+      "block_order": [
+        "bike3",
+        "bike2",
+        "bike1",
+        "fair2",
+        "fair4",
+        "fair6",
+        "fair7",
+        "fair1",
+        "fair3",
+        "fair5",
+        "fair8"
+      ],
+      "settings": {}
+    },
     "electricDirtBikeGuide": {
       "type": "pq-electric-dirt-bike-guide",
       "settings": {
@@ -234,6 +341,7 @@
     "comparison_preview",
     "cockpit",
     "customer_reviews",
+    "panquire_events",
     "electricDirtBikeGuide",
     "diagonal_promo"
   ]

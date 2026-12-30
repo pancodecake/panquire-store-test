@@ -2,12 +2,13 @@
   Responsive theme image with the original as the largest candidate.
   @param {string} asset - Theme filename
   @param {number} width - Original pixel width
+  @param {string} [candidates] - Comma-separated responsive widths in ascending order
 {%- enddoc -%}
-{%- assign widths = '480,750,990,1200,1440,1800,2400,2880' | split: ',' -%}
+{%- assign widths = candidates | default: '480,750,990,1200,1440,1800,2400,2880' | split: ',' -%}
 {%- for candidate in widths -%}
   {%- assign pixels = candidate | plus: 0 -%}
   {%- if pixels >= width -%}{% break %}{%- endif -%}
-  {%- assign size = candidate | append: 'x' -%}
-  {{ asset | asset_img_url: size }} {{ candidate }}w,
+  {%- assign size = pixels | append: 'x' -%}
+  {{ asset | asset_img_url: size }} {{ pixels }}w,
 {%- endfor -%}
 {{ asset | asset_url }} {{ width }}w

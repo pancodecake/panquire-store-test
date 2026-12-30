@@ -1,0 +1,92 @@
+{{ 'pq-home-events.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'pq-home-events.js' | asset_url }}" type="module"></script>
+
+{%- liquid
+  assign bikes = section.blocks | where: 'type', 'bike'
+  assign fair_photos = section.blocks | where: 'type', 'fair'
+  assign booth_sizes = 'auto, (min-width: 1408px) 1020px, (min-width: 750px) 74vw, calc(100vw - 32px)'
+  assign bike_sizes = 'auto, (min-width: 1408px) 334px, (min-width: 750px) 24vw, 32vw'
+  assign fair_sizes = 'auto, (min-width: 1408px) 320px, (min-width: 750px) 24vw, 50vw'
+-%}
+
+<section class="pq pq-home-events" aria-labelledby="EventsHeading-{{ section.id }}">
+  <div class="pq-container">
+    <header class="pq-home-events__header">
+      <p class="pq-home-events__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 class="heading-gold" id="EventsHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      <div class="pq-home-events__description">{{ section.settings.description }}</div>
+    </header>
+
+    <div class="pq-home-events__gallery{% if fair_photos == empty %} pq-home-events__gallery--single{% endif %}">
+      <div class="pq-home-events__display">
+        <div class="pq-home-events__booth">
+          {% render 'pq-events-image', photo: section.settings.booth, asset: 'pq-events-booth-1448.webp', alt: section.settings.booth_alt, width: 1448, height: 882, sizes: booth_sizes, widths: '480, 768, 1080, 1280, 1448' %}
+        </div>
+
+        {% if bikes != empty %}
+          <div class="pq-home-events__bikes">
+            {% for block in bikes %}
+              <div {{ block.shopify_attributes }}>
+                {% render 'pq-events-image', photo: block.settings.photo, asset: block.settings.asset, alt: block.settings.alt, width: 768, height: block.settings.height, sizes: bike_sizes, widths: '240, 384, 480, 640, 768' %}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      {% if fair_photos != empty %}
+        <pq-events-carousel class="pq-home-events__carousel">
+          <div class="pq-home-events__viewport" role="group" aria-label="Fair photos">
+            <div class="pq-home-events__track">
+              {% for block in fair_photos %}
+                <div class="pq-home-events__slide" {{ block.shopify_attributes }}>
+                  {% render 'pq-events-image', photo: block.settings.photo, asset: block.settings.asset, alt: block.settings.alt, width: 640, height: block.settings.height, sizes: fair_sizes, widths: '240, 320, 480, 640' %}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+          <button class="pq-home-events__pause" type="button" aria-pressed="false" hidden>Pause fair photos</button>
+        </pq-events-carousel>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Panquire events",
+  "enabled_on": { "templates": ["index"] },
+  "max_blocks": 15,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "Panquire Events" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "EICMA & Canton Fair" },
+    { "type": "richtext", "id": "description", "label": "Description", "default": "<p>From participating in the world's leading two-wheeler exhibition <strong>EICMA</strong> in Milan to making our debut at the <strong>Canton Fair</strong> in Guangzhou, we're proud to be part of the rapidly growing international <strong>electric mobility industry</strong>.</p>" },
+    { "type": "image_picker", "id": "booth", "label": "Booth photo override" },
+    { "type": "text", "id": "booth_alt", "label": "Booth photo description", "default": "Panquire exhibition booth with electric motorcycle displays and gold branding" }
+  ],
+  "blocks": [
+    {
+      "type": "bike",
+      "name": "Bike photo",
+      "limit": 3,
+      "settings": [
+        { "type": "image_picker", "id": "photo", "label": "Photo override" },
+        { "type": "text", "id": "alt", "label": "Photo description" },
+        { "type": "text", "id": "asset", "label": "Theme asset fallback" },
+        { "type": "number", "id": "height", "label": "Theme asset height" }
+      ]
+    },
+    {
+      "type": "fair",
+      "name": "Fair photo",
+      "settings": [
+        { "type": "image_picker", "id": "photo", "label": "Photo override" },
+        { "type": "text", "id": "alt", "label": "Photo description" },
+        { "type": "text", "id": "asset", "label": "Theme asset fallback" },
+        { "type": "number", "id": "height", "label": "Theme asset height" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Panquire events" }]
+}
+{% endschema %}

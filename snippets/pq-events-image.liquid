@@ -1,0 +1,26 @@
+{%- doc -%}
+  Renders an event photo with responsive sizing and a bundled fallback.
+  @param {image} [photo] - Theme editor image override.
+  @param {string} asset - Bundled photo filename.
+  @param {string} alt - Photo description.
+  @param {number} width - Bundled photo width.
+  @param {number} height - Bundled photo height.
+  @param {string} sizes - Sizes attribute.
+  @param {string} widths - Responsive candidate widths.
+{%- enddoc -%}
+{%- if photo != blank -%}
+  {%- assign photo_alt = photo.alt | default: alt -%}
+  {{ photo | image_url: width: width | image_tag: widths: widths, sizes: sizes, alt: photo_alt, loading: 'lazy', decoding: 'async' }}
+{%- elsif asset != blank -%}
+  {%- assign default_size = widths | split: ', ' | first | append: 'x' -%}
+  <img
+    src="{{ asset | asset_img_url: default_size }}"
+    srcset="{% render 'pq-asset-srcset', asset: asset, width: width, candidates: widths %}"
+    sizes="{{ sizes }}"
+    width="{{ width }}"
+    height="{{ height }}"
+    alt="{{ alt | escape }}"
+    loading="lazy"
+    decoding="async"
+  >
+{%- endif -%}

@@ -1,0 +1,127 @@
+.pq-home-events {
+  padding-block: clamp(38px, 5.5vw, 76px);
+  color: var(--color-text-primary);
+}
+
+.pq-home-events__header {
+  margin-block-end: clamp(16px, 2.4vw, 28px);
+}
+
+.pq-home-events__eyebrow {
+  font-family: var(--pq-heading-font);
+  font-size: clamp(1rem, 1.6vw, 1.375rem);
+  font-weight: 600;
+}
+
+.pq-home-events__header h2 {
+  margin-block: 4px 10px;
+  font-size: clamp(2rem, 4.6vw, 4.25rem);
+  letter-spacing: -.035em;
+}
+
+.pq-home-events__description {
+  max-inline-size: 82ch;
+  font-size: clamp(.9375rem, 1.45vw, 1.125rem);
+}
+
+.pq-home-events__description strong {
+  color: inherit;
+  font-weight: 700;
+}
+
+.pq-home-events__gallery {
+  --photo-gap: clamp(8px, 1vw, 16px);
+  display: grid;
+  grid-template-columns: minmax(0, 3.15fr) minmax(0, 1fr);
+  gap: var(--photo-gap);
+}
+
+.pq-home-events__gallery--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pq-home-events__display {
+  display: grid;
+  gap: var(--photo-gap);
+}
+
+.pq-home-events__booth {
+  aspect-ratio: 1448 / 882;
+}
+
+.pq-home-events__bikes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--photo-gap);
+}
+
+.pq-home-events__bikes > div {
+  aspect-ratio: 4 / 3;
+}
+
+.pq-home-events :is(.pq-home-events__booth, .pq-home-events__bikes, .pq-home-events__slide) img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pq-home-events__carousel {
+  --fair-columns: 1;
+  --fair-rows: 4;
+  position: relative;
+  display: block;
+}
+
+.pq-home-events__viewport {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.pq-home-events__track {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--fair-columns), minmax(0, 1fr));
+  grid-auto-rows: calc((100% - (var(--fair-rows) - 1) * var(--photo-gap)) / var(--fair-rows));
+  align-content: start;
+  gap: var(--photo-gap);
+}
+
+.pq-home-events__slide {
+  min-height: 0;
+}
+
+.pq-home-events .pq-home-events__pause {
+  position: absolute;
+  inset-inline-end: 8px;
+  inset-block-end: 8px;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+@media (max-width: 749px) {
+  .pq-home-events__gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pq-home-events__carousel {
+    --fair-columns: 2;
+    --fair-rows: 2;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pq-home-events .pq-home-events__pause {
+    display: none;
+  }
+}
