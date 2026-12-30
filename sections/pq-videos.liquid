@@ -1,6 +1,11 @@
 {{ 'pq-videos.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'pq-videos.js' | asset_url }}" type="module"></script>
-{% assign videos = shop.metaobjects.panquire_video.values | sort: 'upload_date' | reverse %}
+{%- capture dated_handles -%}
+  {%- for entry in shop.metaobjects.panquire_video.values limit: 50 -%}
+    {{- entry.upload_date.value | date: '%s' -}}:{{- entry.system.handle -}}|
+  {%- endfor -%}
+{%- endcapture -%}
+{% assign videos = dated_handles | split: '|' | sort | reverse %}
 {% if videos.size > 0 %}
   <section class="pq pq-videos" aria-labelledby="channel-{{ section.id }}">
     <header class="pq-container">
@@ -9,7 +14,9 @@
     </header>
     <pq-video-strip>
       <div class="pq-videos__row">
-        {% for video in videos limit: 16 %}
+        {% for item in videos limit: 16 %}
+          {% assign handle = item | split: ':' | last %}
+          {% assign video = shop.metaobjects.panquire_video[handle] %}
           {% assign title = video.title.value | escape %}
           <article class="pq-videos__item">
             <a href="{{ video.system.url }}" class="pq-videos__poster" data-youtube="{{ video.youtube_id.value | escape }}" aria-label="Play {{ title }}">
