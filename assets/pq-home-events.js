@@ -2,75 +2,73 @@ if (!customElements.get('pq-events-carousel')) {
   customElements.define('pq-events-carousel', class extends HTMLElement {
     connectedCallback() {
       this.track = this.querySelector('.pq-home-events__track');
-      this.button = this.querySelector('.pq-home-events__pause');
-
-      if (this.track.children.length <= 4 || window.Shopify?.designMode) return;
+      this.photos = Array.from(this.track.children);
+      if (this.photos.length <= 4 || window.Shopify?.designMode) return;
 
       this.events = new AbortController();
       this.motion = matchMedia('(prefers-reduced-motion: reduce)');
-      this.motion.addEventListener('change', () => this.schedule(), { signal: this.events.signal });
+      this.motion.addEventListener('change', () => this.updateMotion(), { signal: this.events.signal });
 
-      this.button.hidden = false;
-      this.button.addEventListener('click', () => {
-        this.paused = !this.paused;
-        this.button.textContent = this.paused ? 'Resume fair photos' : 'Pause fair photos';
-        this.schedule();
-      }, { signal: this.events.signal });
-
-      this.observer = new IntersectionObserver(([entry]) => {
+      this.intersection = new IntersectionObserver(([entry]) => {
         this.visible = entry.isIntersecting;
-        this.schedule();
+        this.updateMotion();
       });
-      this.observer.observe(this);
+      this.resize = new ResizeObserver(() => this.updateMotion());
+      this.intersection.observe(this);
+      this.resize.observe(this);
     }
 
     disconnectedCallback() {
-      this.observer?.disconnect();
+      this.intersection?.disconnect();
+      this.resize?.disconnect();
       this.events?.abort();
-      this.visible = false;
-      clearTimeout(this.timer);
       this.animation?.cancel();
+      this.animation = null;
+      this.copies?.forEach(copy => copy.remove());
+      this.copies = null;
+      this.visible = false;
     }
 
-    get canPlay() {
-      return this.visible && !this.paused && !this.motion.matches;
-    }
-
-    schedule() {
-      clearTimeout(this.timer);
-      if (!this.canPlay) {
+    updateMotion() {
+      if (this.motion.matches) {
         this.animation?.cancel();
-      } else if (!this.advancing) {
-        this.timer = setTimeout(() => this.advance(), 3800);
+        this.animation = null;
+        return;
       }
-    }
+      if (!this.visible) {
+        this.animation?.pause();
+        return;
+      }
 
-    async advance() {
-      this.advancing = true;
-      const columns = Number(getComputedStyle(this).getPropertyValue('--fair-columns'));
-      const incoming = Array.from(this.track.children).slice(-columns);
+      // An even number of frames keeps the repeated sequence aligned in the two-column layout.
+      const count = this.photos.length;
+      const loopEnd = count % 2 === 0 ? count : count * 2;
+      if (!this.copies) {
+        this.copies = Array.from({ length: loopEnd }, (_, index) => {
+          const copy = this.photos[index % count].cloneNode(true);
+          copy.setAttribute('aria-hidden', 'true');
+          return copy;
+        });
+        this.track.append(...this.copies);
+      }
 
-      try {
-        await Promise.allSettled(incoming.map(slide => {
-          const photo = slide.querySelector('img');
-          if (!photo) return;
-          photo.loading = 'eager';
-          return photo.decode();
-        }));
-        if (!this.canPlay) return;
+      const start = this.photos[0].getBoundingClientRect().top;
+      const distance = this.track.children[loopEnd].getBoundingClientRect().top - start;
+      const pixelsPerSecond = 26;
+      const duration = distance / pixelsPerSecond * 1000;
+      if (duration <= 0) return;
 
-        this.track.prepend(...incoming);
-        const distance = this.track.children[columns].offsetTop;
+      if (!this.animation || this.duration !== duration) {
+        const phase = this.animation ? (this.animation.currentTime % this.duration) / this.duration : 0;
+        this.animation?.cancel();
         this.animation = this.track.animate(
           [{ transform: `translateY(-${distance}px)` }, { transform: 'translateY(0)' }],
-          { duration: 720, easing: 'cubic-bezier(.22, .7, .3, 1)' }
+          { duration, iterations: Infinity, easing: 'linear' }
         );
-        await Promise.allSettled([this.animation.finished]);
-      } finally {
-        this.animation = null;
-        this.advancing = false;
-        this.schedule();
+        this.animation.currentTime = phase * duration;
+        this.duration = duration;
       }
+      if (this.animation.playState === 'paused') this.animation.play();
     }
   });
 }
