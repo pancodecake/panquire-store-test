@@ -1,0 +1,41 @@
+{{ 'pq-videos.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'pq-videos.js' | asset_url }}" type="module"></script>
+{% assign videos = shop.metaobjects.panquire_video.values | sort: 'upload_date' | reverse %}
+{% if videos.size > 0 %}
+  <section class="pq pq-videos" aria-labelledby="channel-{{ section.id }}">
+    <header class="pq-container">
+      <div>{{ section.settings.label | escape }}</div>
+      <h2 class="heading-gold" id="channel-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    </header>
+    <pq-video-strip>
+      <div class="pq-videos__row">
+        {% for video in videos limit: 16 %}
+          {% assign title = video.title.value | escape %}
+          <article class="pq-videos__item">
+            <a href="{{ video.system.url }}" class="pq-videos__poster" data-youtube="{{ video.youtube_id.value | escape }}" aria-label="Play {{ title }}">
+              <img src="{{ video.thumbnail.value | escape }}" loading="lazy" width="360" height="640" alt="">
+            </a>
+            <div class="pq-videos__copy">
+              <h3><a href="{{ video.system.url }}">{{ title }}</a></h3>
+              <p>{{ video.description.value | escape | newline_to_br }}</p>
+              <a class="pq-videos__link" href="https://www.youtube.com/shorts/{{ video.youtube_id.value | escape }}" aria-label="Watch {{ title }} on YouTube">YouTube ↗</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </pq-video-strip>
+    <dialog class="pq-videos__player">
+      <button type="button" aria-label="Close video">×</button>
+    </dialog>
+  </section>
+{% endif %}
+{% schema %}
+{
+  "name": "Panquire channel",
+  "settings": [
+    {"type":"text","id":"label","label":"Channel","default":"Panquire Channel"},
+    {"type":"text","id":"heading","label":"Heading","default":"Latest Videos"}
+  ],
+  "presets": [{"name":"Panquire channel"}]
+}
+{% endschema %}

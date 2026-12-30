@@ -1,0 +1,29 @@
+{{ 'pq-videos.css' | asset_url | stylesheet_tag }}
+{% assign video = metaobject %}
+{% capture embed %}https://www.youtube.com/embed/{{ video.youtube_id.value }}{% endcapture %}
+<article class="pq pq-watch pq-container">
+  <iframe src="{{ embed | escape }}" title="{{ video.title.value | escape }}" width="405" height="720" allowfullscreen></iframe>
+  <div>
+    <h1>{{ video.title.value | escape }}</h1>
+    <p>{{ video.description.value | escape | newline_to_br }}</p>
+    <a class="pq-videos__link" href="https://www.youtube.com/shorts/{{ video.youtube_id.value | escape }}">YouTube ↗</a>
+    {% if video.bike_model.value != blank %}
+      <a class="pq-videos__link" href="{{ routes.root_url }}products/{{ video.bike_model.value | handleize }}">Explore {{ video.bike_model.value | escape }}</a>
+    {% endif %}
+  </div>
+</article>
+<script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"VideoObject",
+    "name":{{ video.title.value | json }},
+    "description":{{ video.summary.value | json }},
+    "thumbnailUrl":{{ video.thumbnail.value | json }},
+    "uploadDate":{{ video.upload_date.value | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+    "duration":"PT{{ video.duration.value }}S",
+    "embedUrl":{{ embed | json }}
+  }
+</script>
+{% schema %}
+{"name":"Panquire watch page","settings":[]}
+{% endschema %}

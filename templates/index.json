@@ -190,6 +190,7 @@
         "next": "Next review"
       }
     },
+    "channel": { "type": "pq-videos" },
     "panquire_events": {
       "type": "pq-home-events",
       "blocks": {
@@ -341,6 +342,7 @@
     "comparison_preview",
     "cockpit",
     "customer_reviews",
+    "channel",
     "panquire_events",
     "electricDirtBikeGuide",
     "diagonal_promo"
