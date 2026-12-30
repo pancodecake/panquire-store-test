@@ -18,6 +18,14 @@
     assign value = cells[2] | strip
     assign normalized_label = label | downcase
     assign label_key = normalized_label | prepend: '|' | append: '|'
+    if product.handle == 't-01'
+      case normalized_label
+        when 'maximum torque', 'peak torque', 'torque'
+          assign value = '270 Nm'
+          assign label_key = '|torque|'
+          assign normalized_label = 'torque'
+      endcase
+    endif
     if label != blank and value != blank
       unless shown_labels contains label_key
         echo cells[0] | append: '|' | append: label | append: '|' | append: value | append: '<br />'

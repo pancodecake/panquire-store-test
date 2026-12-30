@@ -49,7 +49,31 @@
 .pq-button { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 44px; padding: 10px 24px; border: 1px solid var(--color-action-solid); border-radius: 999px; background: var(--gradient-gold); color: var(--color-text-on-action) !important; font-family: var(--pq-heading-font); font-weight: 600; text-align: center; transition: transform var(--pq-motion-fast) var(--pq-ease-out), background-color var(--pq-motion-base) ease, border-color var(--pq-motion-base) ease, color var(--pq-motion-base) ease, box-shadow var(--pq-motion-base) ease; }
 .pq-button--accent, .pq-button--primary, .pq-button--dark { background: var(--gradient-gold); color: var(--color-text-on-action) !important; border-color: var(--color-action-solid); }
 .pq-button--secondary { background: var(--color-surface); color: var(--color-text-primary) !important; border-color: var(--color-border); }
-.pq-button:not(.pq-button--secondary):hover { background: var(--color-action-solid-hover); border-color: var(--color-action-solid-hover); text-decoration: none; }
+.pq-button:not(.pq-button--secondary) {
+  transition: scale 200ms var(--pq-ease-out), filter 140ms ease-out;
+}
+@media (hover: hover) {
+  .pq-button:not(.pq-button--secondary, :disabled, [aria-disabled="true"]):hover {
+    filter: brightness(1.06);
+    text-decoration: none;
+  }
+}
+.pq-button:not(.pq-button--secondary, :disabled, [aria-disabled="true"]):active {
+  scale: .98;
+  filter: brightness(.94);
+  transition-duration: 80ms;
+}
+.pq-button:not(.pq-button--secondary):focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pq-button:not(.pq-button--secondary),
+  .pq-button:not(.pq-button--secondary):active {
+    scale: none;
+    transition: none;
+  }
+}
 .pq-button--secondary:hover { background: var(--color-secondary-solid); border-color: var(--color-secondary-solid); text-decoration: none; }
 .pq-placeholder { display: grid; place-items: center; width: 100%; height: 100%; min-height: inherit; background: var(--pq-placeholder); color: var(--pq-placeholder-ink); }
 .pq-placeholder span { padding: 12px; font: 400 12px/1.5 var(--pq-body-font); text-align: center; letter-spacing: .04em; }

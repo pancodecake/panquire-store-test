@@ -174,19 +174,14 @@ body:has(#MainContent > .pq-main-sections > .shopify-section:first-child > .pq-h
 @media (max-width: 380px) {
   .pq-home-hero__category { font-size: clamp(36px, 11.6vw, 44px); }
 }
-.pq-home-hero .pq-home-hero__actions .pq-button {
+.pq-home-hero .pq-home-hero__actions .pq-button--secondary {
   transition: filter 240ms ease, transform 200ms var(--pq-ease-out);
 }
 
 @media (hover: hover) {
-  .pq-home-hero .pq-home-hero__actions .pq-button:hover {
+  .pq-home-hero .pq-home-hero__actions .pq-button--secondary:hover {
     filter: brightness(1.14);
     transform: translateY(-2px);
-  }
-
-  .pq-home-hero .pq-home-hero__actions .pq-button--primary:hover {
-    background: var(--gradient-gold);
-    border-color: var(--color-action-solid);
   }
 
   .pq-home-hero .pq-home-hero__actions .pq-button--secondary:hover {
@@ -195,17 +190,17 @@ body:has(#MainContent > .pq-main-sections > .shopify-section:first-child > .pq-h
   }
 }
 
-.pq-home-hero .pq-home-hero__actions .pq-button:active {
+.pq-home-hero .pq-home-hero__actions .pq-button--secondary:active {
   filter: brightness(.92);
   transform: scale(.97);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pq-home-hero .pq-home-hero__actions .pq-button {
+  .pq-home-hero .pq-home-hero__actions .pq-button--secondary {
     transition: none;
   }
 
-  .pq-home-hero .pq-home-hero__actions .pq-button:is(:hover, :active) {
+  .pq-home-hero .pq-home-hero__actions .pq-button--secondary:is(:hover, :active) {
     transform: none;
   }
 }

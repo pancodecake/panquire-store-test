@@ -52,8 +52,13 @@
     assign wheels = front_wheel | append: ' / ' | append: rear_wheel
   endif
   assign torque = comparison.torque_display.value | default: torque
-  if torque == blank and product.handle == 't-01' or torque == blank and product.handle == 't-02' or torque == blank and product.handle == 't-03'
+  if product.handle == 't-01'
     assign torque = '270 Nm'
+  elsif torque == blank
+    case product.handle
+      when 't-02', 't-03'
+        assign torque = '270 Nm'
+    endcase
   endif
   assign fields = 'speed,power,range,load,battery,wheels,weight,motor,torque' | split: ','
 -%}
