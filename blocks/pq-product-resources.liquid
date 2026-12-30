@@ -10,6 +10,12 @@
   assign returns_url = block.settings.returns_link | default: shop.refund_policy.url
 %}
 <div class="pq-product-resources" {{ block.shopify_attributes }}>
+  {% render 'pq-product-policy-panels',
+    shipping_url: shipping_url,
+    returns_url: returns_url,
+    warranty_url: warranty_url,
+    terms_url: terms_url
+  %}
   <section class="pq-product-resources__payments">
     <h2 class="pq-product-resources__payment-label">{{ 'blocks.payment_methods' | t | replace: 'Payment methods', 'Payment options' }}</h2>
     <div class="pq-product-resources__payment-panel">
@@ -43,12 +49,6 @@
       </div>
     </details>
   {% endif %}
-  {% render 'pq-product-policy-panels',
-    shipping_url: shipping_url,
-    returns_url: returns_url,
-    warranty_url: warranty_url,
-    terms_url: terms_url
-  %}
 </div>
 
 {% schema %}
